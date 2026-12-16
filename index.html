@@ -121,6 +121,14 @@
     .math-den {
       padding-top: 1px;
     }
+
+    .atlas-cell{border-radius:1rem;padding:.8rem;text-align:left;min-height:92px;border:2px solid rgba(148,163,184,.35);transition:all .15s;width:100%}
+    .atlas-cell:active{transform:scale(.97)}
+    .atlas-has{color:#0f172a;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+    .atlas-none{background:#1e293b;color:#94a3b8;filter:grayscale(1);opacity:.75}
+    .atlas-p4{background:linear-gradient(135deg,#fbbf24,#fb923c)}
+    .atlas-p5{background:linear-gradient(135deg,#34d399,#22d3ee)}
+    .atlas-p6{background:linear-gradient(135deg,#f472b6,#a78bfa)}
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -137,6 +145,25 @@
   </header>
 
   <main class="w-full max-w-4xl space-y-6">
+
+    <!-- 圖鑑版圖：年級地圖・全校共享進度 -->
+    <section class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70">
+      <div class="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-slate-700/60 mb-4">
+        <h2 class="text-base sm:text-lg font-bold text-slate-200">🗺️ 遊戲圖鑑版圖</h2>
+        <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30">彩色＝已有遊戲・灰色＝未有遊戲</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-400 mb-3">每個年級有自己嘅遊戲版圖，撳課題格即刻用嗰課生成提示詞；撳格入面「✓ 已有遊戲／＋ 標記有遊戲」更新全校共享進度。</p>
+      <div class="mb-5">
+        <div class="flex justify-between text-xs font-bold text-slate-300 mb-1.5"><span>🏫 全校共享進度</span><span id="atlas-total-label">0 / 15 課已有遊戲</span></div>
+        <div class="h-4 rounded-full bg-slate-800 border border-slate-700 overflow-hidden"><div id="atlas-total-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-pink-400 transition-all" style="width:0%"></div></div>
+      </div>
+      <div id="atlas-maps" class="space-y-6"></div>
+      <div class="flex flex-wrap gap-2 mt-5">
+        <button type="button" onclick="exportAtlas()" class="text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3.5 py-2.5 rounded-xl active:scale-95">⬇️ 匯出全校共享碼</button>
+        <button type="button" onclick="importAtlas()" class="text-xs font-bold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-2.5 rounded-xl active:scale-95">⬆️ 匯入共享碼同步</button>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-2">共享方法：老師更新版圖後匯出共享碼，畀其他班匯入，咁全校版圖進度就一致；進度只存課題名，唔存學生資料。</p>
+    </section>
 
     <!-- 第一步：選擇並複製 (主卡片) -->
     <section class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70 relative">
@@ -582,10 +609,12 @@
             document.getElementById('label-goal').textContent = state.goal;
             updatePrompt();
           }
+          renderAtlas();
           return;
         }
       } catch (e) {}
       setGrade('p4');
+      renderAtlas();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closePopover(); closeSandboxModal(); closeGoogleSitesModal(); }
@@ -752,6 +781,59 @@
           updatePrompt();
         });
       }
+    }
+
+
+    // 圖鑑版圖：年級地圖 + 全校共享進度（localStorage + 共享碼匯出/匯入）
+    let atlasGames = {};
+    try { atlasGames = JSON.parse(localStorage.getItem('atlasGames') || '{}'); } catch(e) { atlasGames = {}; }
+    function atlasKey(g,t){ return g + '|' + t; }
+    function saveAtlas(){ try { localStorage.setItem('atlasGames', JSON.stringify(atlasGames)); } catch(e){} }
+    function renderAtlas(){
+      const wrap = document.getElementById('atlas-maps'); if(!wrap) return;
+      let total=0, done=0; wrap.innerHTML='';
+      ['p4','p5','p6'].forEach(g=>{
+        const data=curriculumData[g]; const gd=data.topics.filter(t=>atlasGames[atlasKey(g,t.title)]).length;
+        total+=data.topics.length; done+=gd;
+        const sec=document.createElement('div');
+        sec.innerHTML = '<div class="flex justify-between items-center mb-2"><h3 class="font-black text-slate-100">' + (g==='p4'?'🟠':g==='p5'?'🟢':'🟣') + ' ' + data.name + '版圖</h3><span class="text-xs font-bold text-slate-400">' + gd + ' / ' + data.topics.length + ' 課已有遊戲</span></div>';
+        const grid=document.createElement('div'); grid.className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5';
+        data.topics.forEach((t,i)=>{
+          const has=!!atlasGames[atlasKey(g,t.title)];
+          const cell=document.createElement('div');
+          cell.className='atlas-cell '+(has?('atlas-has atlas-'+g):'atlas-none');
+          cell.innerHTML='<div class="text-[11px] opacity-80">第'+(i+1)+'格 '+(has?'🎮':'⬜')+'</div><div class="text-sm leading-snug mt-1">'+t.title+'</div>';
+          const use=document.createElement('button'); use.type='button'; use.textContent='用呢課生成提示詞';
+          use.className='mt-2 text-[11px] font-bold underline underline-offset-2';
+          use.onclick=()=>selectAtlasTopic(g,t.title);
+          const tog=document.createElement('button'); tog.type='button'; tog.textContent=has?'✓ 已有遊戲':'＋ 標記有遊戲';
+          tog.className='block mt-1.5 text-[11px] font-black px-2 py-1 rounded-full '+(has?'bg-slate-950/85 text-amber-300':'bg-slate-700 text-slate-200');
+          tog.onclick=()=>{ const k=atlasKey(g,t.title); if(atlasGames[k]) delete atlasGames[k]; else atlasGames[k]=true; saveAtlas(); renderAtlas(); showToast(atlasGames[k]?'🎮 已標記：呢課有遊戲，版圖變彩色！':'已取消標記，版圖變灰色。'); };
+          cell.appendChild(use); cell.appendChild(tog); grid.appendChild(cell);
+        });
+        sec.appendChild(grid); wrap.appendChild(sec);
+      });
+      document.getElementById('atlas-total-label').textContent=done+' / '+total+' 課已有遊戲（'+Math.round(done/total*100)+'%）';
+      document.getElementById('atlas-total-bar').style.width=(done/total*100)+'%';
+    }
+    function selectAtlasTopic(g,title){
+      setGrade(g);
+      const t=curriculumData[g].topics.find(x=>x.title===title); if(!t) return;
+      state.topic=t.title; state.goal=t.goals[0];
+      document.getElementById('label-topic').textContent=state.topic;
+      document.getElementById('label-goal').textContent=state.goal;
+      updatePrompt(); showToast('🗺️ 已揀 '+curriculumData[g].name+'「'+title+'」，下面生成提示詞。');
+      document.getElementById('prompt-output').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function exportAtlas(){
+      const code=btoa(unescape(encodeURIComponent(JSON.stringify(atlasGames))));
+      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(code).then(()=>showToast('📋 全校共享碼已複製，畀其他班匯入就同步到。')); }
+      else { prompt('複製呢段全校共享碼：', code); }
+    }
+    function importAtlas(){
+      const code=prompt('貼上全校共享碼：'); if(!code) return;
+      try{ const obj=JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if(typeof obj!=='object'||!obj) throw 0; atlasGames=obj; saveAtlas(); renderAtlas(); showToast('🏫 已同步全校版圖進度！'); }
+      catch(e){ showToast('⚠️ 共享碼唔正確，請再試一次。'); }
     }
 
     // 即時動態生成高規格 AI 提示詞
