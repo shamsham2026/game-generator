@@ -270,7 +270,19 @@
     .node{padding:.75rem .65rem}
     .node-icon{width:62px;height:62px;font-size:2.2rem;margin-top:-2rem}
     .node-title{font-size:1rem;min-height:2.6em;display:flex;align-items:center;justify-content:center}
-    @media(max-width:640px){.mode-gate{grid-template-columns:1fr}.mode-big{padding:1.4rem 1rem}.mode-big .ic{font-size:3.6rem}.grade-tabs{grid-template-columns:repeat(3,1fr)}.path-nodes{grid-template-columns:repeat(2,1fr)}}
+.grade-gate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.grade-big{border-radius:1.6rem;padding:1.4rem .5rem 1.1rem;color:#fff;border:4px solid #fff;cursor:pointer;font-weight:900;transition:transform.15s}
+.grade-big:hover{transform:translateY(-4px) scale(1.02)}.grade-big:active{transform:scale(.97)}
+.grade-big .ic{font-size:2.8rem;display:block;line-height:1.1}
+.grade-big .t{font-size:1.35rem;display:block;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.grade-big .d{font-size:.82rem;opacity:.95}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.8rem 0}
+.howto-step{background:#fff;border:3px solid #bbf7d0;border-radius:1.2rem;padding:.8rem .7rem;text-align:center;color:#14532d}
+.howto-step .ic{font-size:2rem;display:block}
+.howto-step b{display:block;margin:.25rem 0}
+.howto-step span{font-size:.82rem;font-weight:700;color:#3f6212}
+.howto-num{display:inline-block;background:#f97316;color:#fff;border-radius:999px;width:1.5rem;height:1.5rem;line-height:1.5rem;font-weight:900}
+@media(max-width:640px){.grade-gate-grid{grid-template-columns:repeat(2,1fr)}.mode-gate{grid-template-columns:1fr}.mode-big{padding:1.4rem 1rem}.mode-big .ic{font-size:3.6rem}.grade-tabs{grid-template-columns:repeat(3,1fr)}.path-nodes{grid-template-columns:repeat(2,1fr)}}
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -322,13 +334,39 @@
       <button type="button" class="back-btn" onclick="backToGate()">⬅️ 返回揀玩／整</button>
       <span id="mode-label" class="font-black text-green-900"></span>
     </div>
-    <!-- 圖鑑版圖：年級地圖・全校共享進度 -->
+    <!-- 整遊戲第一步：揀自己年級，只整自己年級課題 -->
+<section id="grade-gate" style="display:none" class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70">
+<h2 class="text-center font-black text-green-900 text-xl">🛠️ 整遊戲・第一步：揀自己年級</h2>
+<p class="text-center font-bold text-green-800 mt-1 mb-4">只整自己年級嘅課題，揀啱年級先出嗰級課題。</p>
+<div class="grade-gate-grid">
+<button type="button" class="grade-big" style="background:linear-gradient(150deg,#ec4899,#f472b6);box-shadow:0 8px 0 #be185d" onclick="pickMakeGrade('p1')"><span class="ic">🌸</span><span class="t">小一 P1</span><span class="d">櫻花村・34 課</span></button>
+<button type="button" class="grade-big" style="background:linear-gradient(150deg,#0ea5e9,#38bdf8);box-shadow:0 8px 0 #0369a1" onclick="pickMakeGrade('p2')"><span class="ic">🐥</span><span class="t">小二 P2</span><span class="d">天空島・44 課</span></button>
+<button type="button" class="grade-big" style="background:linear-gradient(150deg,#a855f7,#ec4899);box-shadow:0 8px 0 #7e22ce" onclick="pickMakeGrade('p3')"><span class="ic">🌈</span><span class="t">小三 P3</span><span class="d">彩虹山・40 課</span></button>
+<button type="button" class="grade-big" style="background:linear-gradient(150deg,#f97316,#fbbf24);box-shadow:0 8px 0 #c2410c" onclick="pickMakeGrade('p4')"><span class="ic">🍊</span><span class="t">小四 P4</span><span class="d">橙子谷・43 課</span></button>
+<button type="button" class="grade-big" style="background:linear-gradient(150deg,#22c55e,#84cc16);box-shadow:0 8px 0 #15803d" onclick="pickMakeGrade('p5')"><span class="ic">🌿</span><span class="t">小五 P5</span><span class="d">翡翠林・39 課</span></button>
+<button type="button" class="grade-big" style="background:linear-gradient(150deg,#6366f1,#a855f7);box-shadow:0 8px 0 #4338ca" onclick="pickMakeGrade('p6')"><span class="ic">🔮</span><span class="t">小六 P6</span><span class="d">星空城・38 課</span></button>
+</div>
+<div class="howto">
+<div class="howto-step"><span class="howto-num">1</span><span class="ic">🎒</span><b>揀自己年級</b><span>只出嗰級課題</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>揀課題同玩法</b><span>撳黃色掣慢慢揀</span></div>
+<div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製提示詞</b><span>貼去 Gemini／ChatGPT</span></div>
+<div class="howto-step"><span class="howto-num">4</span><span class="ic">🎮</span><b>試玩再分享</b><span>玩過先入圖鑑</span></div>
+</div>
+</section>
+
+<!-- 圖鑑版圖：年級地圖・全校共享進度 -->
     <section id="atlas-section" style="display:none" class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70">
       <div class="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-slate-700/60 mb-4">
         <h2 class="text-base sm:text-lg font-bold text-slate-200">🗺️ 快活谷遊戲圖鑑版圖</h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30">彩色＝已有遊戲・灰色＝未有遊戲</span>
       </div>
-      <p class="text-sm font-bold text-slate-400 mb-3">揀年級，撳彩色課題玩遊戲。灰色＝未有遊戲。</p><div class="grade-tabs" id="grade-tabs"></div>
+      <p class="text-sm font-bold text-slate-400 mb-1">點玩？跟住做就得 👇</p>
+<div class="howto">
+<div class="howto-step"><span class="howto-num">1</span><span class="ic">🎒</span><b>揀年級</b><span>撳上面 P1–P6</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🌈</span><b>撳彩色課題</b><span>彩色＝已有遊戲<br>灰色＝未有，唔使撳</span></div>
+<div class="howto-step"><span class="howto-num">3</span><span class="ic">🎮</span><b>撳「玩呢課」</b><span>開咗遊戲先睇玩法說明<br>再撳開始</span></div>
+<div class="howto-step"><span class="howto-num">4</span><span class="ic">⭐</span><b>玩完記分數</b><span>返嚟填班別學號<br>同分數進度</span></div>
+</div><div class="grade-tabs" id="grade-tabs"></div>
       <div class="mb-5">
         <div class="flex justify-between text-xs font-bold text-slate-300 mb-1.5"><span>🏫 全校共享進度</span><span id="atlas-total-label">0 / 238 課已有遊戲</span></div>
         <div class="h-4 rounded-full bg-slate-800 border border-slate-700 overflow-hidden"><div id="atlas-total-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-pink-400 transition-all" style="width:0%"></div></div>
@@ -393,35 +431,24 @@
       <!-- 步驟 1 標籤 -->
       <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-5">
         <h2 class="text-base sm:text-lg font-bold text-slate-300 tracking-wide flex items-center gap-2">
-          <span>第一步 - 選擇年級並自訂</span>
+          <span>第二步 - 揀自己年級課題，生成提示詞</span>
         </h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30 font-medium">
-          <i class="fa-solid fa-hand-pointer mr-1"></i> 點選黃色標籤即可切換
+          <i class="fa-solid fa-hand-pointer mr-1"></i> 撳黃色掣揀課題玩法
         </span>
       </div>
 
-      <!-- 年級選擇切換標籤 (小四 / 小五 / 小六) -->
-      <div class="mb-5">
-        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-          <i class="fa-solid fa-graduation-cap text-amber-400 mr-1"></i> 選擇年級：
-        </label>
-        <div class="grid grid-cols-3 gap-2.5 p-1.5 bg-slate-900/90 rounded-2xl border border-slate-700/80">
-          <button type="button" onclick="setGrade('p1')" id="btn-grade-p1" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white"><span>小學一年級</span></button>
-          <button type="button" onclick="setGrade('p2')" id="btn-grade-p2" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white"><span>小學二年級</span></button>
-          <button type="button" onclick="setGrade('p3')" id="btn-grade-p3" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white"><span>小學三年級</span></button>
-          <button type="button" onclick="setGrade('p4')" id="btn-grade-p4" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-amber-400 text-slate-950 shadow-md">
-            <span>小學四年級</span>
-          </button>
-          <button type="button" onclick="setGrade('p5')" id="btn-grade-p5" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white">
-            <span>小學五年級</span>
-          </button>
-          <button type="button" onclick="setGrade('p6')" id="btn-grade-p6" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white">
-            <span>小學六年級</span>
-          </button>
-        </div>
-      </div>
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300">
+<span class="font-black text-amber-900">🎒 你嘅年級：<span id="chosen-grade-label">小學四年級 (P4)</span>・只顯示呢級課題</span>
+<button type="button" onclick="backToGradeGate()" class="back-btn">🔄 換年級</button>
+</div>
+<div class="howto">
+<div class="howto-step"><span class="howto-num">1</span><span class="ic">📚</span><b>揀課題</b><span>撳黃色課題掣<br>只得自己年級</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🎲</span><b>揀玩法角色</b><span>唔知揀咩就撳<br>隨機配搭</span></div>
+<div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製提示詞</b><span>去下面第三步<br>貼去 AI</span></div>
+</div>
 
-      <!-- 互動造句區域 (高度還原使用者平板照片之藍底與黃色膠囊排列) -->
+ <!-- 互動造句區域 (高度還原使用者平板照片之藍底與黃色膠囊排列) -->
       <div class="bg-slate-900/90 rounded-2xl p-4 sm:p-6 border border-slate-700/80 mb-5 relative">
         <div class="leading-loose text-sm sm:text-base md:text-lg text-slate-100 flex flex-wrap items-center gap-y-3 gap-x-2">
           <span>在</span>
@@ -507,7 +534,8 @@
       <!-- 初小即時生成遊戲 -->
       <div id="instant-game" class="hidden mb-5 p-5 rounded-3xl bg-gradient-to-br from-sky-100 via-emerald-50 to-amber-100 border-2 border-emerald-300 text-center">
         <h3 id="instant-title" class="font-black text-lg text-emerald-800">🎮 即時遊戲</h3>
-        <p id="instant-progress" class="text-xs font-bold text-emerald-700 mt-1"></p>
+        <p class="text-sm font-bold text-emerald-800 mt-1">點玩：睇題目 👀 → 撳啱嘅答案 🖱️ → 答啱有星星 ⭐，答錯唔緊要，下一題再嚟 💪</p>
+ <p id="instant-progress" class="text-xs font-bold text-emerald-700 mt-1"></p>
         <div id="instant-question" class="text-3xl sm:text-4xl font-black text-slate-800 my-5"></div>
         <div id="instant-choices" class="flex flex-wrap justify-center gap-3"></div>
         <p id="instant-feedback" class="font-black mt-4 min-h-6"></p>
@@ -538,7 +566,7 @@
     <!-- 第二步：開啟聊天機器人 (Gemini / ChatGPT) -->
     <section id="help-section" style="display:none" class="bg-cardbg/90 rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-700/70">
       <div class="pb-3 mb-3 border-b border-slate-700/60">
-        <h2 class="text-base font-bold text-slate-300">第二步 - 開啟聊天機器人</h2>
+        <h2 class="text-base font-bold text-slate-300">第三步 - 貼去 AI 整遊戲，整完咁玩</h2>
       </div>
 
       <!-- 淺灰/白漸變開啟按鈕 (還原使用者照片樣式) -->
@@ -546,9 +574,14 @@
         <span>🚀 開啟聊天機器人</span>
       </a>
 
-      <p class="text-center text-xs text-slate-400 mt-3">
-        開啟聊天機器人。然後把提示詞貼上聊天視窗，可使用 Gemini 或 ChatGPT。 🚀
-      </p>
+       <div class="howto">
+<div class="howto-step"><span class="howto-num">1</span><span class="ic">📋</span><b>複製提示詞</b><span>撳上面黃色<br>「複製提示詞」掣</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🤖</span><b>貼去 AI</b><span>開 Gemini／ChatGPT<br>貼上再撳傳送</span></div>
+<div class="howto-step"><span class="howto-num">3</span><span class="ic">⏳</span><b>等 AI 整好</b><span>AI 會畀遊戲／代碼<br>唔好中途閂頁</span></div>
+<div class="howto-step"><span class="howto-num">4</span><span class="ic">🎮</span><b>開遊戲試玩</b><span>先睇玩法說明<br>撳開始，睇題目撳答案</span></div>
+<div class="howto-step"><span class="howto-num">5</span><span class="ic">🌈</span><b>玩完分享</b><span>返圖鑑貼連結<br>試玩完問分享唔分享</span></div>
+</div>
+<p class="text-center text-sm font-bold text-amber-200 mt-2">💡 唔識玩唔緊要：遊戲一開始會有玩法說明，慢慢睇，撳錯唔會扣晒分，再試就得。</p>
 
       <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-center gap-3">
         <button onclick="openSandboxModal()" class="text-xs text-emerald-400 hover:text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-all">
@@ -737,8 +770,9 @@
       state.grade = gradeKey;
       
       // 更新按鈕樣式
-      ['p1','p2','p3','p4', 'p5', 'p6'].forEach(g => {
-        const btn = document.getElementById(`btn-grade-${g}`);
+       const _cgl=document.getElementById('chosen-grade-label'); if(_cgl) _cgl.textContent=curriculumData[gradeKey].name;
+['p1','p2','p3','p4', 'p5', 'p6'].forEach(g => {
+const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
         if (g === gradeKey) {
           btn.className = "py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-amber-400 text-slate-950 shadow-md";
         } else {
@@ -899,8 +933,10 @@
     // 圖鑑版圖：年級地圖 + 全校共享進度（localStorage + 共享碼匯出/匯入）
     let atlasGames = {}, atlasLinks = {}, atlasRecords = [], atlasPrivate = {}, currentTopic = null;
     let appMode=null, atlasGrade='p4';
-    function chooseMode(m){appMode=m;document.getElementById('mode-gate').style.display='none';var bar=document.getElementById('mode-bar');bar.classList.remove('hidden');bar.style.display='flex';document.getElementById('mode-label').textContent=m==='play'?'🎮 玩遊戲・圖鑑版圖':'🛠️ 整遊戲・提示詞選擇';document.getElementById('atlas-section').style.display=m==='play'?'':'none';document.getElementById('maker-section').style.display=m==='make'?'':'none';document.getElementById('help-section').style.display=m==='make'?'':'none';if(m==='play')renderAtlas();window.scrollTo({top:0,behavior:'smooth'});}
-    function backToGate(){appMode=null;document.getElementById('mode-gate').style.display='';var bar=document.getElementById('mode-bar');bar.classList.add('hidden');bar.style.display='none';['atlas-section','maker-section','help-section'].forEach(function(id){document.getElementById(id).style.display='none'});window.scrollTo({top:0,behavior:'smooth'});}
+ function chooseMode(m){appMode=m;document.getElementById('mode-gate').style.display='none';var bar=document.getElementById('mode-bar');bar.classList.remove('hidden');bar.style.display='flex';document.getElementById('mode-label').textContent=m==='play'?'🎮 玩遊戲・圖鑑版圖':'🛠️ 整遊戲・第一步揀自己年級';document.getElementById('atlas-section').style.display=m==='play'?'':'none';document.getElementById('grade-gate').style.display=m==='make'?'':'none';document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';if(m==='play')renderAtlas();window.scrollTo({top:0,behavior:'smooth'});}
+function pickMakeGrade(g){setGrade(g);document.getElementById('grade-gate').style.display='none';document.getElementById('maker-section').style.display='';document.getElementById('help-section').style.display='';document.getElementById('mode-label').textContent='🛠️ 整遊戲・'+curriculumData[g].name+'（只整自己年級）';showToast('🎒 已揀'+curriculumData[g].name+'，下面只出呢級課題。');window.scrollTo({top:0,behavior:'smooth'});}
+function backToGradeGate(){document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';document.getElementById('grade-gate').style.display='';document.getElementById('mode-label').textContent='🛠️ 整遊戲・第一步揀自己年級';window.scrollTo({top:0,behavior:'smooth'});}
+    function backToGate(){appMode=null;document.getElementById('mode-gate').style.display='';var bar=document.getElementById('mode-bar');bar.classList.add('hidden');bar.style.display='none';['atlas-section','maker-section','help-section','grade-gate'].forEach(function(id){document.getElementById(id).style.display='none'});window.scrollTo({top:0,behavior:'smooth'});}
     function setAtlasGrade(g){atlasGrade=g;renderAtlas();}
     try { atlasGames = JSON.parse(localStorage.getItem('atlasGames') || '{}'); } catch(e) { atlasGames = {}; }
     try { atlasLinks = JSON.parse(localStorage.getItem('atlasLinks') || '{}'); } catch(e) { atlasLinks = {}; }
@@ -970,7 +1006,7 @@
       document.getElementById('modal-make-btn').style.display=appMode==='play'?'none':'';document.getElementById('modal-play-btn').style.gridColumn=appMode==='play'?'span 2':'';document.getElementById('topic-modal').classList.remove('hidden');
     }
     function closeTopicModal(){ document.getElementById('topic-modal').classList.add('hidden'); }
-    function makeGameFromTopic(){ if(!currentTopic) return; const g=currentTopic.grade,t=currentTopic.title; closeTopicModal(); chooseMode('make'); selectAtlasTopic(g,t); if(['p1','p2','p3'].includes(g)) startInstantGame(g,t); else { document.getElementById('free-elements-box').scrollIntoView({behavior:'smooth',block:'center'}); showToast('✨ 高小自由創作：寫低仲想加入咩遊戲元素，提示詞會即刻更新。'); } }
+    function makeGameFromTopic(){ if(!currentTopic) return; const g=currentTopic.grade,t=currentTopic.title; closeTopicModal(); chooseMode('make'); pickMakeGrade(g); selectAtlasTopic(g,t); if(['p1','p2','p3'].includes(g)) startInstantGame(g,t); else { document.getElementById('free-elements-box').scrollIntoView({behavior:'smooth',block:'center'}); showToast('✨ 高小自由創作：寫低仲想加入咩遊戲元素，提示詞會即刻更新。'); } }
     function playGameFromTopic(){
       if(!currentTopic) return; const link=atlasLinks[atlasKey(currentTopic.grade,currentTopic.title)]||atlasPrivate[atlasKey(currentTopic.grade,currentTopic.title)];
       if(link){ window.open(link,'_blank','noopener'); showToast('🎮 開緊已有遊戲，玩完返嚟記錄分數進度。'); }
@@ -1089,6 +1125,7 @@
    - 融合直式數字、圖形（Canvas/SVG 繪製）與數線等視覺表達；圖形與空間／度量課題要有圖，但幅圖唔可以洩露答案。
 4. 【操作與介面】：
    - 觸控目標最少 44px，支援觸控同滑鼠；字體夠大、對比夠高；有開始畫面、計分、即時回饋同完成畫面（星星或獎勵），並可重玩。
+ - 遊戲一開先有簡單玩法說明畫面：用大圖示加短句一步步教點玩（例如 1 睇題目、2 撳答案／拖物件、3 答啱有星星），有「開始玩」掣先入遊戲；第一題做示範或者有手指提示指住要撳邊度；玩緊要有「點玩？」掣隨時再睇說明；每關新玩法都要先用一句加圖示講清楚先開始。
    - 要好玩、唔好悶：分關卡循序漸進（例如第1關熱身、之後逐步加新挑戰同速度），過關有明確目標同進度顯示；答啱即時有獎勵回饋（星星、金幣、徽章、連擊 combo、角色開心動畫），儲夠獎勵可以解鎖新造型或新關卡。
    - 加音效同動畫：答啱、答錯、過關、撳掣都要有輕快音效（用 Web Audio 即時生成，唔好用外部音檔，並要有靜音掣）；角色同介面要有彈跳、搖擺、粒子、彩帶等動畫，答啱有慶祝效果，答錯溫和搖頭再試，唔好懲罰式扣晒分。
    - 加挑戰元素保持投入：限時挑戰、連續答啱加分、隨機驚喜題／寶箱題、每日挑戰或最高紀錄（只存本機），但難度要配合年級，唔好快到亂撳；每關完結有總結同「再玩一次／下一關」。
