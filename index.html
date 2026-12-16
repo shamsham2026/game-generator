@@ -154,38 +154,128 @@
     .mascot-row{display:flex;justify-content:center;gap:.4rem;font-size:1.6rem;line-height:1;margin-top:.35rem}
 
     .atlas-p1{background:linear-gradient(135deg,#fda4af,#fde68a)} .atlas-p2{background:linear-gradient(135deg,#7dd3fc,#a7f3d0)} .atlas-p3{background:linear-gradient(135deg,#c4b5fd,#fbcfe8)}
+  
+    /* ===== 快活谷大美化：鮮明色彩・大插畫・遊戲地圖 ===== */
+    body{background:linear-gradient(180deg,#38bdf8 0%,#7dd3fc 22%,#fef08a 48%,#bbf7d0 75%,#4ade80 100%) !important;overflow-x:hidden}
+    body::before{content:'☀️';font-size:84px;top:6px;right:14px;animation:sunspin 14s linear infinite}
+    body::after{content:'🌳🌻🌳🌷🌳🌼🌳🌻🌳';font-size:52px;opacity:.8}
+    @keyframes sunspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+    @keyframes bouncey{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-16px) scale(1.06)}55%{transform:translateY(0) scale(.96)}}
+    @keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+    @keyframes dashmove{to{stroke-dashoffset:-40}}
+    @keyframes candystripe{to{background-position:56px 0}}
+    @keyframes sparkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+    @keyframes rainbowtext{to{background-position:200% center}}
+    header{margin-bottom:10px !important}
+    .hero-title{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:900;line-height:1.15;letter-spacing:.02em;
+      background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#0ea5e9,#8b5cf6,#ec4899,#ef4444);background-size:200% auto;
+      -webkit-background-clip:text;background-clip:text;color:transparent;animation:rainbowtext 6s linear infinite;
+      filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+    .hero-sub{display:inline-block;background:#fff;border:3px solid #fbbf24;color:#b45309 !important;font-weight:900;
+      padding:.45rem 1.2rem;border-radius:999px;box-shadow:0 5px 0 #f59e0b;font-size:clamp(.85rem,2.6vw,1.05rem)}
+    .hero-mascots{display:flex;justify-content:center;align-items:flex-end;gap:clamp(.2rem,2vw,1.4rem);font-size:clamp(3rem,11vw,6.2rem);line-height:1;margin:.2rem 0 .4rem}
+    .hero-mascots span{display:inline-block;animation:bouncey 1.8s ease-in-out infinite;filter:drop-shadow(0 8px 8px rgba(0,0,0,.22))}
+    .hero-mascots span:nth-child(2){animation-delay:.25s}.hero-mascots span:nth-child(3){animation-delay:.5s;font-size:1.25em}
+    .hero-mascots span:nth-child(4){animation-delay:.75s}.hero-mascots span:nth-child(5){animation-delay:1s}
+    .valley-art{border:5px solid #fff;border-radius:2rem;box-shadow:0 18px 40px rgba(2,132,199,.35)}
+    .valley-art .bob{animation:floaty 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+    .valley-art .bob2{animation:bouncey 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+    section{background:rgba(255,255,255,.96) !important;border:4px solid #fde68a !important;border-radius:2rem !important;
+      box-shadow:0 10px 0 rgba(245,158,11,.35),0 22px 44px rgba(22,101,52,.22) !important}
+    section h2{font-size:clamp(1.25rem,4vw,1.7rem) !important;font-weight:900 !important;color:#166534 !important}
+    #atlas-total-bar{background:repeating-linear-gradient(45deg,#f472b6 0 14px,#fbbf24 14px 28px,#34d399 28px 42px,#38bdf8 42px 56px) !important;animation:candystripe 1s linear infinite}
+    /* 年級世界地圖 */
+    .world{position:relative;border-radius:1.8rem;padding:1.1rem 1rem 1.3rem;overflow:hidden;border:4px solid #fff;
+      box-shadow:0 10px 0 rgba(0,0,0,.12),0 18px 34px rgba(0,0,0,.16)}
+    .world-p1{background:linear-gradient(160deg,#ffe4e6,#fda4af 55%,#fbbf24)}
+    .world-p2{background:linear-gradient(160deg,#e0f2fe,#38bdf8 55%,#34d399)}
+    .world-p3{background:linear-gradient(160deg,#ede9fe,#a78bfa 55%,#f472b6)}
+    .world-p4{background:linear-gradient(160deg,#ffedd5,#fb923c 55%,#facc15)}
+    .world-p5{background:linear-gradient(160deg,#dcfce7,#4ade80 55%,#2dd4bf)}
+    .world-p6{background:linear-gradient(160deg,#fae8ff,#c084fc 55%,#818cf8)}
+    .world-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;position:relative;z-index:2}
+    .world-name{background:#fff;color:#14532d;font-weight:900;font-size:clamp(1.15rem,4vw,1.55rem);padding:.35rem 1.1rem;border-radius:999px;
+      border:3px solid rgba(0,0,0,.08);box-shadow:0 5px 0 rgba(0,0,0,.15)}
+    .world-count{background:rgba(255,255,255,.92);color:#b45309;font-weight:900;padding:.3rem .9rem;border-radius:999px;font-size:.85rem;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+    .world-deco{position:absolute;font-size:2.2rem;opacity:.85;z-index:1;animation:floaty 4s ease-in-out infinite;pointer-events:none}
+    .path-wrap{position:relative;z-index:2;margin-top:.6rem}
+    .path-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+    .path-svg path{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-dasharray:2 22;animation:dashmove 1.2s linear infinite;opacity:.95}
+    .path-nodes{position:relative;z-index:1;display:flex;flex-direction:column;gap:1.15rem;padding:.4rem 0}
+    .node-row{display:flex}
+    .node-row:nth-child(odd){justify-content:flex-start;padding-left:6%}
+    .node-row:nth-child(even){justify-content:flex-end;padding-right:6%}
+    .node{position:relative;width:min(300px,78%);text-align:center;background:#fff;border-radius:1.6rem;padding:.9rem .8rem .8rem;
+      border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 0 rgba(0,0,0,.16),0 16px 28px rgba(0,0,0,.18);transition:transform .15s}
+    .node:hover{transform:translateY(-4px) rotate(-1deg) scale(1.03)}
+    .node:active{transform:scale(.96)}
+    .node-icon{width:92px;height:92px;margin:-2.6rem auto .35rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:3.4rem;background:linear-gradient(145deg,#fef9c3,#fde68a);border:5px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.15),0 14px 24px rgba(0,0,0,.2)}
+    .node.has .node-icon{animation:bouncey 2s ease-in-out infinite;background:linear-gradient(145deg,#fff7ed,#fbbf24)}
+    .node.none{filter:saturate(.45)}
+    .node.none .node-icon{filter:grayscale(.8);opacity:.75}
+    .node-num{position:absolute;top:-14px;left:-10px;width:44px;height:44px;border-radius:50%;background:#ef4444;color:#fff;font-weight:900;
+      display:flex;align-items:center;justify-content:center;font-size:1.25rem;border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.2);z-index:3}
+    .node-star{position:absolute;top:-16px;right:-8px;font-size:2rem;animation:sparkle 1.6s ease-in-out infinite;z-index:3}
+    .node-title{font-weight:900;color:#14532d;font-size:1.12rem;line-height:1.3}
+    .node-btn{display:block;width:100%;margin-top:.55rem;padding:.65rem .5rem;border-radius:999px;font-weight:900;font-size:.95rem;color:#fff;
+      background:linear-gradient(90deg,#f97316,#ec4899);box-shadow:0 5px 0 #be185d;transition:transform .12s}
+    .node-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #be185d}
+    .node-badge{display:inline-block;margin-top:.5rem;padding:.25rem .85rem;border-radius:999px;font-size:.8rem;font-weight:900}
+    .node.has .node-badge{background:#dcfce7;color:#15803d;border:2px solid #4ade80}
+    .node.none .node-badge{background:#f3f4f6;color:#6b7280;border:2px dashed #d1d5db}
+    .custom-pill{font-size:1.05em;padding:.55rem 1.3rem;border-width:3px;box-shadow:0 5px 0 #d97706}
+    button{cursor:pointer}
+    @media (max-width:640px){.node-icon{width:76px;height:76px;font-size:2.8rem;margin-top:-2.2rem}.path-nodes{gap:1.5rem}}
+
+
+    header{text-align:center;margin-left:auto;margin-right:auto}
+    main{margin-left:auto;margin-right:auto}
+    header h1.hero-title{color:transparent !important;text-shadow:none}
+    .path-svg path{stroke-width:7px;vector-effect:non-scaling-stroke;stroke-dasharray:.1 16}
+    .node.none{filter:none}
+    .node.none .node-icon{filter:none;opacity:1;background:linear-gradient(145deg,#f8fafc,#e2e8f0)}
+    .path-nodes{padding-top:3rem;gap:2.6rem}
+    #atlas-total-bar{height:100%;border-radius:999px}
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
 
   <!-- 頂部標題（參考照片中金黃色🎮標題風格） -->
-  <header class="w-full max-w-4xl text-center mb-6 pt-2">
-    <h1 class="text-2xl sm:text-4xl font-black text-amber-400 flex items-center justify-center gap-3 tracking-wide">
-      <span class="text-3xl sm:text-4xl">☀️</span>
-      <span>滬江數學科快活谷</span><span class="text-3xl sm:text-4xl">🌈</span>
-    </h1>
-    <p class="text-slate-400 text-xs sm:text-sm mt-1.5">
-      ⛰️ 山谷草地陽光・遊戲圖鑑版圖・整遊戲玩遊戲・全校共享 🌳
-    </p>
+  <header class="w-full max-w-5xl text-center mb-4 pt-2">
+    <div class="hero-mascots" aria-hidden="true"><span>🐰</span><span>🦊</span><span>🐼</span><span>🐝</span><span>🐢</span></div>
+    <h1 class="hero-title">滬江數學科快活谷</h1>
+    <p class="mt-3"><span class="hero-sub">🌈 遊戲圖鑑大冒險・整遊戲・玩遊戲・全校共享 🎮</span></p>
   </header>
 
-  <main class="w-full max-w-4xl space-y-6">
+  <main class="w-full max-w-5xl space-y-6">
 
     <!-- 快活谷插畫：山水樹花動物吉祥物 -->
-    <svg class="valley-art" viewBox="0 0 900 260" role="img" aria-label="快活谷插畫：陽光彩虹、青山、河流、樹木花朵同動物吉祥物">
-      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
-      <rect width="900" height="260" fill="url(#sky)"/>
-      <circle cx="800" cy="48" r="34" fill="#fde047"/><g stroke="#facc15" stroke-width="6" stroke-linecap="round"><path d="M800 2v14M800 80v14M754 48h14M832 48h14M768 16l10 10M822 70l10 10M832 16l-10 10M778 70l-10 10"/></g>
-      <path d="M90 150a150 150 0 0 1 300 0" fill="none" stroke="#f87171" stroke-width="14"/><path d="M112 150a128 128 0 0 1 256 0" fill="none" stroke="#fbbf24" stroke-width="14"/><path d="M134 150a106 106 0 0 1 212 0" fill="none" stroke="#4ade80" stroke-width="14"/><path d="M156 150a84 84 0 0 1 168 0" fill="none" stroke="#60a5fa" stroke-width="14"/>
-      <polygon points="0,260 180,90 360,260" fill="#4ade80"/><polygon points="240,260 450,60 660,260" fill="#22c55e"/><polygon points="560,260 740,100 900,260" fill="#86efac"/>
-      <polygon points="450,60 405,105 495,105" fill="#fff"/>
-      <path d="M430 260c30-45-25-60 5-95 25-30 5-55 20-85" fill="none" stroke="#38bdf8" stroke-width="26" stroke-linecap="round" opacity=".85"/>
-      <ellipse cx="450" cy="252" rx="470" ry="34" fill="#bbf7d0"/>
-      <g font-size="42"><text x="52" y="228">🌳</text><text x="150" y="244">🌲</text><text x="650" y="236">🌳</text><text x="760" y="248">🌴</text><text x="300" y="250">🌻</text><text x="560" y="252">🌷</text><text x="690" y="200">🦋</text><text x="120" y="90">🐦</text><text x="610" y="80">🦅</text></g>
-      <g font-size="54"><text x="205" y="238">🐰</text><text x="520" y="240">🐝</text><text x="700" y="242">🦊</text><text x="90" y="252">🐢</text><text x="800" y="220">🐼</text></g>
-      <g><rect x="330" y="178" rx="18" width="240" height="42" fill="#fff" opacity=".92"/><text x="450" y="206" text-anchor="middle" font-size="22" font-weight="900" fill="#166534">快活谷吉祥物陪你玩數學！</text></g>
+    <svg class="valley-art" viewBox="0 0 1000 340" role="img" aria-label="快活谷大插畫：彩虹、城堡、青山河流同大吉祥物">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset=".55" stop-color="#7dd3fc"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
+      <rect width="1000" height="340" fill="url(#sky)"/>
+      <g class="bob"><text x="40" y="80" font-size="64">☁️</text><text x="830" y="70" font-size="72">☁️</text><text x="620" y="52" font-size="46">☁️</text></g>
+      <path d="M120 240a230 230 0 0 1 460 0" fill="none" stroke="#ef4444" stroke-width="22"/>
+      <path d="M146 240a204 204 0 0 1 408 0" fill="none" stroke="#f97316" stroke-width="22"/>
+      <path d="M172 240a178 178 0 0 1 356 0" fill="none" stroke="#facc15" stroke-width="22"/>
+      <path d="M198 240a152 152 0 0 1 304 0" fill="none" stroke="#22c55e" stroke-width="22"/>
+      <path d="M224 240a126 126 0 0 1 252 0" fill="none" stroke="#3b82f6" stroke-width="22"/>
+      <text x="700" y="150" font-size="110">🏰</text>
+      <polygon points="0,340 230,150 460,340" fill="#22c55e"/><polygon points="330,340 590,120 850,340" fill="#16a34a"/><polygon points="700,340 900,180 1000,340" fill="#4ade80"/>
+      <polygon points="590,120 540,168 640,168" fill="#fff"/>
+      <path d="M500 340c40-55-35-75 5-120 32-36 5-70 25-105" fill="none" stroke="#38bdf8" stroke-width="34" stroke-linecap="round" opacity=".9"/>
+      <ellipse cx="500" cy="332" rx="540" ry="42" fill="#86efac"/>
+      <g font-size="56"><text x="30" y="300">🌳</text><text x="880" y="310">🌴</text><text x="790" y="270">🌲</text><text x="150" y="330">🌻</text><text x="640" y="330">🌷</text></g>
+      <g class="bob" font-size="52"><text x="250" y="120">🎈</text><text x="880" y="120">🪁</text><text x="430" y="70">🦋</text></g>
+      <g class="bob2"><text x="90" y="330" font-size="120">🐰</text></g>
+      <g class="bob2"><text x="330" y="335" font-size="105">🦊</text></g>
+      <g class="bob2"><text x="540" y="338" font-size="125">🐼</text></g>
+      <g class="bob"><text x="730" y="325" font-size="95">🐝</text></g>
+      <g class="bob2"><text x="855" y="338" font-size="100">🐢</text></g>
+      <g><rect x="300" y="12" rx="24" width="400" height="56" fill="#fff" stroke="#fbbf24" stroke-width="5"/><text x="500" y="50" text-anchor="middle" font-size="30" font-weight="900" fill="#b45309">⭐ 吉祥物陪你玩數學！⭐</text></g>
     </svg>
-    <div class="mascot-row" aria-hidden="true">🌸🐰🌼🐝🌻🦊🌷🐢🌺🐼🌸</div>
+    <div class="mascot-row" style="font-size:2.4rem" aria-hidden="true">🌸⭐🌼🎈🌻🦋🌷⭐🌺🎈🌸</div>
 
     <!-- 圖鑑版圖：年級地圖・全校共享進度 -->
     <section class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70">
@@ -921,29 +1011,39 @@
     try { atlasPrivate = JSON.parse(localStorage.getItem('atlasPrivate') || '{}'); } catch(e) { atlasPrivate = {}; }
     function atlasKey(g,t){ return g + '|' + t; }
     function saveAtlas(){ try { localStorage.setItem('atlasGames', JSON.stringify(atlasGames)); localStorage.setItem('atlasLinks', JSON.stringify(atlasLinks)); localStorage.setItem('atlasRecords', JSON.stringify(atlasRecords.slice(0,500))); localStorage.setItem('atlasPrivate', JSON.stringify(atlasPrivate)); } catch(e){} }
+    function topicIcon(title){
+      const rules=[[/分數/,'🍕'],[/小數/,'🔟'],[/百分/,'💯'],[/圓/,'⭕'],[/周界|面積|體積|多邊形|圖形/,'📐'],[/方程|代數/,'🧩'],[/速率|行程/,'🚗'],[/時間|日曆/,'⏰'],[/長|高|重量|厘米|公斤/,'📏'],[/乘/,'✖️'],[/除/,'➗'],[/加/,'➕'],[/減/,'➖'],[/數/,'🔢']];
+      for(const [re,ic] of rules) if(re.test(title)) return ic;
+      return '🎲';
+    }
     function renderAtlas(){
       const wrap = document.getElementById('atlas-maps'); if(!wrap) return;
       let total=0, done=0; wrap.innerHTML='';
+      const worldMeta={p1:['🌸','櫻花村','🌸','🦋'],p2:['🐥','天空島','☁️','🐦'],p3:['🦋','彩虹山','🌈','🎈'],p4:['🍊','橙子谷','🍊','🌻'],p5:['🌿','翡翠林','🌳','🦜'],p6:['🔮','星空城','⭐','🚀']};
       ['p1','p2','p3','p4','p5','p6'].forEach(g=>{
         const data=curriculumData[g]; const gd=data.topics.filter(t=>atlasGames[atlasKey(g,t.title)]).length;
         total+=data.topics.length; done+=gd;
-        const sec=document.createElement('div');
-        sec.innerHTML = '<div class="flex justify-between items-center mb-2"><h3 class="font-black text-slate-100">' + ({p1:'🌸',p2:'🐥',p3:'🦋',p4:'🟠',p5:'🟢',p6:'🟣'}[g]) + ' ' + data.name + '版圖</h3><span class="text-xs font-bold text-slate-400">' + gd + ' / ' + data.topics.length + ' 課已有遊戲</span></div>';
-        const grid=document.createElement('div'); grid.className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5';
+        const meta=worldMeta[g];
+        const sec=document.createElement('div'); sec.className='world world-'+g;
+        sec.innerHTML='<span class="world-deco" style="top:8px;right:14px">'+meta[2]+'</span><span class="world-deco" style="bottom:10px;left:12px;animation-delay:1s">'+meta[3]+'</span>'
+          +'<div class="world-head"><h3 class="world-name">'+meta[0]+' '+data.name+'・'+meta[1]+'</h3><span class="world-count">⭐ '+gd+' / '+data.topics.length+' 課已有遊戲</span></div>';
+        const pw=document.createElement('div'); pw.className='path-wrap';
+        pw.innerHTML='<svg class="path-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 4 C 70 16, 78 26, 24 38 C -20 48, 80 58, 76 70 C 72 82, 30 88, 26 97"/></svg>';
+        const nodes=document.createElement('div'); nodes.className='path-nodes';
         data.topics.forEach((t,i)=>{
           const has=!!atlasGames[atlasKey(g,t.title)];
-          const cell=document.createElement('div');
-          cell.className='atlas-cell '+(has?('atlas-has atlas-'+g):'atlas-none');
-          cell.innerHTML='<div class="text-[11px] opacity-80">第'+(i+1)+'格 '+(has?'🎮':'⬜')+'</div><div class="text-sm leading-snug mt-1">'+t.title+'</div>';
-          const use=document.createElement('button'); use.type='button'; use.textContent='入課題：整遊戲／玩遊戲 →';
-          use.className='mt-2 text-[11px] font-bold underline underline-offset-2';
-          use.onclick=()=>openTopicModal(g,t.title);
-          const tog=document.createElement('button'); tog.type='button'; tog.textContent=has?'✓ 已分享入圖鑑':'🔒 未分享・入課題整／玩';
-          tog.className='block mt-1.5 text-[11px] font-black px-2 py-1 rounded-full '+(has?'bg-slate-950/85 text-amber-300':'bg-slate-700 text-slate-200');
-          tog.onclick=()=>openTopicModal(g,t.title);
-          cell.appendChild(use); cell.appendChild(tog); grid.appendChild(cell);
+          const row=document.createElement('div'); row.className='node-row';
+          const node=document.createElement('div'); node.className='node '+(has?'has':'none');
+          node.innerHTML='<span class="node-num">'+(i+1)+'</span>'+(has?'<span class="node-star">⭐</span>':'')
+            +'<div class="node-icon">'+topicIcon(t.title)+'</div>'
+            +'<div class="node-title">'+t.title+'</div>'
+            +'<span class="node-badge">'+(has?'🎮 已有遊戲・彩色關卡':'🔒 未有遊戲・等你嚟整')+'</span>';
+          const btn=document.createElement('button'); btn.type='button'; btn.className='node-btn';
+          btn.textContent='🚪 入課題：整遊戲／玩遊戲';
+          btn.onclick=()=>openTopicModal(g,t.title);
+          node.appendChild(btn); row.appendChild(node); nodes.appendChild(row);
         });
-        sec.appendChild(grid); wrap.appendChild(sec);
+        pw.appendChild(nodes); sec.appendChild(pw); wrap.appendChild(sec);
       });
       document.getElementById('atlas-total-label').textContent=done+' / '+total+' 課已有遊戲（'+Math.round(done/total*100)+'%）';
       document.getElementById('atlas-total-bar').style.width=(done/total*100)+'%';
