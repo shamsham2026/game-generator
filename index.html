@@ -221,24 +221,6 @@
           <span>。</span>
         </div>
 
-        <!-- 角色自拍照片上載抽屜 (若選擇照片做主角時顯示) -->
-        <div id="avatar-drawer" class="hidden mt-4 p-3.5 rounded-xl bg-slate-800/80 border border-amber-400/40">
-          <div class="flex flex-col sm:flex-row items-center gap-3">
-            <div class="w-14 h-14 rounded-full border-2 border-amber-400 overflow-hidden bg-slate-900 flex-shrink-0 flex items-center justify-center shadow-inner">
-              <img id="avatar-preview-img" src="" alt="自拍頭像" class="w-full h-full object-cover hidden">
-              <i id="avatar-placeholder-icon" class="fa-solid fa-camera text-xl text-amber-300"></i>
-            </div>
-            <div class="flex-1 text-center sm:text-left">
-              <h4 class="text-xs sm:text-sm font-bold text-amber-200">📸 學生自拍 / 自訂主角照片</h4>
-              <p class="text-[11px] text-slate-300">使用平板拍照或上傳學生照片，提示詞將要求 AI 將此照片作為遊戲主角頭像！</p>
-            </div>
-            <label class="cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black py-2 px-3.5 rounded-xl shadow transition-all flex items-center gap-1.5 active:scale-95">
-              <i class="fa-solid fa-camera"></i> 拍照 / 上載照片
-              <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="handleAvatarFile(event)">
-            </label>
-          </div>
-        </div>
-
         <!-- 難點題目拍照上傳 (模仿出題機制) -->
         <div class="mt-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
@@ -562,8 +544,7 @@
         "太空人 👨‍🚀",
         "恐龍 🦖",
         "魔法師 🧙",
-        "獨角獸 🦄",
-        "自拍照片做主角 📸"
+        "獨角獸 🦄"
       ]
     };
 
@@ -576,7 +557,6 @@
       topic: '如何比較分數',
       goal: '比較分數與基準值（例如 1/2 或 1）',
       character: '魚 🐟',
-      avatarBase64: null,
       exerciseBase64: null
     };
 
@@ -591,7 +571,7 @@
             const el = document.getElementById('label-' + f);
             if (el && state[f]) el.textContent = state[f];
           });
-          if (state.character.includes('自拍')) document.getElementById('avatar-drawer').classList.remove('hidden');
+          if (!optionsData.character.includes(state.character)) { state.character = '魚 🐟'; document.getElementById('label-character').textContent = state.character; }
           const g = state.grade;
           setGrade(g);
           const t = curriculumData[g].topics.find(x => x.title === saved.topic);
@@ -738,16 +718,6 @@
         }
       }
 
-      // 若選了自拍相片做主角，展開上傳框
-      const avatarDrawer = document.getElementById('avatar-drawer');
-      if (field === 'character') {
-        if (value.includes('自拍') || value.includes('相片')) {
-          avatarDrawer.classList.remove('hidden');
-        } else {
-          avatarDrawer.classList.add('hidden');
-        }
-      }
-
       closePopover();
       updatePrompt();
     }
@@ -769,22 +739,6 @@
       img.src = url;
     }
 
-    // 學生頭像上傳
-    function handleAvatarFile(event) {
-      const file = event.target.files[0];
-      if (file) {
-        readImageScaled(file, 512, (dataUrl) => {
-          state.avatarBase64 = dataUrl;
-          const img = document.getElementById('avatar-preview-img');
-          const placeholder = document.getElementById('avatar-placeholder-icon');
-          img.src = state.avatarBase64;
-          img.classList.remove('hidden');
-          placeholder.classList.add('hidden');
-          showToast('📸 學生頭像已載入！已寫入提示詞。');
-          updatePrompt();
-        });
-      }
-    }
 
     // 難點題目錯題照片上傳
     function handleExerciseFile(event) {
@@ -818,16 +772,19 @@
    - 融合直式數字、圖形（Canvas/SVG 繪製）與數線等視覺表達；圖形與空間／度量課題要有圖，但幅圖唔可以洩露答案。
 4. 【操作與介面】：
    - 觸控目標最少 44px，支援觸控同滑鼠；字體夠大、對比夠高；有開始畫面、計分、即時回饋同完成畫面（星星或獎勵），並可重玩。
+   - 要好玩、唔好悶：分關卡循序漸進（例如第1關熱身、之後逐步加新挑戰同速度），過關有明確目標同進度顯示；答啱即時有獎勵回饋（星星、金幣、徽章、連擊 combo、角色開心動畫），儲夠獎勵可以解鎖新造型或新關卡。
+   - 加音效同動畫：答啱、答錯、過關、撳掣都要有輕快音效（用 Web Audio 即時生成，唔好用外部音檔，並要有靜音掣）；角色同介面要有彈跳、搖擺、粒子、彩帶等動畫，答啱有慶祝效果，答錯溫和搖頭再試，唔好懲罰式扣晒分。
+   - 加挑戰元素保持投入：限時挑戰、連續答啱加分、隨機驚喜題／寶箱題、每日挑戰或最高紀錄（只存本機），但難度要配合年級，唔好快到亂撳；每關完結有總結同「再玩一次／下一關」。
    - 唔好收集或上傳學生姓名、相片等個人資料；所有資料只留喺本機。
 ${state.exerciseBase64 ? `5. 【學生自學難點模仿出題】：
-   - 參考學生上載的難點題目照片（會連同呢段提示詞一齊貼上）：分析該題的數學結構、運算瓶頸與常見易錯點，在遊戲中「模仿題型結構、隨機改變數字」做變式出題與誘答設計，唔好照抄原題數字。\n` : ''}${state.avatarBase64 ? `6. 【自拍主角】：遊戲開頭提供自拍/上傳相片介面，相片裁切為圓形做操控角色，相片只留喺本機唔上傳。\n` : ''}7. 【輸出規範】：
+   - 參考學生上載的難點題目照片（會連同呢段提示詞一齊貼上）：分析該題的數學結構、運算瓶頸與常見易錯點，在遊戲中「模仿題型結構、隨機改變數字」做變式出題與誘答設計，唔好照抄原題數字。\n` : ''}${state.exerciseBase64 ? '6' : '5'}. 【輸出規範】：
    - 直接輸出一個完整、可獨立執行的單一 HTML5 檔案（HTML、CSS、JS 全部內含，無外部依賴），可直接在瀏覽器打開或嵌入 Google Sites；唔好加解釋文字，淨係畀代碼。
    - 輸出前自己檢查一次：出題隨機唔重複、答案正確、分數排版無斜線、按鈕撳得到、無亂碼，先至輸出。`;
 
       document.getElementById('prompt-output').value = prompt;
       document.getElementById('prompt-count').textContent = prompt.length + ' 字';
       try {
-        const { avatarBase64, exerciseBase64, ...save } = state;
+        const { exerciseBase64, ...save } = state;
         localStorage.setItem('gameGenState', JSON.stringify(save));
       } catch (e) {}
     }
@@ -837,14 +794,13 @@ ${state.exerciseBase64 ? `5. 【學生自學難點模仿出題】：
       state.device = pick(optionsData.device);
       state.gameType = pick(optionsData.gameType);
       state.mode = pick(optionsData.mode);
-      state.character = pick(optionsData.character.filter(c => !c.includes('自拍')));
+      state.character = pick(optionsData.character);
       const t = pick(curriculumData[state.grade].topics);
       state.topic = t.title;
       state.goal = pick(t.goals);
       ['device','gameType','mode','topic','goal','character'].forEach(f => {
         document.getElementById('label-' + f).textContent = state[f];
       });
-      document.getElementById('avatar-drawer').classList.add('hidden');
       updatePrompt();
       showToast('🎲 已隨機配搭一組！');
     }
