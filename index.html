@@ -152,7 +152,7 @@
         <h2 class="text-base sm:text-lg font-bold text-slate-200">🗺️ 遊戲圖鑑版圖</h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30">彩色＝已有遊戲・灰色＝未有遊戲</span>
       </div>
-      <p class="text-xs sm:text-sm text-slate-400 mb-3">每個年級有自己嘅遊戲版圖，撳課題格即刻用嗰課生成提示詞；撳格入面「✓ 已有遊戲／＋ 標記有遊戲」更新全校共享進度。</p>
+      <p class="text-xs sm:text-sm text-slate-400 mb-3">每個年級有自己嘅遊戲版圖，撳課題格即刻用嗰課生成提示詞；整完試玩，分享先變彩色入圖鑑全校共享；唔分享就自己留。</p>
       <div class="mb-5">
         <div class="flex justify-between text-xs font-bold text-slate-300 mb-1.5"><span>🏫 全校共享進度</span><span id="atlas-total-label">0 / 15 課已有遊戲</span></div>
         <div class="h-4 rounded-full bg-slate-800 border border-slate-700 overflow-hidden"><div id="atlas-total-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-pink-400 transition-all" style="width:0%"></div></div>
@@ -162,8 +162,54 @@
         <button type="button" onclick="exportAtlas()" class="text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3.5 py-2.5 rounded-xl active:scale-95">⬇️ 匯出全校共享碼</button>
         <button type="button" onclick="importAtlas()" class="text-xs font-bold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-2.5 rounded-xl active:scale-95">⬆️ 匯入共享碼同步</button>
       </div>
-      <p class="text-[11px] text-slate-500 mt-2">共享方法：老師更新版圖後匯出共享碼，畀其他班匯入，咁全校版圖進度就一致；進度只存課題名，唔存學生資料。</p>
+      <p class="text-[11px] text-slate-500 mt-2">共享方法：老師更新版圖後匯出共享碼，畀其他班匯入，咁全校版圖進度就一致；紀錄用班別學號／暱稱，唔好填學生全名。</p>
+      <div class="mt-6 pt-4 border-t border-slate-700/60">
+        <h3 class="font-black text-slate-100 mb-2">📒 全校紀錄</h3>
+        <p class="text-[11px] text-slate-500 mb-2">邊課整咗 game、邊個玩過、分數同進度，全校共享碼同步後各班都睇到。</p>
+        <div id="atlas-records" class="space-y-1.5 text-xs sm:text-sm"></div>
+      </div>
     </section>
+
+    <!-- 課題入口：整遊戲 / 玩遊戲 -->
+    <div id="topic-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="topic-modal-title">
+      <div class="bg-cardbg border border-slate-600 rounded-3xl p-5 sm:p-6 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-start gap-3">
+          <h3 id="topic-modal-title" class="font-black text-lg text-slate-100">課題</h3>
+          <button type="button" onclick="closeTopicModal()" class="text-slate-400 hover:text-white text-xl leading-none" aria-label="關閉">✕</button>
+        </div>
+        <p id="topic-modal-sub" class="text-xs text-slate-400 mt-1"></p>
+        <div class="grid grid-cols-2 gap-3 mt-4">
+          <button type="button" onclick="makeGameFromTopic()" class="py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black active:scale-95">🛠️ 整遊戲<br><span class="text-[11px] font-bold">生成提示詞</span></button>
+          <button type="button" onclick="playGameFromTopic()" class="py-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black active:scale-95">🎮 玩遊戲<br><span class="text-[11px] font-bold">開已有遊戲</span></button>
+        </div>
+        <label class="block text-xs font-bold text-slate-300 mt-5 mb-1.5">整好嘅遊戲連結（先自己留，試玩完分享先入圖鑑）</label>
+        <div class="flex gap-2">
+          <input id="topic-game-link" type="url" placeholder="https://…" class="flex-1 min-w-0 bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm text-slate-100">
+          <button type="button" onclick="saveGameLink()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 border border-amber-400/40 text-amber-300 text-xs font-black active:scale-95">儲存</button>
+        </div>
+        <div id="share-flow" class="hidden mt-4 p-3.5 rounded-2xl bg-slate-900/90 border border-amber-400/40">
+          <h4 class="text-sm font-black text-amber-200">流程：整完要試玩，玩完先分享</h4>
+          <p class="text-[11px] text-slate-400 mt-1">而家係自己留嘅私人版，未入圖鑑、未變彩色、全校未睇到。</p>
+          <button type="button" onclick="trialPrivateGame()" class="w-full mt-2.5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-sm font-black active:scale-95">▶️ 試玩一次</button>
+          <div id="share-ask" class="hidden mt-3">
+            <p class="text-sm font-bold text-slate-100 text-center">試玩完，分享唔分享畀全校？</p>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <button type="button" onclick="confirmShareGame()" class="py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-black active:scale-95">🌈 分享入圖鑑<br>彩色・全校共享</button>
+              <button type="button" onclick="keepPrivateGame()" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-black active:scale-95">🔒 唔分享<br>自己留</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-700/60">
+          <h4 class="text-sm font-black text-slate-200">✍️ 記錄玩過</h4>
+          <div class="grid grid-cols-3 gap-2 mt-2">
+            <input id="record-player" type="text" placeholder="班別學號／暱稱" class="col-span-3 sm:col-span-1 bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm text-slate-100">
+            <input id="record-score" type="number" min="0" placeholder="分數" class="bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm text-slate-100">
+            <input id="record-progress" type="number" min="0" max="100" placeholder="進度 %" class="bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm text-slate-100">
+          </div>
+          <button type="button" onclick="savePlayRecord()" class="w-full mt-2.5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-white text-sm font-black active:scale-95">儲存紀錄</button>
+        </div>
+      </div>
+    </div>
 
     <!-- 第一步：選擇並複製 (主卡片) -->
     <section class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70 relative">
@@ -609,12 +655,12 @@
             document.getElementById('label-goal').textContent = state.goal;
             updatePrompt();
           }
-          renderAtlas();
+          renderAtlas(); renderRecords();
           return;
         }
       } catch (e) {}
       setGrade('p4');
-      renderAtlas();
+      renderAtlas(); renderRecords();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closePopover(); closeSandboxModal(); closeGoogleSitesModal(); }
@@ -785,10 +831,13 @@
 
 
     // 圖鑑版圖：年級地圖 + 全校共享進度（localStorage + 共享碼匯出/匯入）
-    let atlasGames = {};
+    let atlasGames = {}, atlasLinks = {}, atlasRecords = [], atlasPrivate = {}, currentTopic = null;
     try { atlasGames = JSON.parse(localStorage.getItem('atlasGames') || '{}'); } catch(e) { atlasGames = {}; }
+    try { atlasLinks = JSON.parse(localStorage.getItem('atlasLinks') || '{}'); } catch(e) { atlasLinks = {}; }
+    try { atlasRecords = JSON.parse(localStorage.getItem('atlasRecords') || '[]'); } catch(e) { atlasRecords = []; }
+    try { atlasPrivate = JSON.parse(localStorage.getItem('atlasPrivate') || '{}'); } catch(e) { atlasPrivate = {}; }
     function atlasKey(g,t){ return g + '|' + t; }
-    function saveAtlas(){ try { localStorage.setItem('atlasGames', JSON.stringify(atlasGames)); } catch(e){} }
+    function saveAtlas(){ try { localStorage.setItem('atlasGames', JSON.stringify(atlasGames)); localStorage.setItem('atlasLinks', JSON.stringify(atlasLinks)); localStorage.setItem('atlasRecords', JSON.stringify(atlasRecords.slice(0,500))); localStorage.setItem('atlasPrivate', JSON.stringify(atlasPrivate)); } catch(e){} }
     function renderAtlas(){
       const wrap = document.getElementById('atlas-maps'); if(!wrap) return;
       let total=0, done=0; wrap.innerHTML='';
@@ -803,18 +852,82 @@
           const cell=document.createElement('div');
           cell.className='atlas-cell '+(has?('atlas-has atlas-'+g):'atlas-none');
           cell.innerHTML='<div class="text-[11px] opacity-80">第'+(i+1)+'格 '+(has?'🎮':'⬜')+'</div><div class="text-sm leading-snug mt-1">'+t.title+'</div>';
-          const use=document.createElement('button'); use.type='button'; use.textContent='用呢課生成提示詞';
+          const use=document.createElement('button'); use.type='button'; use.textContent='入課題：整遊戲／玩遊戲 →';
           use.className='mt-2 text-[11px] font-bold underline underline-offset-2';
-          use.onclick=()=>selectAtlasTopic(g,t.title);
-          const tog=document.createElement('button'); tog.type='button'; tog.textContent=has?'✓ 已有遊戲':'＋ 標記有遊戲';
+          use.onclick=()=>openTopicModal(g,t.title);
+          const tog=document.createElement('button'); tog.type='button'; tog.textContent=has?'✓ 已分享入圖鑑':'🔒 未分享・入課題整／玩';
           tog.className='block mt-1.5 text-[11px] font-black px-2 py-1 rounded-full '+(has?'bg-slate-950/85 text-amber-300':'bg-slate-700 text-slate-200');
-          tog.onclick=()=>{ const k=atlasKey(g,t.title); if(atlasGames[k]) delete atlasGames[k]; else atlasGames[k]=true; saveAtlas(); renderAtlas(); showToast(atlasGames[k]?'🎮 已標記：呢課有遊戲，版圖變彩色！':'已取消標記，版圖變灰色。'); };
+          tog.onclick=()=>openTopicModal(g,t.title);
           cell.appendChild(use); cell.appendChild(tog); grid.appendChild(cell);
         });
         sec.appendChild(grid); wrap.appendChild(sec);
       });
       document.getElementById('atlas-total-label').textContent=done+' / '+total+' 課已有遊戲（'+Math.round(done/total*100)+'%）';
       document.getElementById('atlas-total-bar').style.width=(done/total*100)+'%';
+    }
+
+    function addRecord(type,g,title,player,score,progress){
+      atlasRecords.unshift({type:type,grade:curriculumData[g].name,topic:title,player:player||'',score:score,progress:progress,time:new Date().toLocaleString('zh-HK',{hour12:false})});
+      atlasRecords=atlasRecords.slice(0,500);
+    }
+    function renderRecords(){
+      const wrap=document.getElementById('atlas-records'); if(!wrap) return;
+      if(!atlasRecords.length){ wrap.innerHTML='<p class="text-slate-500">未有紀錄，整好 game 或者玩完記錄一次就會出現。</p>'; return; }
+      wrap.innerHTML=atlasRecords.slice(0,30).map(r=>'<div class="flex flex-wrap gap-x-2 gap-y-0.5 bg-slate-900/80 border border-slate-700/70 rounded-xl px-3 py-2"><span>'+(r.type==='made'?'🛠️ 整咗 game':'🎮 玩過')+'</span><span class="font-bold text-slate-200">'+r.grade+'・'+r.topic+'</span>'+(r.player?'<span class="text-amber-300">'+r.player+'</span>':'')+(r.score!==''&&r.score!=null?'<span>分數 '+r.score+'</span>':'')+(r.progress!==''&&r.progress!=null?'<span>進度 '+r.progress+'%</span>':'')+'<span class="text-slate-500 text-[11px]">'+r.time+'</span></div>').join('');
+    }
+    function openTopicModal(g,title){
+      currentTopic={grade:g,title:title};
+      document.getElementById('topic-modal-title').textContent=curriculumData[g].name+'・'+title;
+      const k=atlasKey(g,title);
+      document.getElementById('topic-modal-sub').textContent=atlasGames[k]?'呢課已有遊戲（彩色格），可以玩，或者再整新版。':'呢課未有遊戲（灰色格），撳整遊戲生成提示詞。';
+      document.getElementById('topic-game-link').value=atlasPrivate[k]||atlasLinks[k]||'';
+      document.getElementById('share-flow').classList.toggle('hidden', !atlasPrivate[k]);
+      document.getElementById('share-ask').classList.add('hidden');
+      document.getElementById('topic-modal').classList.remove('hidden');
+    }
+    function closeTopicModal(){ document.getElementById('topic-modal').classList.add('hidden'); }
+    function makeGameFromTopic(){ if(!currentTopic) return; closeTopicModal(); selectAtlasTopic(currentTopic.grade,currentTopic.title); }
+    function playGameFromTopic(){
+      if(!currentTopic) return; const link=atlasLinks[atlasKey(currentTopic.grade,currentTopic.title)]||atlasPrivate[atlasKey(currentTopic.grade,currentTopic.title)];
+      if(link){ window.open(link,'_blank','noopener'); showToast('🎮 開緊已有遊戲，玩完返嚟記錄分數進度。'); }
+      else showToast('呢課未有遊戲連結，先撳整遊戲，整好貼返連結儲存。');
+    }
+    function saveGameLink(){
+      if(!currentTopic) return; const link=document.getElementById('topic-game-link').value.trim();
+      if(!/^https?:\/\//.test(link)){ showToast('⚠️ 請貼正確遊戲連結（https:// 開頭）。'); return; }
+      const k=atlasKey(currentTopic.grade,currentTopic.title);
+      atlasPrivate[k]=link; saveAtlas();
+      document.getElementById('share-flow').classList.remove('hidden');
+      document.getElementById('share-ask').classList.add('hidden');
+      showToast('🔒 已自己留住，未入圖鑑。試玩一次先，玩完問你分享唔分享。');
+    }
+    function trialPrivateGame(){
+      if(!currentTopic) return; const link=atlasPrivate[atlasKey(currentTopic.grade,currentTopic.title)];
+      if(!link){ showToast('未有私人版連結，先貼連結儲存。'); return; }
+      window.open(link,'_blank','noopener');
+      document.getElementById('share-ask').classList.remove('hidden');
+      showToast('▶️ 試玩緊，玩完返嚟揀分享定自己留。');
+    }
+    function confirmShareGame(){
+      if(!currentTopic) return; const k=atlasKey(currentTopic.grade,currentTopic.title);
+      if(!atlasPrivate[k]){ showToast('未有私人版可以分享。'); return; }
+      atlasLinks[k]=atlasPrivate[k]; atlasGames[k]=true; delete atlasPrivate[k];
+      addRecord('made',currentTopic.grade,currentTopic.title,'','','');
+      saveAtlas(); renderAtlas(); renderRecords(); openTopicModal(currentTopic.grade,currentTopic.title);
+      showToast('🌈 已分享入圖鑑，呢格變彩色，全校共享睇到。');
+    }
+    function keepPrivateGame(){
+      document.getElementById('share-ask').classList.add('hidden');
+      showToast('🔒 好，唔分享自己留，圖鑑保持灰色，全校睇唔到。');
+    }
+    function savePlayRecord(){
+      if(!currentTopic) return;
+      const player=document.getElementById('record-player').value.trim();
+      const score=document.getElementById('record-score').value;
+      const progress=document.getElementById('record-progress').value;
+      if(!player){ showToast('⚠️ 填班別學號／暱稱先記錄到邊個玩過。'); return; }
+      addRecord('played',currentTopic.grade,currentTopic.title,player,score,progress);
+      saveAtlas(); renderRecords(); showToast('📒 已記錄：'+player+' 玩過呢課。');
     }
     function selectAtlasTopic(g,title){
       setGrade(g);
@@ -826,13 +939,13 @@
       document.getElementById('prompt-output').scrollIntoView({behavior:'smooth',block:'center'});
     }
     function exportAtlas(){
-      const code=btoa(unescape(encodeURIComponent(JSON.stringify(atlasGames))));
+      const code=btoa(unescape(encodeURIComponent(JSON.stringify({games:atlasGames,links:atlasLinks,records:atlasRecords}))));
       if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(code).then(()=>showToast('📋 全校共享碼已複製，畀其他班匯入就同步到。')); }
       else { prompt('複製呢段全校共享碼：', code); }
     }
     function importAtlas(){
       const code=prompt('貼上全校共享碼：'); if(!code) return;
-      try{ const obj=JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if(typeof obj!=='object'||!obj) throw 0; atlasGames=obj; saveAtlas(); renderAtlas(); showToast('🏫 已同步全校版圖進度！'); }
+      try{ const obj=JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if(typeof obj!=='object'||!obj) throw 0; if(obj.games){ atlasGames=obj.games; atlasLinks=obj.links||{}; atlasRecords=obj.records||[]; } else atlasGames=obj; saveAtlas(); renderAtlas(); renderRecords(); showToast('🏫 已同步全校版圖進度！'); }
       catch(e){ showToast('⚠️ 共享碼唔正確，請再試一次。'); }
     }
 
