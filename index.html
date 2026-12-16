@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="AI 數學遊戲提示詞生成器：揀年級、課題同學習目標，即刻生成可貼去 Gemini／ChatGPT 嘅遊戲提示詞。">
   <meta name="theme-color" content="#bae6fd">
-  <title>🌈 滬江數學科快活谷｜AI 數學遊戲圖鑑</title>
+  <title>🌈 FUN FUN MATHS CORNER｜AI 數學遊戲圖鑑</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome -->
@@ -130,7 +130,7 @@
     .atlas-p5{background:linear-gradient(135deg,#34d399,#22d3ee)}
     .atlas-p6{background:linear-gradient(135deg,#f472b6,#a78bfa)}
 
-    /* 滬江數學科快活谷：淺色山谷草地陽光主題 */
+    /* FUN FUN MATHS CORNER：淺色山谷草地陽光主題 */
     body{background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 28%,#fef9c3 52%,#bbf7d0 78%,#86efac 100%) !important;color:#14532d !important;position:relative}
     body::before{content:'☀️';position:fixed;top:14px;right:22px;font-size:54px;filter:drop-shadow(0 0 18px #fde047);z-index:0;pointer-events:none}
     body::after{content:'⛰️🌳🌼🌳⛰️';position:fixed;left:0;right:0;bottom:-8px;font-size:44px;letter-spacing:18px;text-align:center;opacity:.55;z-index:0;pointer-events:none}
@@ -155,7 +155,7 @@
 
     .atlas-p1{background:linear-gradient(135deg,#fda4af,#fde68a)} .atlas-p2{background:linear-gradient(135deg,#7dd3fc,#a7f3d0)} .atlas-p3{background:linear-gradient(135deg,#c4b5fd,#fbcfe8)}
   
-    /* ===== 快活谷大美化：鮮明色彩・大插畫・遊戲地圖 ===== */
+    /* ===== FUN FUN MATHS CORNER 大美化：鮮明色彩・大插畫・遊戲地圖 ===== */
     body{background:linear-gradient(180deg,#38bdf8 0%,#7dd3fc 22%,#fef08a 48%,#bbf7d0 75%,#4ade80 100%) !important;overflow-x:hidden}
     body::before{content:'☀️';font-size:84px;top:6px;right:14px;animation:sunspin 14s linear infinite}
     body::after{content:'🌳🌻🌳🌷🌳🌼🌳🌻🌳';font-size:52px;opacity:.8}
@@ -290,14 +290,14 @@
   <!-- 頂部標題（參考照片中金黃色🎮標題風格） -->
   <header class="w-full max-w-5xl text-center mb-4 pt-2">
     <div class="hero-mascots" aria-hidden="true"><span>🐰</span><span>🦊</span><span>🐼</span><span>🐝</span><span>🐢</span></div>
-    <h1 class="hero-title">滬江數學科快活谷</h1>
-    <p class="mt-3"><span class="hero-sub">🌈 遊戲圖鑑大冒險・整遊戲・玩遊戲・全校共享 🎮</span></p>
+    <h1 class="hero-title">FUN FUN MATHS CORNER</h1>
+    <p class="mt-3"><span class="hero-sub">🌈 滬江小學數學科・遊戲圖鑑大冒險・整遊戲・玩遊戲・全校共享 🎮</span></p>
   </header>
 
   <main class="w-full max-w-5xl space-y-6">
 
-    <!-- 快活谷插畫：山水樹花動物吉祥物 -->
-    <svg class="valley-art" viewBox="0 0 1000 340" role="img" aria-label="快活谷大插畫：彩虹、城堡、青山河流同大吉祥物">
+    <!-- FUN FUN MATHS CORNER 插畫：山水樹花動物吉祥物 -->
+    <svg class="valley-art" viewBox="0 0 1000 340" role="img" aria-label="FUN FUN MATHS CORNER 大插畫：彩虹、城堡、青山河流同大吉祥物">
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset=".55" stop-color="#7dd3fc"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
       <rect width="1000" height="340" fill="url(#sky)"/>
       <g class="bob"><text x="40" y="80" font-size="64">☁️</text><text x="830" y="70" font-size="72">☁️</text><text x="620" y="52" font-size="46">☁️</text></g>
@@ -357,7 +357,7 @@
 <!-- 圖鑑版圖：年級地圖・全校共享進度 -->
     <section id="atlas-section" style="display:none" class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70">
       <div class="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-slate-700/60 mb-4">
-        <h2 class="text-base sm:text-lg font-bold text-slate-200">🗺️ 快活谷遊戲圖鑑版圖</h2>
+        <h2 class="text-base sm:text-lg font-bold text-slate-200">🗺️ FUN FUN MATHS CORNER 遊戲圖鑑版圖</h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30">彩色＝已有遊戲・灰色＝未有遊戲</span>
       </div>
       <p class="text-sm font-bold text-slate-400 mb-1">點玩？跟住做就得 👇</p>
@@ -1071,7 +1071,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       const box=document.getElementById('instant-choices'), fb=document.getElementById('instant-feedback');
       if(instantState.round>=instantState.total){
         document.getElementById('instant-question').textContent='🏆 完成！得分 '+instantState.score+' / '+instantState.total;
-        document.getElementById('instant-progress').textContent='快活谷吉祥物話：你好叻！🐰🐝';
+        document.getElementById('instant-progress').textContent='FUN FUN MATHS CORNER 吉祥物話：你好叻！🐰🐝';
         box.innerHTML=''; fb.textContent='⭐'.repeat(instantState.score)||'再試一次，你得嘅！';
         const again=document.createElement('button'); again.textContent='🔁 再玩一次'; again.className='px-5 py-3 rounded-2xl bg-emerald-400 font-black text-slate-950 active:scale-95';
         again.onclick=()=>startInstantGame(instantState.grade,instantState.title); box.appendChild(again); return;
