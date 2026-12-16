@@ -152,6 +152,8 @@
     .valley-art{width:100%;height:auto;display:block;border-radius:1.5rem;border:3px solid #fff;box-shadow:0 14px 34px rgba(22,101,52,.22)}
     #atlas-maps .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.65rem}
     .mascot-row{display:flex;justify-content:center;gap:.4rem;font-size:1.6rem;line-height:1;margin-top:.35rem}
+
+    .atlas-p1{background:linear-gradient(135deg,#fda4af,#fde68a)} .atlas-p2{background:linear-gradient(135deg,#7dd3fc,#a7f3d0)} .atlas-p3{background:linear-gradient(135deg,#c4b5fd,#fbcfe8)}
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -193,7 +195,7 @@
       </div>
       <p class="text-xs sm:text-sm text-slate-400 mb-3">每個年級有自己嘅遊戲版圖，撳課題格即刻用嗰課生成提示詞；整完試玩，分享先變彩色入圖鑑全校共享；唔分享就自己留。</p>
       <div class="mb-5">
-        <div class="flex justify-between text-xs font-bold text-slate-300 mb-1.5"><span>🏫 全校共享進度</span><span id="atlas-total-label">0 / 15 課已有遊戲</span></div>
+        <div class="flex justify-between text-xs font-bold text-slate-300 mb-1.5"><span>🏫 全校共享進度</span><span id="atlas-total-label">0 / 30 課已有遊戲</span></div>
         <div class="h-4 rounded-full bg-slate-800 border border-slate-700 overflow-hidden"><div id="atlas-total-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-pink-400 transition-all" style="width:0%"></div></div>
       </div>
       <div id="atlas-maps" class="space-y-6"></div>
@@ -269,6 +271,9 @@
           <i class="fa-solid fa-graduation-cap text-amber-400 mr-1"></i> 選擇年級：
         </label>
         <div class="grid grid-cols-3 gap-2.5 p-1.5 bg-slate-900/90 rounded-2xl border border-slate-700/80">
+          <button type="button" onclick="setGrade('p1')" id="btn-grade-p1" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white"><span>小學一年級</span></button>
+          <button type="button" onclick="setGrade('p2')" id="btn-grade-p2" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white"><span>小學二年級</span></button>
+          <button type="button" onclick="setGrade('p3')" id="btn-grade-p3" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white"><span>小學三年級</span></button>
           <button type="button" onclick="setGrade('p4')" id="btn-grade-p4" class="py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-amber-400 text-slate-950 shadow-md">
             <span>小學四年級</span>
           </button>
@@ -355,6 +360,22 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- 高小自由輸入遊戲元素 -->
+      <div id="free-elements-box" class="mb-5 p-4 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300">
+        <label for="free-elements" class="block text-sm font-black text-amber-800">✨ 高小自由創作：仲想加入什麼遊戲元素？</label>
+        <p class="text-[11px] text-amber-700 mt-1">P4–P6 可以自己諗，例如：太空探險、養寵物升級、雙人搶答、寶箱抽獎、自己設計角色……寫低就會加入提示詞。初小 P1–P3 揀課題即刻生成遊戲，唔使填。</p>
+        <input id="free-elements" type="text" placeholder="例如：加入太空探險地圖同寵物升級" class="w-full mt-2.5 rounded-xl px-3.5 py-3 text-sm" oninput="state.freeElements=this.value; updatePrompt();">
+      </div>
+
+      <!-- 初小即時生成遊戲 -->
+      <div id="instant-game" class="hidden mb-5 p-5 rounded-3xl bg-gradient-to-br from-sky-100 via-emerald-50 to-amber-100 border-2 border-emerald-300 text-center">
+        <h3 id="instant-title" class="font-black text-lg text-emerald-800">🎮 即時遊戲</h3>
+        <p id="instant-progress" class="text-xs font-bold text-emerald-700 mt-1"></p>
+        <div id="instant-question" class="text-3xl sm:text-4xl font-black text-slate-800 my-5"></div>
+        <div id="instant-choices" class="flex flex-wrap justify-center gap-3"></div>
+        <p id="instant-feedback" class="font-black mt-4 min-h-6"></p>
       </div>
 
       <!-- 最終生成的提示詞 (完全還原照片中介面) -->
@@ -487,6 +508,27 @@
   <script>
     // 香港及常用小學數學課程數據（精確對應照片中的「如何比較分數」、「不同分數類型」等）
     const curriculumData = {
+      p1: { name: "小學一年級 (P1)", topics: [
+        {title:"數數與順序",goals:["數數 1 至 20","認識順序與位置"]},
+        {title:"10以內加法",goals:["10以內加法","用圖像做加法"]},
+        {title:"10以內減法",goals:["10以內減法","用圖像做減法"]},
+        {title:"圖形認識",goals:["認識圓形三角形正方形長方形","分辨平面圖形"]},
+        {title:"長短與高矮比較",goals:["比較長短","比較高矮與大小"]}
+      ]},
+      p2: { name: "小學二年級 (P2)", topics: [
+        {title:"100以內數",goals:["認識100以內數","比較100以內數大小"]},
+        {title:"兩位數加法",goals:["兩位數加法不進位","兩位數加法進位"]},
+        {title:"兩位數減法",goals:["兩位數減法不退位","兩位數減法退位"]},
+        {title:"乘法初步",goals:["認識乘法是連加","2、5、10乘法表"]},
+        {title:"時間與日曆",goals:["認識時針分針","讀出整時與半時"]}
+      ]},
+      p3: { name: "小學三年級 (P3)", topics: [
+        {title:"三位數加減法",goals:["三位數加法","三位數減法"]},
+        {title:"乘法表與乘法",goals:["背誦乘法表","兩位數乘一位數"]},
+        {title:"除法初步",goals:["認識平均分","一位數除法"]},
+        {title:"分數初步",goals:["認識幾分之一","比較同分母分數"]},
+        {title:"長度與重量",goals:["認識厘米和米","認識克和公斤"]}
+      ]},
       p4: {
         name: "小學四年級 (P4)",
         topics: [
@@ -669,6 +711,7 @@
       topic: '如何比較分數',
       goal: '比較分數與基準值（例如 1/2 或 1）',
       character: '魚 🐟',
+      freeElements: '',
       exerciseBase64: null
     };
 
@@ -694,6 +737,7 @@
             document.getElementById('label-goal').textContent = state.goal;
             updatePrompt();
           }
+          const fe=document.getElementById('free-elements'); if(fe) fe.value=state.freeElements||'';
           renderAtlas(); renderRecords();
           return;
         }
@@ -710,7 +754,7 @@
       state.grade = gradeKey;
       
       // 更新按鈕樣式
-      ['p4', 'p5', 'p6'].forEach(g => {
+      ['p1','p2','p3','p4', 'p5', 'p6'].forEach(g => {
         const btn = document.getElementById(`btn-grade-${g}`);
         if (g === gradeKey) {
           btn.className = "py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 bg-amber-400 text-slate-950 shadow-md";
@@ -880,11 +924,11 @@
     function renderAtlas(){
       const wrap = document.getElementById('atlas-maps'); if(!wrap) return;
       let total=0, done=0; wrap.innerHTML='';
-      ['p4','p5','p6'].forEach(g=>{
+      ['p1','p2','p3','p4','p5','p6'].forEach(g=>{
         const data=curriculumData[g]; const gd=data.topics.filter(t=>atlasGames[atlasKey(g,t.title)]).length;
         total+=data.topics.length; done+=gd;
         const sec=document.createElement('div');
-        sec.innerHTML = '<div class="flex justify-between items-center mb-2"><h3 class="font-black text-slate-100">' + (g==='p4'?'🟠':g==='p5'?'🟢':'🟣') + ' ' + data.name + '版圖</h3><span class="text-xs font-bold text-slate-400">' + gd + ' / ' + data.topics.length + ' 課已有遊戲</span></div>';
+        sec.innerHTML = '<div class="flex justify-between items-center mb-2"><h3 class="font-black text-slate-100">' + ({p1:'🌸',p2:'🐥',p3:'🦋',p4:'🟠',p5:'🟢',p6:'🟣'}[g]) + ' ' + data.name + '版圖</h3><span class="text-xs font-bold text-slate-400">' + gd + ' / ' + data.topics.length + ' 課已有遊戲</span></div>';
         const grid=document.createElement('div'); grid.className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5';
         data.topics.forEach((t,i)=>{
           const has=!!atlasGames[atlasKey(g,t.title)];
@@ -925,7 +969,7 @@
       document.getElementById('topic-modal').classList.remove('hidden');
     }
     function closeTopicModal(){ document.getElementById('topic-modal').classList.add('hidden'); }
-    function makeGameFromTopic(){ if(!currentTopic) return; closeTopicModal(); selectAtlasTopic(currentTopic.grade,currentTopic.title); }
+    function makeGameFromTopic(){ if(!currentTopic) return; const g=currentTopic.grade,t=currentTopic.title; closeTopicModal(); selectAtlasTopic(g,t); if(['p1','p2','p3'].includes(g)) startInstantGame(g,t); else { document.getElementById('free-elements-box').scrollIntoView({behavior:'smooth',block:'center'}); showToast('✨ 高小自由創作：寫低仲想加入咩遊戲元素，提示詞會即刻更新。'); } }
     function playGameFromTopic(){
       if(!currentTopic) return; const link=atlasLinks[atlasKey(currentTopic.grade,currentTopic.title)]||atlasPrivate[atlasKey(currentTopic.grade,currentTopic.title)];
       if(link){ window.open(link,'_blank','noopener'); showToast('🎮 開緊已有遊戲，玩完返嚟記錄分數進度。'); }
@@ -967,6 +1011,44 @@
       if(!player){ showToast('⚠️ 填班別學號／暱稱先記錄到邊個玩過。'); return; }
       addRecord('played',currentTopic.grade,currentTopic.title,player,score,progress);
       saveAtlas(); renderRecords(); showToast('📒 已記錄：'+player+' 玩過呢課。');
+    }
+
+    let instantState=null;
+    function instantQuestion(g){
+      const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+      if(g==='p1'){ const a=r(1,9),b=r(1,10-a); return Math.random()<.5?{q:a+' + '+b+' = ?',a:a+b}:{q:(a+b)+' − '+b+' = ?',a:a}; }
+      if(g==='p2'){ if(Math.random()<.4){const a=r(2,5),b=r(2,10);return{q:a+' × '+b+' = ?',a:a*b};} const a=r(15,89),b=r(5,40); return Math.random()<.5?{q:a+' + '+b+' = ?',a:a+b}:{q:(a+b)+' − '+b+' = ?',a:a}; }
+      const kind=r(1,3);
+      if(kind===1){const a=r(3,9),b=r(3,9);return{q:a+' × '+b+' = ?',a:a*b};}
+      if(kind===2){const b=r(2,9),a=r(2,9);return{q:(a*b)+' ÷ '+b+' = ?',a:a};}
+      const a=r(120,800),b=r(50,300);return{q:a+' + '+b+' = ?',a:a+b};
+    }
+    function startInstantGame(g,title){
+      instantState={grade:g,title:title,round:0,score:0,total:5};
+      document.getElementById('instant-game').classList.remove('hidden');
+      document.getElementById('instant-title').textContent='🎮 '+curriculumData[g].name+'・'+title+'（即時生成遊戲）';
+      nextInstantQuestion();
+      document.getElementById('instant-game').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function nextInstantQuestion(){
+      const box=document.getElementById('instant-choices'), fb=document.getElementById('instant-feedback');
+      if(instantState.round>=instantState.total){
+        document.getElementById('instant-question').textContent='🏆 完成！得分 '+instantState.score+' / '+instantState.total;
+        document.getElementById('instant-progress').textContent='快活谷吉祥物話：你好叻！🐰🐝';
+        box.innerHTML=''; fb.textContent='⭐'.repeat(instantState.score)||'再試一次，你得嘅！';
+        const again=document.createElement('button'); again.textContent='🔁 再玩一次'; again.className='px-5 py-3 rounded-2xl bg-emerald-400 font-black text-slate-950 active:scale-95';
+        again.onclick=()=>startInstantGame(instantState.grade,instantState.title); box.appendChild(again); return;
+      }
+      const item=instantQuestion(instantState.grade); instantState.answer=item.a;
+      document.getElementById('instant-progress').textContent='第 '+(instantState.round+1)+' / '+instantState.total+' 題・得分 '+instantState.score;
+      document.getElementById('instant-question').textContent=item.q; fb.textContent=''; box.innerHTML='';
+      const opts=new Set([item.a]); while(opts.size<3){ const d=item.a+[ -2,-1,1,2,10,-10][Math.floor(Math.random()*6)]; if(d>=0) opts.add(d); }
+      [...opts].sort(()=>Math.random()-.5).forEach(v=>{
+        const b=document.createElement('button'); b.type='button'; b.textContent=v;
+        b.className='min-w-24 px-6 py-4 rounded-2xl bg-white border-2 border-emerald-300 text-2xl font-black text-emerald-800 shadow active:scale-95';
+        b.onclick=()=>{ if(v===instantState.answer){instantState.score++; fb.textContent='🎉 答啱！星星 +1 ⭐';} else fb.textContent='💪 差少少，答案係 '+instantState.answer+'，下一題加油！'; instantState.round++; setTimeout(nextInstantQuestion,900); };
+        box.appendChild(b);
+      });
     }
     function selectAtlasTopic(g,title){
       setGrade(g);
@@ -1011,7 +1093,7 @@
    - 加挑戰元素保持投入：限時挑戰、連續答啱加分、隨機驚喜題／寶箱題、每日挑戰或最高紀錄（只存本機），但難度要配合年級，唔好快到亂撳；每關完結有總結同「再玩一次／下一關」。
    - 唔好收集或上傳學生姓名、相片等個人資料；所有資料只留喺本機。
 ${state.exerciseBase64 ? `5. 【學生自學難點模仿出題】：
-   - 參考學生上載的難點題目照片（會連同呢段提示詞一齊貼上）：分析該題的數學結構、運算瓶頸與常見易錯點，在遊戲中「模仿題型結構、隨機改變數字」做變式出題與誘答設計，唔好照抄原題數字。\n` : ''}${state.exerciseBase64 ? '6' : '5'}. 【輸出規範】：
+   - 參考學生上載的難點題目照片（會連同呢段提示詞一齊貼上）：分析該題的數學結構、運算瓶頸與常見易錯點，在遊戲中「模仿題型結構、隨機改變數字」做變式出題與誘答設計，唔好照抄原題數字。\n` : ''}${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由創作遊戲元素】：請加入學生自己諗嘅元素「${state.freeElements}」，同數學課題自然結合，唔好蓋過學習目標。\n`:''}${state.exerciseBase64 ? '6' : '5'}. 【輸出規範】：
    - 直接輸出一個完整、可獨立執行的單一 HTML5 檔案（HTML、CSS、JS 全部內含，無外部依賴），可直接在瀏覽器打開或嵌入 Google Sites；唔好加解釋文字，淨係畀代碼。
    - 輸出前自己檢查一次：出題隨機唔重複、答案正確、分數排版無斜線、按鈕撳得到、無亂碼，先至輸出。`;
 
