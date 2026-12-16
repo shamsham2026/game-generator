@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="AI 數學遊戲提示詞生成器：揀年級、課題同學習目標，即刻生成可貼去 Gemini／ChatGPT 嘅遊戲提示詞。">
-  <meta name="theme-color" content="#0c101b">
-  <title>🎮 AI 數學遊戲提示詞生成器與自學出題系統</title>
+  <meta name="theme-color" content="#bae6fd">
+  <title>🌈 滬江數學科快活谷｜AI 數學遊戲圖鑑</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome -->
@@ -129,6 +129,29 @@
     .atlas-p4{background:linear-gradient(135deg,#fbbf24,#fb923c)}
     .atlas-p5{background:linear-gradient(135deg,#34d399,#22d3ee)}
     .atlas-p6{background:linear-gradient(135deg,#f472b6,#a78bfa)}
+
+    /* 滬江數學科快活谷：淺色山谷草地陽光主題 */
+    body{background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 28%,#fef9c3 52%,#bbf7d0 78%,#86efac 100%) !important;color:#14532d !important;position:relative}
+    body::before{content:'☀️';position:fixed;top:14px;right:22px;font-size:54px;filter:drop-shadow(0 0 18px #fde047);z-index:0;pointer-events:none}
+    body::after{content:'⛰️🌳🌼🌳⛰️';position:fixed;left:0;right:0;bottom:-8px;font-size:44px;letter-spacing:18px;text-align:center;opacity:.55;z-index:0;pointer-events:none}
+    header,main{position:relative;z-index:1}
+    header h1{color:#166534 !important;text-shadow:0 2px 0 #fef9c3}
+    header p{color:#166534 !important;font-weight:700}
+    section,.bg-cardbg{background:rgba(255,255,252,.94) !important;border-color:#86efac !important;box-shadow:0 14px 34px rgba(22,101,52,.18) !important}
+    [class*="bg-slate-9"],[class*="bg-slate-8"]{background:rgba(240,253,244,.92) !important}
+    [class*="text-slate-1"],[class*="text-slate-2"]{color:#14532d !important}
+    [class*="text-slate-3"],[class*="text-slate-4"]{color:#3f6212 !important}
+    [class*="text-slate-5"]{color:#65a30d !important}
+    [class*="border-slate-"]{border-color:#bbf7d0 !important}
+    .text-amber-200,.text-amber-300,.text-amber-400{color:#d97706 !important}
+    textarea,input{background:#fffbeb !important;color:#14532d !important;border-color:#fde68a !important}
+    .atlas-none{background:#e5e7eb !important;color:#6b7280 !important}
+    #topic-modal{background:rgba(20,83,45,.45) !important}
+    #atlas-records>div{background:#f0fdf4 !important;border-color:#bbf7d0 !important}
+
+    .valley-art{width:100%;height:auto;display:block;border-radius:1.5rem;border:3px solid #fff;box-shadow:0 14px 34px rgba(22,101,52,.22)}
+    #atlas-maps .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.65rem}
+    .mascot-row{display:flex;justify-content:center;gap:.4rem;font-size:1.6rem;line-height:1;margin-top:.35rem}
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -136,20 +159,36 @@
   <!-- 頂部標題（參考照片中金黃色🎮標題風格） -->
   <header class="w-full max-w-4xl text-center mb-6 pt-2">
     <h1 class="text-2xl sm:text-4xl font-black text-amber-400 flex items-center justify-center gap-3 tracking-wide">
-      <span class="text-3xl sm:text-4xl">🎮</span>
-      <span>設計提示詞</span>
+      <span class="text-3xl sm:text-4xl">☀️</span>
+      <span>滬江數學科快活谷</span><span class="text-3xl sm:text-4xl">🌈</span>
     </h1>
     <p class="text-slate-400 text-xs sm:text-sm mt-1.5">
-      專為小學課堂與自學設計・支援隨機出題、防亂碼與題目拍照！
+      ⛰️ 山谷草地陽光・遊戲圖鑑版圖・整遊戲玩遊戲・全校共享 🌳
     </p>
   </header>
 
   <main class="w-full max-w-4xl space-y-6">
 
+    <!-- 快活谷插畫：山水樹花動物吉祥物 -->
+    <svg class="valley-art" viewBox="0 0 900 260" role="img" aria-label="快活谷插畫：陽光彩虹、青山、河流、樹木花朵同動物吉祥物">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
+      <rect width="900" height="260" fill="url(#sky)"/>
+      <circle cx="800" cy="48" r="34" fill="#fde047"/><g stroke="#facc15" stroke-width="6" stroke-linecap="round"><path d="M800 2v14M800 80v14M754 48h14M832 48h14M768 16l10 10M822 70l10 10M832 16l-10 10M778 70l-10 10"/></g>
+      <path d="M90 150a150 150 0 0 1 300 0" fill="none" stroke="#f87171" stroke-width="14"/><path d="M112 150a128 128 0 0 1 256 0" fill="none" stroke="#fbbf24" stroke-width="14"/><path d="M134 150a106 106 0 0 1 212 0" fill="none" stroke="#4ade80" stroke-width="14"/><path d="M156 150a84 84 0 0 1 168 0" fill="none" stroke="#60a5fa" stroke-width="14"/>
+      <polygon points="0,260 180,90 360,260" fill="#4ade80"/><polygon points="240,260 450,60 660,260" fill="#22c55e"/><polygon points="560,260 740,100 900,260" fill="#86efac"/>
+      <polygon points="450,60 405,105 495,105" fill="#fff"/>
+      <path d="M430 260c30-45-25-60 5-95 25-30 5-55 20-85" fill="none" stroke="#38bdf8" stroke-width="26" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="450" cy="252" rx="470" ry="34" fill="#bbf7d0"/>
+      <g font-size="42"><text x="52" y="228">🌳</text><text x="150" y="244">🌲</text><text x="650" y="236">🌳</text><text x="760" y="248">🌴</text><text x="300" y="250">🌻</text><text x="560" y="252">🌷</text><text x="690" y="200">🦋</text><text x="120" y="90">🐦</text><text x="610" y="80">🦅</text></g>
+      <g font-size="54"><text x="205" y="238">🐰</text><text x="520" y="240">🐝</text><text x="700" y="242">🦊</text><text x="90" y="252">🐢</text><text x="800" y="220">🐼</text></g>
+      <g><rect x="330" y="178" rx="18" width="240" height="42" fill="#fff" opacity=".92"/><text x="450" y="206" text-anchor="middle" font-size="22" font-weight="900" fill="#166534">快活谷吉祥物陪你玩數學！</text></g>
+    </svg>
+    <div class="mascot-row" aria-hidden="true">🌸🐰🌼🐝🌻🦊🌷🐢🌺🐼🌸</div>
+
     <!-- 圖鑑版圖：年級地圖・全校共享進度 -->
     <section class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70">
       <div class="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-slate-700/60 mb-4">
-        <h2 class="text-base sm:text-lg font-bold text-slate-200">🗺️ 遊戲圖鑑版圖</h2>
+        <h2 class="text-base sm:text-lg font-bold text-slate-200">🗺️ 快活谷遊戲圖鑑版圖</h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30">彩色＝已有遊戲・灰色＝未有遊戲</span>
       </div>
       <p class="text-xs sm:text-sm text-slate-400 mb-3">每個年級有自己嘅遊戲版圖，撳課題格即刻用嗰課生成提示詞；整完試玩，分享先變彩色入圖鑑全校共享；唔分享就自己留。</p>
