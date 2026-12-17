@@ -262,6 +262,14 @@
     .mode-big .ic{font-size:4.6rem;line-height:1;display:block;animation:bouncey 1.8s ease-in-out infinite}
     .mode-big .t{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;display:block;margin-top:.5rem;text-shadow:0 3px 0 rgba(0,0,0,.2)}
     .mode-big .d{font-weight:800;opacity:.95;display:block;margin-top:.3rem}
+    body.gate-only{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}
+    body.gate-only #toast{display:none!important}
+    body.gate-only header,body.gate-only .valley-art,body.gate-only .mascot-row,body.gate-only #identity-bar{display:none!important}
+    body.gate-only main{flex:1;display:flex;align-items:center;width:100%}
+    body.gate-only #mode-gate{width:100%}
+    body.gate-only .mode-gate{margin-top:0}
+    body.gate-only .mode-big{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    @media(max-width:640px){body.gate-only .mode-big{min-height:40vh}}
     .back-btn{background:#fff;color:#166534;font-weight:900;border:3px solid #86efac;border-radius:999px;padding:.55rem 1.2rem;box-shadow:0 4px 0 #86efac}
     .grade-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:0 0 1rem}
     .grade-tab{padding:.75rem .2rem;border-radius:1rem;font-weight:900;background:#f0fdf4;color:#166534;border:3px solid #bbf7d0;font-size:1.05rem}
@@ -305,13 +313,13 @@
     #atlas-total-label{font-size:1.15rem;color:#fbbf24}
   </style>
 </head>
-<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
+<body class="gate-only p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
 
   <!-- 頂部標題（參考照片中金黃色🎮標題風格） -->
   <header class="w-full max-w-5xl text-center mb-4 pt-2">
     <div class="hero-mascots" aria-hidden="true"><span>🐰</span><span>🦊</span><span>🐼</span><span>🐝</span><span>🐢</span></div>
     <h1 class="hero-title">FUN FUN MATHS CORNER</h1>
-    <p class="mt-3"><span class="hero-sub">🌈 滬江小學數學科・遊戲圖鑑大冒險・整遊戲・玩遊戲・全校共享 🎮</span></p>
+    <p class="mt-3"><span class="hero-sub">🌈 滬江小學數學科・遊戲圖鑑大冒險・生成遊戲・玩遊戲・全校共享 🎮</span></p>
   </header>
 
   <main class="w-full max-w-5xl space-y-6">
@@ -344,19 +352,18 @@
 
 
     <div id="mode-gate">
-      <p class="text-center font-black text-green-900 text-lg">👋 你想點玩？揀一個先！</p>
       <div class="mode-gate">
         <button type="button" class="mode-big mode-play" onclick="chooseMode('play')"><span class="ic">🎮</span><span class="t">玩遊戲</span><span class="d">入圖鑑版圖・彩色課題即刻玩</span></button>
-        <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">整遊戲</span><span class="d">揀年級課題・生成提示詞</span></button>
+        <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">生成遊戲</span><span class="d">揀年級課題・生成提示詞</span></button>
       </div>
     </div>
     <div id="mode-bar" class="hidden" style="display:none;align-items:center;justify-content:space-between;gap:.6rem">
-      <button type="button" class="back-btn" onclick="backToGate()">⬅️ 返回揀玩／整</button>
+      <button type="button" class="back-btn" onclick="backToGate()">⬅️ 返回首頁</button>
       <span id="mode-label" class="font-black text-green-900"></span>
     </div>
-    <!-- 整遊戲第一步：揀自己年級，只整自己年級課題 -->
+    <!-- 生成遊戲第一步：揀自己年級，只整自己年級課題 -->
 <section id="grade-gate" style="display:none" class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70">
-<h2 class="text-center font-black text-green-900 text-xl">🛠️ 整遊戲・第一步：揀自己年級</h2>
+<h2 class="text-center font-black text-green-900 text-xl">🛠️ 生成遊戲・第一步：揀自己年級</h2>
 <p class="text-center font-bold text-green-800 mt-1 mb-4">只整自己年級嘅課題，揀啱年級先出嗰級課題。</p>
 <div class="grade-gate-grid">
 <button type="button" class="grade-big" style="background:linear-gradient(150deg,#ec4899,#f472b6);box-shadow:0 8px 0 #be185d" onclick="pickMakeGrade('p1')"><span class="ic">🌸</span><span class="t">小一 P1</span><span class="d">櫻花村・34 課</span></button>
@@ -404,7 +411,7 @@
       </div>
     </section>
 
-    <!-- 課題入口：整遊戲 / 玩遊戲 -->
+    <!-- 課題入口：生成遊戲 / 玩遊戲 -->
     <div id="topic-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="topic-modal-title">
       <div class="bg-cardbg border border-slate-600 rounded-3xl p-5 sm:p-6 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-start gap-3">
@@ -413,7 +420,7 @@
         </div>
         <p id="topic-modal-sub" class="text-xs text-slate-400 mt-1"></p>
         <div class="grid grid-cols-2 gap-3 mt-4">
-          <button type="button" id="modal-make-btn" onclick="makeGameFromTopic()" class="py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black active:scale-95">🛠️ 整遊戲<br><span class="text-[11px] font-bold">生成提示詞</span></button>
+          <button type="button" id="modal-make-btn" onclick="makeGameFromTopic()" class="py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black active:scale-95">🛠️ 生成遊戲<br><span class="text-[11px] font-bold">生成提示詞</span></button>
           <button type="button" id="modal-play-btn" onclick="playGameFromTopic()" class="py-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black active:scale-95">🎮 玩遊戲<br><span class="text-[11px] font-bold">開已有遊戲</span></button>
         </div>
         <label class="block text-xs font-bold text-slate-300 mt-5 mb-1.5">貼上 Gemini 生成嘅遊戲 code（HTML）</label>
@@ -585,7 +592,7 @@
     <!-- 第二步：開啟聊天機器人 (Gemini) -->
     <section id="help-section" style="display:none" class="bg-cardbg/90 rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-700/70">
       <div class="pb-3 mb-3 border-b border-slate-700/60">
-        <h2 class="text-base font-bold text-slate-300">第三步 - 貼去 Gemini 整遊戲，整完咁玩</h2>
+        <h2 class="text-base font-bold text-slate-300">第三步 - 貼去 Gemini 生成遊戲，整完咁玩</h2>
       </div>
 
       <!-- 淺灰/白漸變開啟按鈕 (還原使用者照片樣式) -->
@@ -938,10 +945,10 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
     // 圖鑑版圖：年級地圖 + 全校共享進度（localStorage + 共享碼匯出/匯入）
     let atlasGames = {}, atlasLinks = {}, atlasRecords = [], atlasPrivate = {}, atlasCodes = {}, atlasAuthors = {}, currentTopic = null;
     let appMode=null, atlasGrade='p4';
- function chooseMode(m){appMode=m;document.getElementById('mode-gate').style.display='none';var bar=document.getElementById('mode-bar');bar.classList.remove('hidden');bar.style.display='flex';document.getElementById('mode-label').textContent=m==='play'?'🎮 玩遊戲・圖鑑版圖':'🛠️ 整遊戲・第一步揀自己年級';document.getElementById('atlas-section').style.display=m==='play'?'':'none';document.getElementById('grade-gate').style.display=m==='make'?'':'none';document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';if(m==='play')renderAtlas();window.scrollTo({top:0,behavior:'smooth'});}
-function pickMakeGrade(g){setGrade(g);document.getElementById('grade-gate').style.display='none';document.getElementById('maker-section').style.display='';document.getElementById('help-section').style.display='';document.getElementById('mode-label').textContent='🛠️ 整遊戲・'+curriculumData[g].name+'（只整自己年級）';showToast('🎒 已揀'+curriculumData[g].name+'，下面只出呢級課題。');window.scrollTo({top:0,behavior:'smooth'});}
-function backToGradeGate(){document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';document.getElementById('grade-gate').style.display='';document.getElementById('mode-label').textContent='🛠️ 整遊戲・第一步揀自己年級';window.scrollTo({top:0,behavior:'smooth'});}
-    function backToGate(){appMode=null;document.getElementById('mode-gate').style.display='';var bar=document.getElementById('mode-bar');bar.classList.add('hidden');bar.style.display='none';['atlas-section','maker-section','help-section','grade-gate'].forEach(function(id){document.getElementById(id).style.display='none'});window.scrollTo({top:0,behavior:'smooth'});}
+ function chooseMode(m){document.body.classList.remove('gate-only');appMode=m;document.getElementById('mode-gate').style.display='none';var bar=document.getElementById('mode-bar');bar.classList.remove('hidden');bar.style.display='flex';document.getElementById('mode-label').textContent=m==='play'?'🎮 玩遊戲・圖鑑版圖':'🛠️ 生成遊戲・第一步揀自己年級';document.getElementById('atlas-section').style.display=m==='play'?'':'none';document.getElementById('grade-gate').style.display=m==='make'?'':'none';document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';if(m==='play')renderAtlas();window.scrollTo({top:0,behavior:'smooth'});}
+function pickMakeGrade(g){setGrade(g);document.getElementById('grade-gate').style.display='none';document.getElementById('maker-section').style.display='';document.getElementById('help-section').style.display='';document.getElementById('mode-label').textContent='🛠️ 生成遊戲・'+curriculumData[g].name+'（只整自己年級）';showToast('🎒 已揀'+curriculumData[g].name+'，下面只出呢級課題。');window.scrollTo({top:0,behavior:'smooth'});}
+function backToGradeGate(){document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';document.getElementById('grade-gate').style.display='';document.getElementById('mode-label').textContent='🛠️ 生成遊戲・第一步揀自己年級';window.scrollTo({top:0,behavior:'smooth'});}
+    function backToGate(){document.body.classList.add('gate-only');var fp=document.getElementById('ffmc-panel');if(fp)fp.style.display='none';appMode=null;document.getElementById('mode-gate').style.display='';var bar=document.getElementById('mode-bar');bar.classList.add('hidden');bar.style.display='none';['atlas-section','maker-section','help-section','grade-gate'].forEach(function(id){document.getElementById(id).style.display='none'});window.scrollTo({top:0,behavior:'smooth'});}
     function setAtlasGrade(g){atlasGrade=g;renderAtlas();}
     try { atlasGames = JSON.parse(localStorage.getItem('atlasGames') || '{}'); } catch(e) { atlasGames = {}; }
     try { atlasLinks = JSON.parse(localStorage.getItem('atlasLinks') || '{}'); } catch(e) { atlasLinks = {}; }
@@ -1007,7 +1014,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       const _t=curriculumData[g].topics.find(x=>x.title===title);
       document.getElementById('topic-modal-title').textContent=curriculumData[g].name+'・'+(_t&&_t.name?_t.name:title)+(_t&&_t.code?'（'+_t.code+'・'+_t.strand+(['數','代數','度量','圖形與空間','數據處理'].includes(_t.strand)?'範疇':'')+'）':'');
       const k=atlasKey(g,title);
-      document.getElementById('topic-modal-sub').textContent=atlasGames[k]?'呢課已有遊戲（彩色格），可以玩，或者再整新版。':'呢課未有遊戲（灰色格），撳整遊戲生成提示詞。';
+      document.getElementById('topic-modal-sub').textContent=atlasGames[k]?'呢課已有遊戲（彩色格），可以玩，或者再整新版。':'呢課未有遊戲（灰色格），撳生成遊戲生成提示詞。';
       document.getElementById('topic-game-code').value=atlasPrivate[k]||''; document.getElementById('topic-preview-frame').classList.add('hidden');
       document.getElementById('share-flow').classList.toggle('hidden', !atlasPrivate[k]);
       document.getElementById('share-ask').classList.add('hidden');
@@ -1047,7 +1054,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       if(atlasCodes[k]){ openPlayer(currentTopic.title,atlasCodes[k]); showToast('🎮 開緊作品（本機示範），玩完返嚟記錄分數。'); }
       else if(atlasPrivate[k]) openPlayer(currentTopic.title,atlasPrivate[k]);
       else if(atlasLinks[k]) window.open(atlasLinks[k],'_blank','noopener');
-      else showToast('呢課未有遊戲，先整遊戲，貼 code 預覽再確認分享。');
+      else showToast('呢課未有遊戲，先生成遊戲，貼 code 預覽再確認分享。');
     }
     function confirmShareGame(){
       if(!currentTopic) return; const k=atlasKey(currentTopic.grade,currentTopic.title);
@@ -1416,7 +1423,7 @@ function startDiag(g){
 function nextDiag(){
   if(diag.round>=diag.total)return diagResult();
   var item=diag.items[diag.round];
-  showPanel("<h3>🩺 10 題診斷・P"+diag.g+"</h3><p style='text-align:center;font-weight:900'>第 "+(diag.round+1)+" / 10 題・得分 "+diag.score+"</p><div class='ffmc-q'>"+item.q+"</div><div class='ffmc-opts'>"+item.o.map(function(v){return '<button type="button" data-v="'+v+'">'+v+"</button>";}).join("")+"</div><p class='ffmc-fb' id='ffmc-fb'></p>");
+  showPanel("<h3>🩺 數概診斷・P"+diag.g+"</h3><p style='text-align:center;font-weight:900'>第 "+(diag.round+1)+" / 10 題・得分 "+diag.score+"</p><div class='ffmc-q'>"+item.q+"</div><div class='ffmc-opts'>"+item.o.map(function(v){return '<button type="button" data-v="'+v+'">'+v+"</button>";}).join("")+"</div><p class='ffmc-fb' id='ffmc-fb'></p>");
   panel.querySelectorAll(".ffmc-opts button").forEach(function(btn){btn.onclick=function(){
     var ok=btn.dataset.v===item.a,fb=document.getElementById("ffmc-fb");
     if(ok){diag.score++;fb.textContent="🎉 答啱！";fb.style.color="#15803d";}
@@ -1428,13 +1435,13 @@ function nextDiag(){
 function diagResult(){
   var weak=Object.keys(diag.wrong).sort(function(x,y){return diag.wrong[y]-diag.wrong[x];});
   var hist=ls("ffmc_diag",[]);hist.push({date:today(),grade:diag.g,score:diag.score,weak:weak});save("ffmc_diag",hist.slice(-30));
-  var html="<h3>🏆 診斷完成！"+diag.score+" / 10</h3>";
-  if(!weak.length)html+="<div class='ffmc-card'>🌟 六個觀念都無卡住，好叻！可以挑戰高一級或者去圖鑑整遊戲。</div>";
+  var html="<h3>🏆 數概診斷完成！"+diag.score+" / 10</h3>";
+  if(!weak.length)html+="<div class='ffmc-card'>🌟 六個觀念都無卡住，好叻！可以挑戰高一級或者去圖鑑生成遊戲。</div>";
   else html+="<p style='font-weight:900;text-align:center'>唔係淨係睇分數——你卡住嘅觀念係：</p>"+weak.map(function(c){
     var f=diag.items.filter(function(i){return i.concept===c;})[0];
     return "<div class='ffmc-card'>🔍 <b>"+c+"</b>（錯 "+diag.wrong[c]+" 題）<br>跟進重點："+f.follow+"<br><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#f97316,#ec4899);margin-top:.5rem' data-practice='"+c+"'>🎯 只練呢個觀念（5 題）</button></div>";
   }).join("");
-  html+="<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:#22c55e' id='ffmc-again'>🔁 再診斷一次</button><button type='button' class='ffmc-btn' style='background:#38bdf8' id='ffmc-close'>✅ 完成</button></div>";
+  html+="<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:#22c55e' id='ffmc-again'>🔁 再做一次</button><button type='button' class='ffmc-btn' style='background:#38bdf8' id='ffmc-close'>✅ 完成</button></div>";
   showPanel(html);
   panel.querySelectorAll("[data-practice]").forEach(function(b){b.onclick=function(){startPractice(b.dataset.practice,diag.g);};});
   document.getElementById("ffmc-again").onclick=function(){openDiag(diag.g);};
@@ -1459,7 +1466,7 @@ function startPractice(concept,g){
 }
 function openDiag(g){
   g=g||3;
-  showPanel("<h3>🩺 免費 10 題診斷</h3><p style='text-align:center;font-weight:700'>做完唔止畀分數，會話你知卡喺邊個觀念，再只練嗰個觀念。揀年級：</p>"+gradeBtns(g)+"<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#f97316,#ec4899)' id='ffmc-start'>🚀 開始診斷</button></div>");
+  showPanel("<h3>🩺 數概診斷</h3>"+gradeBtns(g)+"<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#f97316,#ec4899)' id='ffmc-start'>揀年級開始</button></div>");
   panel.querySelectorAll(".ffmc-grade button").forEach(function(b){b.onclick=function(){openDiag(+b.dataset.g);};});
   document.getElementById("ffmc-start").onclick=function(){startDiag(g);};
 }
@@ -1500,16 +1507,17 @@ function openProgress(){
 }
 function init(){
   var gate=document.getElementById("mode-gate");if(!gate)return;
-  var row=el("<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#f97316,#ec4899)' id='ffmc-diag-btn'>🩺 10題診斷</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#a855f7,#38bdf8)' id='ffmc-coll-btn'>🐾 收集冊</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#22c55e,#84cc16)' id='ffmc-prog-btn'>📱 進度碼</button></div>");
-  gate.appendChild(row);
+  var row=el("<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#f97316,#ec4899)' id='ffmc-diag-btn'>🩺 數概診斷</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#a855f7,#38bdf8)' id='ffmc-coll-btn'>🐾 收集冊</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#22c55e,#84cc16)' id='ffmc-prog-btn'>📱 進度碼</button></div>");
+  var atlas=document.getElementById("atlas-section");
+  if(atlas){atlas.insertBefore(row,atlas.children[1]||null);}else{gate.appendChild(row);}
   panel=el("<section class='ffmc-panel' id='ffmc-panel' style='display:none'></section>");
-  gate.parentNode.insertBefore(panel,gate.nextSibling);
+  if(atlas){atlas.insertBefore(panel,row.nextSibling);}else{gate.parentNode.insertBefore(panel,gate.nextSibling);}
   document.getElementById("ffmc-diag-btn").onclick=function(){openDiag(3);};
   document.getElementById("ffmc-coll-btn").onclick=openCollection;
   document.getElementById("ffmc-prog-btn").onclick=openProgress;
   if(location.hash.indexOf("#ffmc=")===0){
-    if(applyProgress(location.hash.slice(6))){history.replaceState(null,"",location.pathname);setTimeout(function(){openCollection();},400);}
-  }else if(newAnimal){setTimeout(openCollection,600);}
+    if(applyProgress(location.hash.slice(6))){history.replaceState(null,"",location.pathname);}
+  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
