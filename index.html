@@ -476,6 +476,10 @@
     .path-finish .finish-sub{font-weight:800;color:#78350f;margin-top:.25rem}
     .path-finish.done{background:linear-gradient(160deg,#fef9c3,#fbbf24 55%,#f472b6);border-color:#fff}
     @media(max-width:640px){.node{width:86%}.node-row:nth-child(4n+2){padding-right:8% !important}.node-row:nth-child(4n+3){padding-left:8% !important}.path-finish .trophy{font-size:4.2rem}}
+
+    /* 首頁插畫完整顯示：唔裁切，縮細置中 */
+    .valley-art{width:min(100%,calc(min(15.5vh,150px)*2.941)) !important;height:auto !important;aspect-ratio:1000/340;margin-left:auto;margin-right:auto;display:block}
+    @media(max-width:640px){.valley-art{width:min(100%,calc(13vh*2.941)) !important}}
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -491,7 +495,7 @@
   <main class="w-full max-w-5xl space-y-6">
 
     <!-- FUN FUN MATHS CORNER 插畫：山水樹花動物吉祥物 -->
-    <svg class="valley-art" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="FUN FUN MATHS CORNER 大插畫：彩虹、城堡、青山河流同大吉祥物">
+    <svg class="valley-art" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="FUN FUN MATHS CORNER 大插畫：彩虹、城堡、青山河流同大吉祥物">
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset=".55" stop-color="#7dd3fc"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
       <rect width="1000" height="340" fill="url(#sky)"/>
       <g class="bob"><text x="40" y="80" font-size="64">☁️</text><text x="830" y="70" font-size="72">☁️</text><text x="620" y="52" font-size="46">☁️</text></g>
