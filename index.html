@@ -262,14 +262,8 @@
     .mode-big .ic{font-size:4.6rem;line-height:1;display:block;animation:bouncey 1.8s ease-in-out infinite}
     .mode-big .t{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;display:block;margin-top:.5rem;text-shadow:0 3px 0 rgba(0,0,0,.2)}
     .mode-big .d{font-weight:800;opacity:.95;display:block;margin-top:.3rem}
-    body.gate-only{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}
-    body.gate-only #toast{display:none!important}
-    body.gate-only header,body.gate-only .valley-art,body.gate-only .mascot-row,body.gate-only #identity-bar{display:none!important}
-    body.gate-only main{flex:1;display:flex;align-items:center;width:100%}
-    body.gate-only #mode-gate{width:100%}
-    body.gate-only .mode-gate{margin-top:0}
-    body.gate-only .mode-big{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
-    @media(max-width:640px){body.gate-only .mode-big{min-height:40vh}}
+    #toast{opacity:0;pointer-events:none}
+    #toast.opacity-100{opacity:1}
     .back-btn{background:#fff;color:#166534;font-weight:900;border:3px solid #86efac;border-radius:999px;padding:.55rem 1.2rem;box-shadow:0 4px 0 #86efac}
     .grade-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:0 0 1rem}
     .grade-tab{padding:.75rem .2rem;border-radius:1rem;font-weight:900;background:#f0fdf4;color:#166534;border:3px solid #bbf7d0;font-size:1.05rem}
@@ -313,7 +307,7 @@
     #atlas-total-label{font-size:1.15rem;color:#fbbf24}
   </style>
 </head>
-<body class="gate-only p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
 
   <!-- 頂部標題（參考照片中金黃色🎮標題風格） -->
   <header class="w-full max-w-5xl text-center mb-4 pt-2">
@@ -353,8 +347,8 @@
 
     <div id="mode-gate">
       <div class="mode-gate">
-        <button type="button" class="mode-big mode-play" onclick="chooseMode('play')"><span class="ic">🎮</span><span class="t">玩遊戲</span><span class="d">入圖鑑版圖・彩色課題即刻玩</span></button>
-        <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">生成遊戲</span><span class="d">揀年級課題・生成提示詞</span></button>
+        <button type="button" class="mode-big mode-play" onclick="chooseMode('play')"><span class="ic">🎮</span><span class="t">玩遊戲</span></button>
+        <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">生成遊戲</span></button>
       </div>
     </div>
     <div id="mode-bar" class="hidden" style="display:none;align-items:center;justify-content:space-between;gap:.6rem">
@@ -945,10 +939,10 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
     // 圖鑑版圖：年級地圖 + 全校共享進度（localStorage + 共享碼匯出/匯入）
     let atlasGames = {}, atlasLinks = {}, atlasRecords = [], atlasPrivate = {}, atlasCodes = {}, atlasAuthors = {}, currentTopic = null;
     let appMode=null, atlasGrade='p4';
- function chooseMode(m){document.body.classList.remove('gate-only');appMode=m;document.getElementById('mode-gate').style.display='none';var bar=document.getElementById('mode-bar');bar.classList.remove('hidden');bar.style.display='flex';document.getElementById('mode-label').textContent=m==='play'?'🎮 玩遊戲・圖鑑版圖':'🛠️ 生成遊戲・第一步揀自己年級';document.getElementById('atlas-section').style.display=m==='play'?'':'none';document.getElementById('grade-gate').style.display=m==='make'?'':'none';document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';if(m==='play')renderAtlas();window.scrollTo({top:0,behavior:'smooth'});}
+ function chooseMode(m){appMode=m;document.getElementById('mode-gate').style.display='none';var bar=document.getElementById('mode-bar');bar.classList.remove('hidden');bar.style.display='flex';document.getElementById('mode-label').textContent=m==='play'?'🎮 玩遊戲・圖鑑版圖':'🛠️ 生成遊戲・第一步揀自己年級';document.getElementById('atlas-section').style.display=m==='play'?'':'none';document.getElementById('grade-gate').style.display=m==='make'?'':'none';document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';if(m==='play')renderAtlas();window.scrollTo({top:0,behavior:'smooth'});}
 function pickMakeGrade(g){setGrade(g);document.getElementById('grade-gate').style.display='none';document.getElementById('maker-section').style.display='';document.getElementById('help-section').style.display='';document.getElementById('mode-label').textContent='🛠️ 生成遊戲・'+curriculumData[g].name+'（只整自己年級）';showToast('🎒 已揀'+curriculumData[g].name+'，下面只出呢級課題。');window.scrollTo({top:0,behavior:'smooth'});}
 function backToGradeGate(){document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';document.getElementById('grade-gate').style.display='';document.getElementById('mode-label').textContent='🛠️ 生成遊戲・第一步揀自己年級';window.scrollTo({top:0,behavior:'smooth'});}
-    function backToGate(){document.body.classList.add('gate-only');var fp=document.getElementById('ffmc-panel');if(fp)fp.style.display='none';appMode=null;document.getElementById('mode-gate').style.display='';var bar=document.getElementById('mode-bar');bar.classList.add('hidden');bar.style.display='none';['atlas-section','maker-section','help-section','grade-gate'].forEach(function(id){document.getElementById(id).style.display='none'});window.scrollTo({top:0,behavior:'smooth'});}
+    function backToGate(){var fp=document.getElementById('ffmc-panel');if(fp)fp.style.display='none';appMode=null;document.getElementById('mode-gate').style.display='';var bar=document.getElementById('mode-bar');bar.classList.add('hidden');bar.style.display='none';['atlas-section','maker-section','help-section','grade-gate'].forEach(function(id){document.getElementById(id).style.display='none'});window.scrollTo({top:0,behavior:'smooth'});}
     function setAtlasGrade(g){atlasGrade=g;renderAtlas();}
     try { atlasGames = JSON.parse(localStorage.getItem('atlasGames') || '{}'); } catch(e) { atlasGames = {}; }
     try { atlasLinks = JSON.parse(localStorage.getItem('atlasLinks') || '{}'); } catch(e) { atlasLinks = {}; }
@@ -1081,14 +1075,305 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     }
 
     let instantState=null;
-    function instantQuestion(g){
-      const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-      if(g==='p1'){ const a=r(1,9),b=r(1,10-a); return Math.random()<.5?{q:a+' + '+b+' = ?',a:a+b}:{q:(a+b)+' − '+b+' = ?',a:a}; }
-      if(g==='p2'){ if(Math.random()<.4){const a=r(2,5),b=r(2,10);return{q:a+' × '+b+' = ?',a:a*b};} const a=r(15,89),b=r(5,40); return Math.random()<.5?{q:a+' + '+b+' = ?',a:a+b}:{q:(a+b)+' − '+b+' = ?',a:a}; }
-      const kind=r(1,3);
-      if(kind===1){const a=r(3,9),b=r(3,9);return{q:a+' × '+b+' = ?',a:a*b};}
-      if(kind===2){const b=r(2,9),a=r(2,9);return{q:(a*b)+' ÷ '+b+' = ?',a:a};}
-      const a=r(120,800),b=r(50,300);return{q:a+' + '+b+' = ?',a:a+b};
+    // ---- 題目引擎：按 238 課題目標逐級出題（診斷 P1-P6＋即時遊戲 P1-P3 課題）----
+    const QR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+    const QPick=a=>a[Math.floor(Math.random()*a.length)];
+    const QShuffle=a=>[...a].sort(()=>Math.random()-.5);
+    function qOpts(ans,cands){const s=[String(ans)];for(const c of QShuffle(cands.map(String))){if(s.length>=4)break;if(!s.includes(c)&&c!=="NaN"&&c!=="undefined")s.push(c);}let k=1;while(s.length<4&&isFinite(Number(ans))){const v=String(Number(ans)+k);if(!s.includes(v))s.push(v);k++;}return QShuffle(s);}
+    function qNum(ans,deltas){return qOpts(ans,(deltas||[-10,-2,-1,1,2,10]).map(d=>ans+d).filter(v=>v>=0));}
+    function qItem(q,a,o,why,follow){return{q:q,a:String(a),o:o||qNum(Number(a)),why:why||"",follow:follow||""};}
+    function qAddSub(g,mode){
+      // mode: add/sub/mix/bracket/word ; ranges follow grade goals
+      let a,b,c;
+      if(g===1){a=QR(3,18);b=QR(2,18);
+        if(mode==="sub"||(mode!=="add"&&Math.random()<.5)){const x=Math.max(a,b),y=Math.min(a,b);return qItem(x+" − "+y+" = ?",x-y,null,"由大數減走細數。","18以內減法");}
+        if(a+b>18)b=18-a;return qItem(a+" + "+b+" = ?",a+b,null,"合起來數一數。","18以內加法");}
+      if(g===2){a=QR(125,899);b=QR(36,499);
+        if(mode==="mix"){c=QR(15,299);const ans=a+b-c;return qItem(a+" + "+b+" − "+c+" = ?",ans,qNum(ans,[-100,-10,10,100]),"由左至右計。","三位數加減混合");}
+        if(mode==="sub"||(mode!=="add"&&Math.random()<.5)){const x=QR(400,999),y=QR(150,x-100);return qItem(x+" − "+y+" = ?",x-y,qNum(x-y,[-100,-10,10,100]),"唔夠減要退位。","三位數減法");}
+        return qItem(a+" + "+b+" = ?",a+b,qNum(a+b,[-100,-10,10,100]),"逐位對齊，記得進位。","三位數加法");}
+      if(g===3){a=QR(1250,8999);b=QR(360,4999);
+        if(mode==="bracket"){const x=QR(25,99),y=QR(15,89),z=QR(5,49);const ans=x+(y-z);return qItem(x+" + ("+y+" − "+z+") = ?",ans,qNum(ans,[-10,-2,2,10]),"先計圓括號入面。","圓括號");}
+        if(mode==="mix"){c=QR(150,2999);const ans=a+b-c;return qItem(a+" + "+b+" − "+c+" = ?",ans,qNum(ans,[-100,-10,10,100]),"由左至右計。","四位數加減混合");}
+        if(mode==="sub"||(mode!=="add"&&Math.random()<.5)){const x=QR(4000,9999),y=QR(1500,x-1000);return qItem(x+" − "+y+" = ?",x-y,qNum(x-y,[-100,-10,10,100]),"唔夠減要退位。","四位數減法");}
+        return qItem(a+" + "+b+" = ?",a+b,qNum(a+b,[-100,-10,10,100]),"逐位對齊，記得進位。","四位數加法");}
+      // P4-P6 四則 / 小數四則 / 方程
+      if(g===6&&Math.random()<.4){const x=QR(2,9),b2=QR(3,20),ans=QR(4,30);const c2=x*ans+b2;
+        return qItem("x × "+x+" + "+b2+" = "+c2+"，x = ?",ans,qNum(ans,[-2,-1,1,2]),"先減 "+b2+"，再除 "+x+"。","簡易方程");}
+      if(g>=5&&Math.random()<.4){const x=(QR(12,89)/10),y=(QR(11,49)/10);const ans=Math.round(x*y*100)/100;
+        return qItem(x.toFixed(1)+" × "+y.toFixed(1)+" = ?",ans,qOpts(ans,[Math.round(x*y*10)/10,Math.round((x+y)*10)/10,Math.round(x*y*1000)/1000]),"先當整數乘，再數小數位。","小數乘法");}
+      a=QR(24,96);b=QR(3,9);c=QR(15,89);
+      if(Math.random()<.5){const ans=a*b+c;return qItem(a+" × "+b+" + "+c+" = ?",ans,qNum(ans,[-b,-10,10,b]),"先乘除，後加減。","四則混合運算");}
+      const ans=a*b-c;return qItem(a+" × "+b+" − "+c+" = ?",ans,qNum(ans,[-b,-10,10,b]),"先乘除，後加減。","四則混合運算");
+    }
+    function qMulDiv(g,topic){
+      let a,b;
+      if(g===1){const step=QPick([2,5,10]);a=QR(2,6);const seq=[step*a,step*(a+1),step*(a+2)];
+        return qItem("每 "+step+" 個一數："+seq[0]+"、"+seq[1]+"、"+seq[2]+"、？",seq[2]+step,qNum(seq[2]+step,[-step,-1,1,step]),"每次加 "+step+"。","每2、5和10個一數");}
+      if(g===2){
+        let tables=[2,3,4,5,6,7,8,9];
+        if(topic){if(/2、5和10/.test(topic))tables=[2,5,10];else if(/3和6/.test(topic))tables=[3,6];else if(/4和8/.test(topic))tables=[4,8];else if(/7、9、1和0/.test(topic))tables=[7,9,1,0];}
+        a=QPick(tables);b=QR(2,9);
+        if(/除法|分物|乘和除|乘除/.test(topic||"")||(!topic&&Math.random()<.45)){
+          if(a===0||a===1)a=QPick([2,3,4,5,6,7,8,9]);
+          if(/分物/.test(topic||"")){const r=QR(1,a-1);const total=a*b+r;
+            return qItem(total+" 粒糖平均分畀 "+a+" 人，每人幾多粒，餘幾多粒？",b+" 粒，餘 "+r+" 粒",
+              qOpts(b+" 粒，餘 "+r+" 粒",[(b+1)+" 粒，餘 "+r+" 粒",b+" 粒，餘 "+(r+1)+" 粒",(b-1)+" 粒，餘 "+r+" 粒"]),"平均分，餘數要細過人數。","分物與餘數");}
+          return qItem((a*b)+" ÷ "+a+" = ?",b,qNum(b,[-2,-1,1,2]),"諗 "+a+" × 幾多 = "+(a*b)+"。","基本除法");}
+        return qItem(a+" × "+b+" = ?",a*b,qNum(a*b,[-a,-b,b,a]),"用乘法表。","乘法表");}
+      if(g===3){
+        if(/除法|乘除/.test(topic||"")||(!topic&&Math.random()<.45)){
+          b=QR(3,9);a=/二|三位/.test(topic||"")?QR(Math.ceil(100/b),99):QR(4,Math.floor(99/b));
+          if(/三|三個數/.test(topic||"")){const c=QR(2,6);const total=a*b*c;return qItem(total+" ÷ "+b+" ÷ "+c+" = ?",a,qNum(a,[-2,-1,1,2]),"由左至右除。","三個數除法");}
+          return qItem((a*b)+" ÷ "+b+" = ?",a,qNum(a,[-10,-1,1,10]),"用乘法諗除法。","除法");}
+        if(/二|三位/.test(topic||"")){a=QR(123,499);b=QR(3,9);return qItem(a+" × "+b+" = ?",a*b,qNum(a*b,[-100,-b,b,100]),"逐位乘，記得進位。","三位數乘一位數");}
+        if(/三|三個數/.test(topic||"")){a=QR(3,9);b=QR(3,9);const c=QR(2,6);return qItem(a+" × "+b+" × "+c+" = ?",a*b*c,qNum(a*b*c,[-a,-b,b,a]),"由左至右乘。","三個數乘法");}
+        a=QR(24,99);b=QR(3,9);return qItem(a+" × "+b+" = ?",a*b,qNum(a*b,[-10,-b,b,10]),"拆開乘再加。","兩位數乘一位數");}
+      if(g===4){a=QR(24,99);b=QR(12,49);
+        if(Math.random()<.5)return qItem(a+" × "+b+" = ?",a*b,qNum(a*b,[-100,-a,a,100]),"兩位數乘兩位數，分步乘再加。","兩位數乘法");
+        return qItem((a*b)+" ÷ "+b+" = ?",a,qNum(a,[-2,-1,1,2]),"用乘法驗算除法。","除法");}
+      if(g===5){ // 分數乘除 / 小數乘法
+        if(Math.random()<.5){const d=QPick([2,3,4,5,6,8]);const n=QR(1,d-1);const k=QR(2,6);const ans=n*k;
+          return qItem(n+"/"+d+" × "+(d*k)+" = ?",ans,qNum(ans,[-2,-1,1,2]),"先約分："+(d*k)+" ÷ "+d+" = "+k+"。","分數乘法");}
+        const x=QR(12,89)/10,y=QR(3,9);const ans=Math.round(x*y*10)/10;
+        return qItem(x.toFixed(1)+" × "+y+" = ?",ans,qOpts(ans,[Math.round(x*y),Math.round((x+y)*10)/10,Math.round(x*y*100)/100]),"先乘整數，再點小數點。","小數乘法");}
+      // P6 小數除法 / 速率
+      if(Math.random()<.5){const d=QPick([2,4,5,8,10]);const ans=QR(12,89)/10;const total=Math.round(ans*d*10)/10;
+        return qItem(total.toFixed(1)+" ÷ "+d+" = ?",ans.toFixed(1),qOpts(ans.toFixed(1),[(ans+0.1).toFixed(1),(ans-0.1).toFixed(1),(ans*10).toFixed(1)]),"小數點對齊除。","小數除法");}
+      const v=QPick([40,50,60,80]);const t=QR(2,5);
+      return qItem("車以 "+v+" km/h 行 "+t+" 小時，行幾多 km？",v*t,qNum(v*t,[-v,-10,10,v]),"路程 = 速率 × 時間。","速率");}
+    function qFrac(g,topic){
+      if(g===1){const a=QR(3,9),b=QR(2,9);const total=a+b;
+        return qItem(total+" 可以分成 "+a+" 和幾多？",b,qNum(b,[-2,-1,1,2]),a+" 加幾多等於 "+total+"。","分解和合成");}
+      if(g===2){const people=QPick([2,3,4,5,6]);const each=QR(2,9);const r=QR(0,people-1);const total=people*each+r;
+        return qItem(total+" 個蘋果平均分畀 "+people+" 人，每人幾多個，餘幾多個？",each+" 個，餘 "+r+" 個",
+          qOpts(each+" 個，餘 "+r+" 個",[(each+1)+" 個，餘 "+r+" 個",each+" 個，餘 "+((r+1)%people)+" 個",(each-1)+" 個，餘 "+r+" 個"]),"平均分係除法。","分物與均分");}
+      if(g===3){
+        const d=QPick([3,4,5,6,8,10]);
+        if(/加法和減法|同分母/.test(topic||"")||(!topic&&Math.random()<.35)){
+          let a=QR(1,d-2),b=QR(1,d-a-1);
+          if(Math.random()<.5)return qItem(a+"/"+d+" + "+b+"/"+d+" = ?",(a+b)+"/"+d,qOpts((a+b)+"/"+d,[(a+b)+"/"+(d+d),Math.abs(a-b)+"/"+d,(a+b+1)+"/"+d]),"分母不變，分子相加。","同分母分數加法");
+          const x=Math.max(a,b)+1;return qItem(x+"/"+d+" − "+Math.min(a,b)+"/"+d+" = ?",(x-Math.min(a,b))+"/"+d,qOpts((x-Math.min(a,b))+"/"+d,[(x+Math.min(a,b))+"/"+d,(x-Math.min(a,b))+"/"+(d+d),(x-Math.min(a,b)+1)+"/"+d]),"分母不變，分子相減。","同分母分數減法");}
+        if(/認識\(二\)|一組/.test(topic||"")){const total=d*QR(2,6);const n=QR(1,d-1);
+          return qItem(total+" 粒糖嘅 "+n+"/"+d+" 係幾多粒？",total/d*n,qNum(total/d*n,[-2,-1,1,2]),"先分 "+d+" 份，再取 "+n+" 份。","一組物件的幾分之幾");}
+        if(/認識\(一\)/.test(topic||"")&&Math.random()<.5){const n=QR(1,d-1);
+          return qItem("一個圖形平均分成 "+d+" 份，塗色 "+n+" 份，塗色部分係幾分之幾？",n+"/"+d,qOpts(n+"/"+d,[d+"/"+n,(n+1)+"/"+d,n+"/"+(d+1)]),"分母係總份數，分子係塗色份數。","分數的認識");}
+        let a=QR(1,d-1),b=QR(1,d-1);if(a===b)b=b%d+1;const big=Math.max(a,b)+"/"+d;
+        return qItem("邊個大啲："+a+"/"+d+" 定 "+b+"/"+d+"？",big,qOpts(big,[Math.min(a,b)+"/"+d,d+"/"+Math.max(a,b),"1/"+d]),"分母相同，分子大嗰個大。","同分母分數比較");}
+      if(g===4){
+        if(Math.random()<.5){const d=QPick([3,4,5,6,8]);let rem=QR(1,d-1);while((function(x,y){while(y){const t=x%y;x=y;y=t;}return x;})(rem,d)>1)rem=rem%(d-1)+1;const whole=QR(1,3);const n=whole*d+rem;
+          return qItem(n+"/"+d+" 寫成帶分數係？",whole+"又"+rem+"/"+d,qOpts(whole+"又"+rem+"/"+d,[(whole+1)+"又"+rem+"/"+d,whole+"又"+d+"/"+rem,rem+"又"+whole+"/"+d]),"分子除分母，商係整數部分。","假分數與帶分數互化");}
+        const x=QR(1,9);return qItem("0."+x+" 寫成分數係？",x+"/10",qOpts(x+"/10",[x+"/100","10/"+x,(x+1)+"/10"]),"一位小數即十分之幾。","小數與分數互化");}
+      if(g===5){
+        if(Math.random()<.5){const pairs=[[1,2,1,3],[2,3,3,4],[3,5,2,3],[5,6,3,4],[1,4,1,3]];const p=QPick(pairs);
+          const left=p[0]/p[1],right=p[2]/p[3];const big=left>right?p[0]+"/"+p[1]:p[2]+"/"+p[3];const small=left>right?p[2]+"/"+p[3]:p[0]+"/"+p[1];
+          return qItem("邊個大啲："+p[0]+"/"+p[1]+" 定 "+p[2]+"/"+p[3]+"？",big,qOpts(big,[small,"1/2","1"]),"通分母再比較。","異分母分數比較");}
+        const pair=QPick([[2,3],[2,5],[3,4],[3,5],[4,5]]);const d1=pair[0],d2=pair[1];const lcm=d1*d2/ (function(a,b){while(b){const t=a%b;a=b;b=t;}return a;})(d1,d2);
+        const a=1,b=1;const num=lcm/d1+lcm/d2;
+        return qItem(a+"/"+d1+" + "+b+"/"+d2+" = ?",num+"/"+lcm,qOpts(num+"/"+lcm,["2/"+(d1+d2),num+"/"+(d1+d2),(num+1)+"/"+lcm]),"先通分母。","異分母分數加法");}
+      // P6 百分數互化 / 比較
+      const p=QPick([[25,"1/4",0.25],[50,"1/2",0.5],[75,"3/4",0.75],[20,"1/5",0.2],[40,"2/5",0.4],[10,"1/10",0.1]]);
+      if(Math.random()<.5)return qItem(p[0]+"% 寫成分數係？",p[1],qOpts(p[1],["1/"+p[0],p[0]+"/10","1/"+(100-p[0])]),"百分數即百分之幾，再約簡。","百分數與分數互化");
+      return qItem(p[0]+"% 寫成小數係？",p[2],qOpts(p[2],[p[0]/10,p[0]/1000,1-p[2]]),"百分數除 100。","百分數與小數互化");
+    }
+    function qPlace(g){
+      if(g===1){const kind=QR(1,3);
+        if(kind===1){const a=QR(21,98);const tens=Math.floor(a/10),ones=a%10;
+          return qItem(a+" 入面，十位數字係幾多？",tens,qOpts(tens,[ones,tens-1,tens+1,tens+2]),"十位即係幾多個十。","個位和十位");}
+        if(kind===2){const a=QR(11,99);const even=a%2===0;
+          return qItem(a+" 係奇數定偶數？",even?"偶數":"奇數",qOpts(even?"偶數":"奇數",[even?"奇數":"偶數"]),"睇個位：0、2、4、6、8 係偶數。","奇數和偶數");}
+        const a=QR(15,90),b=a+QR(1,9);return qItem("邊個大啲："+a+" 定 "+b+"？",b,qOpts(b,[a]),"先比十位。","比較數的大小");}
+      if(g===2){const a=QR(2,9)*100+QR(1,9)*10+QR(1,9);const pos=QPick([["百位",Math.floor(a/100)*100],["十位",Math.floor(a/10)%10*10],["個位",a%10]]);
+        return qItem(a+" 入面，"+pos[0]+"數字代表幾多？",pos[1],qOpts(pos[1],[Math.floor(a/100),Math.floor(a/10)%10,a%10,pos[1]*10]),"數字企邊個位，就代表幾多。","三位數位值");}
+      if(g===3){const a=QR(1,9)*10000+QR(1,9)*1000+QR(0,9)*100+QR(0,9)*10+QR(0,9);
+        const pos=QPick([["萬位",Math.floor(a/10000)*10000],["千位",Math.floor(a/1000)%10*1000],["百位",Math.floor(a/100)%10*100]]);
+        return qItem(a+" 入面，"+pos[0]+"數字代表幾多？",pos[1],qOpts(pos[1],[Math.floor(a/10000),Math.floor(a/1000)%10,pos[1]/10,pos[1]*10]),"由右數起：個、十、百、千、萬。","五位數位值");}
+      if(g===4){const kind=QR(1,3);
+        if(kind===1){const a=QPick([12,18,24,30,36]);const factors=[1,2,3,4,6,12].filter(x=>a%x===0);const notF=QPick([5,7,8,9,10].filter(x=>a%x!==0));
+          return qItem("邊個唔係 "+a+" 嘅因數？",notF,qOpts(notF,factors.slice(0,3)),"因數要整除個數。","因數");}
+        if(kind===2){const a=QPick([11,13,17,19,23,29,31]);const comp=QPick([15,21,25,27,33,35]);
+          return qItem("邊個係質數？",a,qOpts(a,[comp,comp+2,comp+4]),"質數只有 1 同自己兩個因數。","質數和合成數");}
+        const pair=QPick([[6,8],[6,9],[8,12],[9,12],[12,18],[12,24],[18,24]]);const a=pair[0];const b=pair[1];const gcd=(function(x,y){while(y){const t=x%y;x=y;y=t;}return x;})(a,b);
+        return qItem(a+" 同 "+b+" 嘅最大公因數係幾多？",gcd,qNum(gcd,[-2,-1,1,2]),"列出公因數，揀最大。","最大公因數");}
+      if(g===5){const a=QR(123,987)*1000+QR(100,999);const rounded=Math.round(a/1000)*1000;
+        return qItem(a+" 取近似值至最接近嘅千位係幾多？",rounded,qOpts(rounded,[rounded-1000,rounded+1000,Math.round(a/100)*100]),"睇百位，四捨五入。","近似值");}
+      // P6 平均數 / 百分數應用
+      if(Math.random()<.5){const avg=QR(12,40);const vals=[avg-2,avg+2,avg];const shuffled=QShuffle(vals);
+        return qItem(shuffled.join("、")+" 嘅平均數係幾多？",avg,qNum(avg,[-2,-1,1,2]),"總和除個數。","平均數");}
+      const combo=QPick([[40,25],[50,20],[80,25],[100,10],[200,25],[60,50],[80,50]]);const base=combo[0];const pct=combo[1];const ans=base*pct/100;
+      return qItem(base+" 嘅 "+pct+"% 係幾多？",ans,qNum(ans,[-10,-5,5,10]),"百分數即每百份取幾份。","百分數的應用");
+    }
+    function qMeasure(g,topic){
+      topic=topic||"";
+      if(/星期|日期/.test(topic)){const a=QR(2,6);return qItem(a+" 星期有幾多日？",a*7,qNum(a*7,[-7,-1,1,7]),"一星期 7 日。","星期和日期");}
+      if(/年和月/.test(topic)){const leap=Math.random()<.5;return qItem((leap?"閏年":"平年")+"有幾多日？",leap?366:365,qOpts(leap?366:365,[leap?365:366,360,364]),"閏年二月有 29 日。","年和月");}
+      if(/報時/.test(topic)&&g===1){const h=QR(1,12);const half=Math.random()<.5;
+        return qItem("時針指住 "+h+" 同 "+(h%12+1)+" 之間，分針指住 6，係幾點？",h+" 時半",qOpts(h+" 時半",[h+" 時",(h%12+1)+" 時半",h+" 時 6 分"]),"分針指 6 即半時。","報時");}
+      if(/報時|活動時間/.test(topic)&&g===2){const a=QR(1,5);
+        if(Math.random()<.5)return qItem(a+" 小時 = 幾多分鐘？",a*60,qNum(a*60,[-60,-10,10,60]),"1 小時 = 60 分鐘。","活動時間");
+        const h=QR(1,11);return qItem("下午 "+h+" 時即係咩？","p.m. "+h+" 時",qOpts("p.m. "+h+" 時",["a.m. "+h+" 時","正午","午夜"]),"下午係 p.m.。","報時");}
+      if(/記時|計時工具/.test(topic)){return qItem("邊樣係古代計時工具？","日晷",qOpts("日晷",["電子手錶","手機","鬧鐘"]),"日晷用影嚟計時。","記時和計時工具");}
+      if(/重量的認識/.test(topic)){return qItem("邊樣通常重啲？","一袋米",qOpts("一袋米",["一張紙","一粒糖","一支鉛筆"]),"比較重量。","重量的認識");}
+      if(topic==="克"){return qItem("量度一粒糖嘅重量，用邊個單位啱啲？","克 (g)",qOpts("克 (g)",["公斤 (kg)","厘米 (cm)","升 (L)"]),"輕嘅物件用克。","克");}
+      if(/容量的認識/.test(topic)){return qItem("邊個容器容量大啲？","水桶",qOpts("水桶",["茶杯","湯匙","藥水樽"]),"比較容器大小。","容量的認識");}
+      if(/24小時/.test(topic)){const h=QR(1,11);return qItem("下午 "+h+" 時用 24 小時報時制係幾多時？",(h+12)+" 時",qOpts((h+12)+" 時",[h+" 時",(h+10)+" 時",(h+12)+" 時半"]),"下午加 12。","24小時報時制");}
+      if(/秒/.test(topic)){const a=QR(2,9);return qItem(a+" 分鐘 = 幾多秒？",a*60,qNum(a*60,[-60,-10,10,60]),"1 分鐘 = 60 秒。","秒");}
+      if(/毫米/.test(topic)){const a=QR(2,9);return qItem(a+" cm = 幾多 mm？",a*10,qOpts(a*10,[a*100,a+10,a]),"1 cm = 10 mm。","毫米");}
+      if(/公里/.test(topic)){const a=QR(2,9);return qItem(a+" km = 幾多 m？",a*1000,qOpts(a*1000,[a*100,a*10,a+1000]),"1 km = 1000 m。","公里");}
+      if(/公斤|克/.test(topic)){const a=QR(2,9);return qItem(a+" kg = 幾多 g？",a*1000,qOpts(a*1000,[a*100,a*10,a+1000]),"1 kg = 1000 g。","公斤和克");}
+      if(/升和毫升|容量|量度活動/.test(topic)&&g===3){const a=QR(2,5);return qItem(a+" L = 幾多 mL？",a*1000,qOpts(a*1000,[a*100,a*10,a+1000]),"1 L = 1000 mL，L 要大寫。","升和毫升");}
+      if(/厘米|永備尺|長度|量度活動/.test(topic)&&g===1){const a=QR(5,20),b=a+QR(1,9);
+        return qItem("鉛筆長 "+a+" cm，間尺長 "+b+" cm，邊樣長啲？","間尺",qOpts("間尺",["鉛筆","一樣長"]),"cm 數大嗰樣長啲。","厘米");}
+      if(/米/.test(topic)&&g===2){const a=QR(1,5),b=QR(10,90);return qItem(a+" 米 "+b+" 厘米 = 幾多厘米？",a*100+b,qOpts(a*100+b,[a*10+b,a*100+b+10,a+b]),"1 米 = 100 厘米。","米和厘米");}
+      if(/硬幣|貨幣|購物/.test(topic)){
+        if(g===1){const coins=QShuffle([1,2,5,10]).slice(0,3);const total=coins.reduce((x,y)=>x+y,0);
+          return qItem("硬幣 $"+coins.join("、$")+" 合共幾多錢？","$"+total,qOpts("$"+total,["$"+(total-1),"$"+(total+1),"$"+(total+5)]),"逐個加。","香港的硬幣");}
+        const price=QR(120,880);const pay=price>500?1000:500;
+        return qItem("買嘢 $"+price+"，畀 $"+pay+"，找幾多錢？","$"+(pay-price),qOpts("$"+(pay-price),["$"+(pay-price-10),"$"+(pay-price+10),"$"+(pay-price+100)]),"畀嘅錢減價錢。","購物活動");}
+      // generic by grade
+      if(g===1){const a=QR(1,5);return qItem(a+" 小時 = 幾多個半小時？",a*2,qNum(a*2,[-2,-1,1,2]),"1 小時有 2 個半小時。","小時");}
+      if(g===2){const a=QR(2,9);return qItem(a+" m = 幾多 cm？",a*100,qOpts(a*100,[a*10,a*1000,a+100]),"1 m = 100 cm。","米和厘米");}
+      if(g===3){const a=QR(2,9);return qItem(a+" 小時 = 幾多分鐘？",a*60,qNum(a*60,[-60,-10,10,60]),"1 小時 = 60 分鐘。","時間換算");}
+      if(g===4){const a=QR(3,15),b=QR(2,12);
+        if(Math.random()<.5)return qItem("長方形長 "+a+" cm、闊 "+b+" cm，周界係幾多 cm？",2*(a+b),qOpts(2*(a+b),[a*b,a+b,2*a+b]),"周界 = (長+闊) × 2。","長方形的周界");
+        return qItem("長方形長 "+a+" cm、闊 "+b+" cm，面積係幾多 cm²？",a*b,qOpts(a*b,[2*(a+b),a+b,a*b+10]),"面積 = 長 × 闊。","長方形和正方形的面積");}
+      if(g===5){const a=QR(4,15),b=QR(3,12),h=QR(2,10);
+        if(Math.random()<.5)return qItem("三角形底 "+a+" cm、高 "+b+" cm，面積係幾多 cm²？",a*b/2,qOpts(a*b/2,[a*b,a+b,(a+b)/2]),"三角形面積 = 底 × 高 ÷ 2。","三角形的面積");
+        return qItem("長方體長 "+a+" cm、闊 "+b+" cm、高 "+h+" cm，體積係幾多 cm³？",a*b*h,qOpts(a*b*h,[a*b+b*h,a+b+h,a*b*h/2]),"體積 = 長 × 闊 × 高。","長方體的體積");}
+      const r=QPick([7,14,21]);const circ=Math.round(2*22/7*r);
+      return qItem("圓半徑 "+r+" cm，圓周約係幾多 cm？（π 取 22/7）",circ,qOpts(circ,[Math.round(22/7*r),Math.round(22/7*r*r),circ+10]),"圓周 = 2 × π × 半徑。","圓周");
+    }
+    function qShape(g,topic){
+      topic=topic||"";
+      if(/線段/.test(topic)){return qItem("線段有幾多個端點？",2,qNum(2,[-1,1,2]),"線段兩端各一個端點。","線段和四邊形");}
+      if(/方向/.test(topic)){const dirs=[["東","南"],["南","西"],["西","北"],["北","東"]];const d=QPick(dirs);
+        return qItem("面向"+d[0]+"，右手邊係邊個方向？",d[1],qOpts(d[1],["東","南","西","北"].filter(x=>x!==d[1])),"東南西北順時針。","方向");}
+      if(/位置/.test(topic)){return qItem("書喺枱上面，枱喺書嘅邊度？","下面",qOpts("下面",["上面","左面","右面"]),"上面相反係下面。","物件的相對位置");}
+      if(/立體|角柱|圓柱|角錐|圓錐|球/.test(topic)){
+        const items=[["邊個立體圖形可以滾動？","球"],["邊個有兩個圓形底？","圓柱"],["邊個有一個尖頂同圓形底？","圓錐"],["邊個立體圖形有平面同曲面？","圓柱"]];
+        const it=QPick(items);return qItem(it[0],it[1],qOpts(it[1],["球","圓柱","圓錐","角柱"].filter(x=>x!==it[1])),"睇底同曲面。","立體圖形");}
+      if(/平行四邊形|梯形/.test(topic)){const items=[["平行四邊形對邊有咩關係？","對邊平行而且相等"],["梯形有幾多組平行邊？","一組"],["正方形同長方形都係咩圖形？","平行四邊形"]];
+        const it=QPick(items);return qItem(it[0],it[1],qOpts(it[1],["對邊平行而且相等","一組","平行四邊形","兩組"].filter(x=>x!==it[1])),"睇對邊關係。","平行四邊形和梯形");}
+      if(/正方形|長方形/.test(topic)&&g===2){const items=[["正方形四條邊有咩關係？","一樣長"],["長方形對邊有咩關係？","一樣長"],["正方形同長方形有幾多個直角？","4 個"]];
+        const it=QPick(items);return qItem(it[0],it[1],qOpts(it[1],["一樣長","4 個","唔一樣長","2 個"].filter(x=>x!==it[1])),"睇邊同角。","正方形和長方形");}
+      if(/角/.test(topic)&&g===2){const kinds=[["直角","90°"],["銳角","細過直角"],["鈍角","大過直角"]];const k=QPick(kinds);
+        return qItem(k[0]+"係點嘅角？",k[1],qOpts(k[1],["90°","細過直角","大過直角"].filter(x=>x!==k[1])),"同直角比較。","角和直角");}
+      if(/平行/.test(topic)){return qItem("邊組線永遠唔會相交？","平行線",qOpts("平行線",["垂直線","曲線","相交線"]),"平行線距離處處相等。","平行線");}
+      if(/垂直/.test(topic)){return qItem("兩條線相交成直角，叫做咩線？","垂直線",qOpts("垂直線",["平行線","曲線","斜線"]),"相交成 90°。","垂直線");}
+      if(/三角形/.test(topic)&&g===3){const kinds=[["三邊一樣長","等邊三角形"],["兩邊一樣長","等腰三角形"],["有一個直角","直角三角形"]];const k=QPick(kinds);
+        return qItem(k[0]+"嘅三角形叫做咩？",k[1],qOpts(k[1],["等邊三角形","等腰三角形","直角三角形"].filter(x=>x!==k[1])),"睇邊長同角。","三角形");}
+      if(g===4){const rel=[["所有正方形都係咩圖形？","長方形"],["正方形、長方形、菱形都係咩圖形？","平行四邊形"]];const k=QPick(rel);
+        return qItem(k[0],k[1],qOpts(k[1],["長方形","平行四邊形","梯形","三角形"].filter(x=>x!==k[1])),"睇四邊形之間嘅關係。","四邊形之間的關係");}
+      if(g===5){const r=QR(3,15);return qItem("圓半徑 "+r+" cm，直徑係幾多 cm？",r*2,qNum(r*2,[-2,-1,1,2]),"直徑 = 半徑 × 2。","圓的認識");}
+      if(g===6){const kinds=[["正方形有幾多條對稱軸？",4],["長方形（非正方形）有幾多條對稱軸？",2],["等邊三角形有幾多條對稱軸？",3]];const k=QPick(kinds);
+        return qItem(k[0],k[1],qNum(k[1],[-2,-1,1,2]),"沿對稱軸摺，兩邊重疊。","軸對稱平面圖形");}
+      if(g===2)return qShape(g,"角和直角");
+      if(g===3)return qShape(g,QPick(["三角形","平行四邊形和梯形","平行線"]));
+      const shapes=[["三角形",3],["四邊形",4],["五邊形",5],["六邊形",6]];const s=QPick(shapes);
+      return qItem(s[0]+"有幾多條邊？",s[1],qNum(s[1],[-2,-1,1,2]),"數直邊。","平面圖形");
+    }
+    function qData(g,topic){
+      const items=[["🍎","蘋果"],["🍌","香蕉"],["🍇","提子"]];const counts=QShuffle([QR(2,3),QR(4,5),QR(6,8)]);
+      const chart=items.map((it,i)=>it[0].repeat(counts[i])).join("  ");
+      const maxI=counts.indexOf(Math.max(...counts));
+      if(Math.random()<.5)return qItem(chart+" 邊種水果最多？",items[maxI][1],qOpts(items[maxI][1],items.filter((_,i)=>i!==maxI).map(x=>x[1])),"數圖形個數。","圖表闡釋");
+      const i=QR(0,2);return qItem(chart+" "+items[i][1]+"有幾多個？",counts[i],qNum(counts[i],[-2,-1,1,2]),"逐個數。","圖表闡釋");
+    }
+    function genDiagQ(concept,g){
+      if(concept==="數感與位值")return qPlace(g);
+      if(concept==="加減運算"||concept==="四則運算")return qAddSub(g);
+      if(concept==="乘除運算"||concept==="數數與分組")return qMulDiv(g);
+      if(concept==="分數與小數"||concept==="分數"||concept==="分物與均分"||concept==="分解與合成")return qFrac(g);
+      if(concept==="度量與時間")return qMeasure(g);
+      return qShape(g);
+    }
+    window.FFMC_genQ=genDiagQ;
+    function instantQuestion(g,title){
+      const grade=Number(g.slice(1));
+      const t=(curriculumData[g].topics||[]).find(x=>x.title===title);
+      const name=t?t.name:(title||"");const goals=t?t.goals.join(" "):"";
+      const topic=name+" "+goals;
+      // 課題程度：早期課題只用該課範圍
+      if(grade===1&&/認識1至20|比較數量|排次序/.test(name)){
+        const a=QR(3,19),b=a+QR(1,20-a);
+        if(/排次序/.test(name)){const n=QR(2,9);return qItem("排隊時小明前面有 "+(n-1)+" 人，小明排第幾？","第 "+n,qOpts("第 "+n,["第 "+(n-1),"第 "+(n+1),n+" 人"]),"前面人數加自己。","排次序");}
+        return qItem("邊個大啲："+a+" 定 "+b+"？",b,qOpts(b,[a]),"數一數，後面嘅數大啲。","20以內比較");}
+      if(grade===1&&/順數和倒數/.test(name)){
+        if(Math.random()<.5){const a=QR(5,18);return qItem("倒數："+a+"、"+(a-1)+"、？",a-2,qNum(a-2,[-2,-1,1,2]),"倒數每次減 1。","順數和倒數");}
+        const a=QR(2,20);const even=a%2===0;return qItem(a+" 係奇數定偶數？",even?"偶數":"奇數",qOpts(even?"偶數":"奇數",[even?"奇數":"偶數"]),"睇個位。","奇數和偶數");}
+      if(/分解和合成/.test(name)){
+        const range=name.match(/(\d+)至(\d+)/);const lo=range?Number(range[1]):2,hi=range?Number(range[2]):18;
+        const total=QR(Math.max(lo,3),hi);const a=QR(1,total-1);
+        return qItem(total+" 可以分成 "+a+" 和幾多？",total-a,qNum(total-a,[-2,-1,1,2]),a+" 加幾多等於 "+total+"。","分解和合成");}
+      if(/每2、5和10個一數/.test(name))return qMulDiv(1);
+      if(/個位和十位|認識21至100/.test(name)){
+        const a=QR(21,99);const tens=Math.floor(a/10),ones=a%10;
+        if(Math.random()<.5)return qItem(a+" 入面，十位數字係幾多？",tens,qOpts(tens,[ones,tens-1,tens+1]),"十位即係幾多個十。","個位和十位");
+        return qItem(a+" 入面，個位數字係幾多？",ones,qOpts(ones,[tens,ones+1,Math.max(0,ones-1)]),"最右邊係個位。","個位和十位");}
+      if(/點、直線和曲線/.test(name)){
+        return qItem("邊條係曲線？","彎彎嘅線",qOpts("彎彎嘅線",["直直嘅線","一個點","三角形"]),"曲線係彎嘅。","點、直線和曲線");}
+      if(/分類方法/.test(name)){
+        return qItem("將紅波同藍波分開，係按咩分類？","顏色",qOpts("顏色",["形狀","大小","重量"]),"紅同藍係顏色。","分類方法");}
+      if(grade===2&&name==="乘法的認識"){
+        const groups=QR(2,5),each=QR(2,6);
+        return qItem(groups+" 組，每組 "+each+" 粒，一共幾多粒？",groups*each,qNum(groups*each,[-each,-1,1,each]),"幾組每組幾多，用乘法。","乘法的認識");}
+      if(/奇妙的乘法/.test(name)){
+        const a=QR(3,9),b=QR(3,9);if(a===b)return qItem(a+" × "+(b+1)+" 同 "+(b+1)+" × "+a+"，邊個大啲？","一樣大",qOpts("一樣大",[a+" × "+(b+1),(b+1)+" × "+a]),"乘法交換性質。","奇妙的乘法");
+        return qItem(a+" × "+b+" 同 "+b+" × "+a+"，邊個大啲？","一樣大",qOpts("一樣大",[a+" × "+b,b+" × "+a]),"乘法交換性質。","奇妙的乘法");}
+      if(grade===2&&name==="四位數"){
+        const a=QR(1,9)*1000+QR(1,9)*100+QR(0,9)*10+QR(0,9);
+        return qItem(a+" 入面，千位數字代表幾多？",Math.floor(a/1000)*1000,qOpts(Math.floor(a/1000)*1000,[Math.floor(a/1000),Math.floor(a/100)%10*100,Math.floor(a/1000)*100]),"千位即係幾多個千。","四位數");}
+      if(grade===2&&/數數活動/.test(name)){
+        const step=QPick([20,25,50,100,200,250,500,1000]);const a=step*QR(2,5);
+        return qItem("每 "+step+" 個一數："+a+"、"+(a+step)+"、？",a+step*2,qNum(a+step*2,[-step,-1,1,step]),"每次加 "+step+"。","數數活動");}
+      if(grade===2&&name==="減法"){
+        const a=QR(45,99),b=QR(15,40),c=QR(5,20);const ans=a-b-c;
+        return qItem(a+" − "+b+" − "+c+" = ?",ans,qNum(ans,[-10,-1,1,10]),"由左至右減。","減法");}
+      if(/應用題/.test(name)){
+        // 應用題用情境，數字跟年級
+        if(/乘除/.test(name)){const a=QR(3,9),b=QR(3,9);
+          if(Math.random()<.5)return qItem("每盒有 "+b+" 粒糖，"+a+" 盒共有幾多粒？",a*b,qNum(a*b,[-b,-1,1,b]),"盒數乘每盒粒數。","乘法應用題");
+          return qItem((a*b)+" 粒糖平均放入 "+a+" 盒，每盒幾多粒？",b,qNum(b,[-2,-1,1,2]),"平均分用除法。","除法應用題");}
+        if(grade===1){const a=QR(15,60),b=QR(10,40);
+          if(Math.random()<.5)return qItem("小明有 "+a+" 張貼紙，再買 "+b+" 張，共有幾多張？",a+b,qNum(a+b,[-10,-1,1,10]),"合起來用加法。","加法應用題");
+          const x=Math.max(a,b)+20,y=Math.min(a,b);return qItem("小明有 "+x+" 張貼紙，送出 "+y+" 張，餘幾多張？",x-y,qNum(x-y,[-10,-1,1,10]),"送出用減法。","減法應用題");}
+        if(grade===2){const a=QR(150,600),b=QR(80,400);
+          if(Math.random()<.5)return qItem("圖書館有 "+a+" 本書，再入 "+b+" 本，共有幾多本？",a+b,qNum(a+b,[-100,-10,10,100]),"合起來用加法。","加法應用題");
+          const x=a+b;return qItem("圖書館有 "+x+" 本書，借出 "+b+" 本，餘幾多本？",a,qNum(a,[-100,-10,10,100]),"借出用減法。","減法應用題");}
+        const a=QR(3,9),b=QR(15,60),c=QR(20,90);
+        if(/四則|乘加|乘減/.test(name)){const ans=a*b+c;return qItem("每包 "+b+" 粒，買 "+a+" 包，再加散裝 "+c+" 粒，共有幾多粒？",ans,qNum(ans,[-b,-10,10,b]),"先乘後加。","四則應用題");}
+        const x=QR(1500,6000),y=QR(500,3000);
+        return qItem("倉庫有 "+x+" 件貨，運走 "+y+" 件，餘幾多件？",x-y,qNum(x-y,[-100,-10,10,100]),"總數減運走嘅。","加減應用題");}
+      if(name==="加法和減法")return qAddSub(grade);
+      if(/數獨/.test(name)){const row=QShuffle([1,2,3,4]);const miss=QR(0,3);const shown=row.map((v,i)=>i===miss?"？":v).join("、");
+        return qItem("數獨一行要有 1、2、3、4："+shown+"，？係幾多？",row[miss],qOpts(row[miss],[1,2,3,4].filter(v=>v!==row[miss])),"邊個數未出現？","數獨");}
+      if(/繡曲線/.test(name))return qItem("繡曲線用直線連點，連出嚟嘅圖案會點？","好似有曲線咁彎",qOpts("好似有曲線咁彎",["全部係直角","變成圓形","無圖案"]),"直線密密連，睇落似曲線。","繡曲線");
+      if(/地圖染色/.test(name))return qItem("地圖染色，相鄰地區唔同色，最多要用幾多種顏色？",4,qNum(4,[-2,-1,1,2]),"四色就夠。","地圖染色問題");
+      if(/象形圖|方塊圖|棒形圖|分類/.test(name))return qData(grade,name);
+      if(/分數/.test(name))return qFrac(grade,name);
+      if(/圓括號/.test(name))return qAddSub(grade,"bracket");
+      if(/乘加|乘減|四則/.test(name)){const a=QR(3,9),b=QR(3,9),c=QR(5,40);
+        if(/乘減/.test(name)){const ans=a*b-c;return qItem(a+" × "+b+" − "+c+" = ?",ans,qNum(ans,[-a,-1,1,a]),"先乘，後減。","乘減混合運算");}
+        const ans=a*b+c;return qItem(a+" × "+b+" + "+c+" = ?",ans,qNum(ans,[-a,-1,1,a]),"先乘，後加。","乘加混合運算");}
+      if(/加減混合/.test(name))return qAddSub(grade,"mix");
+      if(/乘法|乘和除|乘除|除法|分物/.test(name))return qMulDiv(grade,name);
+      if(/分解和合成/.test(name))return qFrac(grade,name);
+      if(/0的認識/.test(name)){const a=QR(2,18);return Math.random()<.5?qItem(a+" − "+a+" = ?",0,qOpts(0,[a,1,a+1]),"自己減自己係 0。","0的認識"):qItem(a+" + 0 = ?",a,qNum(a,[-1,1,2]),"加 0 不變。","0的認識");}
+      if(grade===1&&/加法/.test(name)&&!/基本/.test(name)){
+        if(/二/.test(name)){const a=QR(15,60),b=QR(10,40),c=QR(5,30);return qItem(a+" + "+b+" + "+c+" = ?",a+b+c,qNum(a+b+c,[-10,-1,1,10]),"三個數逐個加。","三個數加法");}
+        const a=QR(25,89),b=QR(11,69);return qItem(a+" + "+b+" = ?",a+b,qNum(a+b,[-10,-1,1,10]),"個位對個位，十位對十位。","兩位數加法");}
+      if(grade===1&&/減法/.test(name)&&!/基本/.test(name)){
+        const a=QR(35,99),b=QR(11,Math.min(69,a-10));const bb=Math.floor(b/10)*10+QR(0,a%10);
+        return qItem(a+" − "+bb+" = ?",a-bb,qNum(a-bb,[-10,-1,1,10]),"個位減個位，十位減十位。","兩位數減法（不退位）");}
+      if(grade===2&&/加法/.test(name)&&/三個數/.test(goals)){
+        const a=QR(125,600),b=QR(110,500),c=QR(105,400);return qItem(a+" + "+b+" + "+c+" = ?",a+b+c,qNum(a+b+c,[-100,-10,10,100]),"三個三位數逐個加。","三個數加法");}
+      if(/加法/.test(name)&&!/減/.test(name))return qAddSub(grade,"add");
+      if(/減法/.test(name)&&!/加/.test(name))return qAddSub(grade,"sub");
+      if(/加減|應用題/.test(name))return qAddSub(grade,"mix");
+      if(/星期|日期|年和月|報時|小時|秒|活動時間|24小時|記時|計時|硬幣|貨幣|購物|厘米|永備尺|長度|量度|米|毫米|公里|重量|克|公斤|容量|升和毫升/.test(name))return qMeasure(grade,name);
+      if(/方向|位置|圖形|三角形|四邊形|平行|垂直|角|立體|正方形|長方形|線段|點、直線/.test(name))return qShape(grade,name);
+      if(/奇數|偶數|順數|倒數|比較|排次序|個位|十位|三位數|四位數|五位數|數數活動/.test(name))return qPlace(grade);
+      return qAddSub(grade);
     }
     function startInstantGame(g,title){
       instantState={grade:g,title:title,round:0,score:0,total:5};
@@ -1106,11 +1391,11 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         const again=document.createElement('button'); again.textContent='🔁 再玩一次'; again.className='px-5 py-3 rounded-2xl bg-emerald-400 font-black text-slate-950 active:scale-95';
         again.onclick=()=>startInstantGame(instantState.grade,instantState.title); box.appendChild(again); return;
       }
-      const item=instantQuestion(instantState.grade); instantState.answer=item.a;
+      const item=instantQuestion(instantState.grade,instantState.title); instantState.answer=String(item.a);
       document.getElementById('instant-progress').textContent='第 '+(instantState.round+1)+' / '+instantState.total+' 題・得分 '+instantState.score;
       document.getElementById('instant-question').textContent=item.q; fb.textContent=''; box.innerHTML='';
-      const opts=new Set([item.a]); while(opts.size<3){ const d=item.a+[ -2,-1,1,2,10,-10][Math.floor(Math.random()*6)]; if(d>=0) opts.add(d); }
-      [...opts].sort(()=>Math.random()-.5).forEach(v=>{
+      const opts=item.o?[...new Set(item.o.map(String))].slice(0,4):[String(item.a)];
+      opts.sort(()=>Math.random()-.5).forEach(v=>{
         const b=document.createElement('button'); b.type='button'; b.textContent=v;
         b.className='min-w-24 px-6 py-4 rounded-2xl bg-white border-2 border-emerald-300 text-2xl font-black text-emerald-800 shadow active:scale-95';
         b.onclick=()=>{ if(v===instantState.answer){instantState.score++; fb.textContent='🎉 答啱！星星 +1 ⭐';} else fb.textContent='💪 差少少，答案係 '+instantState.answer+'，下一題加油！'; instantState.round++; setTimeout(nextInstantQuestion,900); };
@@ -1355,8 +1640,15 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
 <script>
 (function(){
 "use strict";
+var CONCEPTS_BY_GRADE={
+1:["數感與位值","加減運算","數數與分組","分解與合成","度量與時間","圖形與空間"],
+2:["數感與位值","加減運算","乘除運算","分物與均分","度量與時間","圖形與空間"],
+3:["數感與位值","加減運算","乘除運算","分數","度量與時間","圖形與空間"],
+4:["數感與位值","四則運算","乘除運算","分數與小數","度量與時間","圖形與空間"],
+5:["數感與位值","四則運算","乘除運算","分數與小數","度量與時間","圖形與空間"],
+6:["數感與位值","四則運算","乘除運算","分數與小數","度量與時間","圖形與空間"]};
 var ANIMALS=[["🐰","小兔子"],["🦊","小狐狸"],["🐼","熊貓"],["🐝","小蜜蜂"],["🐢","小烏龜"],["🦉","貓頭鷹"],["🐨","樹熊"]];
-var CONCEPTS=["數感與位值","加減運算","乘除運算","分數與小數","度量與時間","圖形與空間"];
+
 function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
@@ -1371,43 +1663,7 @@ var newAnimal=null;
 function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function opts(ans,gen){var s=new Set([String(ans)]);var guard=0;while(s.size<4&&guard++<60){var v=String(gen());if(v!=="NaN")s.add(v);}return [...s].sort(function(){return Math.random()-.5;});}
-function genQ(concept,g){ // g=1..6
-  var a,b,c;
-  if(concept==="數感與位值"){
-    if(g>=4&&Math.random()<.6){a=pick([0.3,0.5,0.7,0.9,1.2,2.5]);b=Math.round((a-0.01)*100)/100;
-      return{q:"邊個數大啲？",a:String(a),o:opts(a,function(){return pick([b,a+0.1,Math.round(a*10)/100]);}),why:a+" 嘅十分位大過 "+b+"，唔好淨睇小數位多唔多。",follow:"小數大小比較"};}
-    a=R(2,9)*100+R(1,9)*10+R(1,9);var pos=pick([["百位",Math.floor(a/100)*100],["十位",Math.floor(a/10)%10*10],["個位",a%10]]);
-    return{q:a+" 入面，"+pos[0]+"數字代表幾多？",a:String(pos[1]),o:opts(pos[1],function(){return pick([Math.floor(a/100),Math.floor(a/10)%10,a%10,pos[1]*10,pos[1]/10||1]);}),why:"位值要睇數字企邊個位："+pos[0]+"就係 "+pos[1]+"。",follow:"位值與數值"};
-  }
-  if(concept==="加減運算"){
-    var max=[20,100,1000,10000,100000,100000][g-1];a=R(Math.floor(max/4),max);b=R(3,Math.floor(max/2));
-    if(Math.random()<.5)return{q:a+" + "+b+" = ?",a:String(a+b),o:opts(a+b,function(){return a+b+pick([-10,-1,1,10,100,-100]);}),why:"逐位對齊加，記得進位。",follow:"加法進位"};
-    c=a+b;return{q:c+" − "+b+" = ?",a:String(a),o:opts(a,function(){return a+pick([-10,-1,1,10,100,-100]);}),why:"減法唔夠減要借位，或者用加法驗算。",follow:"減法借位"};
-  }
-  if(concept==="乘除運算"){
-    if(g===1){a=R(2,5);b=R(2,5);return{q:a+" 組，每組 "+b+" 粒糖，一共幾多粒？",a:String(a*b),o:opts(a*b,function(){return a*b+pick([-b,-1,1,b,a]);}),why:"幾組每組幾多，用乘法："+a+" × "+b+"。",follow:"乘法意義"};}
-    a=R(3,g>=5?99:12);b=R(2,g>=4?12:9);
-    if(Math.random()<.5)return{q:a+" × "+b+" = ?",a:String(a*b),o:opts(a*b,function(){return a*b+pick([-a,-b,b,a,10]);}),why:"記熟乘數表，大數可以拆開乘再加。",follow:"乘法計算"};
-    return{q:(a*b)+" ÷ "+b+" = ?",a:String(a),o:opts(a,function(){return a+pick([-2,-1,1,2,10]);}),why:"除法係乘法嘅逆運算：諗 "+b+" × 幾多 = "+(a*b)+"。",follow:"除法與乘法關係"};
-  }
-  if(concept==="分數與小數"){
-    if(g>=4&&Math.random()<.5){a=R(1,9);return{q:"0."+a+" 寫成分數係？",a:a+"/10",o:opts(a+"/10",function(){return pick([a+"/100","10/"+a,(a+1)+"/10",a+"/5"]);}),why:"一位小數即係十分之幾。",follow:"小數與分數互化"};}
-    var d=pick([2,3,4,5,6,8,10]);a=R(1,d-1);b=R(1,d-1);if(a===b)b=b%d+1;
-    var big=Math.max(a,b)+"/"+d;
-    return{q:"邊個分數大啲："+a+"/"+d+" 定 "+b+"/"+d+"？",a:big,o:opts(big,function(){return pick([Math.min(a,b)+"/"+d,d+"/"+Math.max(a,b),"1/"+d]);}),why:"分母相同，分子大嗰個就大。",follow:"同分母分數比較"};
-  }
-  if(concept==="度量與時間"){
-    var kind=pick(g>=3?["cm","ml","time","money"]:["cm","time","money"]);
-    if(kind==="cm"){a=R(2,9);return{q:a+" m = 幾多 cm？",a:String(a*100),o:opts(a*100,function(){return pick([a*10,a*1000,a+100]);}),why:"1 m = 100 cm，單位大小寫要啱：m、cm。",follow:"長度單位換算"};}
-    if(kind==="ml"){a=R(1,3);return{q:a+" L = 幾多 mL？",a:String(a*1000),o:opts(a*1000,function(){return pick([a*100,a*10,a*10000]);}),why:"1 L = 1000 mL，mL 嘅 L 要大寫。",follow:"容量單位換算"};}
-    if(kind==="time"){a=R(1,3);return{q:a+" 小時 = 幾多分鐘？",a:String(a*60),o:opts(a*60,function(){return pick([a*30,a*100,a*60+30]);}),why:"1 小時 = 60 分鐘。",follow:"時間換算"};}
-    a=R(2,9);b=R(2,9);return{q:"買 "+a+" 件 $"+b+" 嘅文具，要幾多錢？",a:"$"+(a*b),o:opts("$"+(a*b),function(){return "$"+(a*b+pick([-b,-1,1,b]));}),why:"件數 × 價錢。",follow:"貨幣計算"};
-  }
-  // 圖形與空間
-  if(g>=3&&Math.random()<.6){a=R(3,15);b=R(2,12);return{q:"長方形長 "+a+" cm、闊 "+b+" cm，周界係幾多 cm？",a:String(2*(a+b)),o:opts(2*(a+b),function(){return pick([a*b,a+b,2*a+b]);}),why:"周界 = (長+闊) × 2，唔好同面積撈亂。",follow:"周界與面積"};}
-  var shapes=[["三角形",3],["四邊形",4],["五邊形",5],["六邊形",6]];var s=pick(shapes);
-  return{q:s[0]+"有幾多條邊？",a:String(s[1]),o:opts(s[1],function(){return R(2,8);}),why:"數清楚每條直邊。",follow:"平面圖形邊數"};
-}
+function genQ(concept,g){return window.FFMC_genQ(concept,g);}
 // ---- UI ----
 var panel,diag=null;
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
@@ -1415,7 +1671,7 @@ function showPanel(html){panel.innerHTML=html;panel.style.display="";panel.scrol
 function gradeBtns(cur,fn){return '<div class="ffmc-grade">'+[1,2,3,4,5,6].map(function(g){return '<button type="button" data-g="'+g+'" class="'+(g===cur?"on":"")+'">P'+g+'</button>';}).join("")+"</div>";}
 function startDiag(g){
   diag={g:g,round:0,score:0,total:10,wrong:{},items:[]};
-  for(var i=0;i<10;i++){var c=CONCEPTS[i%CONCEPTS.length];var q=genQ(c,g);q.concept=c;diag.items.push(q);}
+  var concepts=CONCEPTS_BY_GRADE[g];for(var i=0;i<10;i++){var c=concepts[i%concepts.length];var q=genQ(c,g);q.concept=c;diag.items.push(q);}
   diag.items.sort(function(){return Math.random()-.5;});
   nextDiag();
 }
@@ -1501,10 +1757,9 @@ function openProgress(){
 function init(){
   var gate=document.getElementById("mode-gate");if(!gate)return;
   var row=el("<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#f97316,#ec4899)' id='ffmc-diag-btn'>🩺 數概診斷</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#a855f7,#38bdf8)' id='ffmc-coll-btn'>🐾 收集冊</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#22c55e,#84cc16)' id='ffmc-prog-btn'>📱 進度碼</button></div>");
-  var atlas=document.getElementById("atlas-section");
-  if(atlas){atlas.insertBefore(row,atlas.children[1]||null);}else{gate.appendChild(row);}
+  gate.appendChild(row);
   panel=el("<section class='ffmc-panel' id='ffmc-panel' style='display:none'></section>");
-  if(atlas){atlas.insertBefore(panel,row.nextSibling);}else{gate.parentNode.insertBefore(panel,gate.nextSibling);}
+  gate.parentNode.insertBefore(panel,gate.nextSibling);
   document.getElementById("ffmc-diag-btn").onclick=function(){openDiag(3);};
   document.getElementById("ffmc-coll-btn").onclick=openCollection;
   document.getElementById("ffmc-prog-btn").onclick=openProgress;
