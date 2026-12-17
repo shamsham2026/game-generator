@@ -281,8 +281,9 @@
 .howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.8rem 0}
 .howto-step{background:#fff;border:3px solid #bbf7d0;border-radius:1.2rem;padding:.8rem .7rem;text-align:center;color:#14532d}
 .howto-step .ic{font-size:2rem;display:block}
-.howto-step b{display:block;margin:.25rem 0}
-.howto-step span{font-size:.82rem;font-weight:700;color:#3f6212}
+.howto-step b{display:block;margin:.25rem 0;font-size:1.25rem}
+.step-tag{display:inline-block;background:#dc2626;color:#fff;font-weight:900;border-radius:999px;padding:.15rem .6rem;margin-right:.2rem;font-size:.95rem;vertical-align:middle}
+.howto-step span{font-size:1rem;font-weight:700;color:#3f6212}
 .howto-num{display:inline-block;background:#f97316;color:#fff;border-radius:999px;width:1.5rem;height:1.5rem;line-height:1.5rem;font-weight:900}
 @media(max-width:640px){.grade-gate-grid{grid-template-columns:repeat(2,1fr)}.mode-gate{grid-template-columns:1fr}.mode-big{padding:1.4rem 1rem}.mode-big .ic{font-size:3.6rem}.grade-tabs{grid-template-columns:repeat(3,1fr)}.path-nodes{grid-template-columns:repeat(2,1fr)}}
 
@@ -426,7 +427,7 @@
 </div>
 <div class="howto">
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">🎒</span><b>揀自己年級</b><span>只出嗰級課題</span></div>
-<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>揀課題同玩法</b><span>撳黃色掣慢慢揀</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>揀課題同玩法</b><span>入到去跟 1→2→3 做</span></div>
 <div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製提示詞</b><span>貼去 Gemini</span></div>
 <div class="howto-step"><span class="howto-num">4</span><span class="ic">🎮</span><b>試玩再分享</b><span>玩過先入圖鑑</span></div>
 </div>
@@ -508,10 +509,10 @@
       <!-- 步驟 1 標籤 -->
       <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-5">
         <h2 class="text-base sm:text-lg font-bold text-slate-300 tracking-wide flex items-center gap-2">
-          <span>第二步 - 揀自己年級課題，生成提示詞</span>
+          <span>跟住 1 → 2 → 3 做，就整到遊戲！</span>
         </h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30 font-medium">
-          <i class="fa-solid fa-hand-pointer mr-1"></i> 撳黃色掣揀課題玩法
+          👉 黃色掣撳得㗎！
         </span>
       </div>
 
@@ -520,9 +521,9 @@
 <button type="button" onclick="backToGradeGate()" class="back-btn">🔄 換年級</button>
 </div>
 <div class="howto">
-<div class="howto-step"><span class="howto-num">1</span><span class="ic">📚</span><b>揀課題</b><span>撳黃色課題掣<br>只得自己年級</span></div>
-<div class="howto-step"><span class="howto-num">2</span><span class="ic">🎲</span><b>揀玩法角色</b><span>唔知揀咩就撳<br>隨機配搭</span></div>
-<div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製提示詞</b><span>去下面第三步<br>貼去 AI</span></div>
+<div class="howto-step"><span class="howto-num">1</span><span class="ic">📚</span><b>揀一課</b><span>撳下面紅色「1 課題」<br>旁邊嘅黃色掣</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🎲</span><b>揀玩法＋角色</b><span>撳黃色掣揀<br>唔知揀咩？撳「隨機配搭」</span></div>
+<div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製 → 貼去 Gemini</b><span>撳下面大黃掣複製<br>再撳「去 Gemini」貼上</span></div>
 </div>
 
  <!-- 互動造句區域 (高度還原使用者平板照片之藍底與黃色膠囊排列) -->
@@ -539,6 +540,7 @@
           <span>，編寫程式碼製作</span>
 
           <!-- 遊戲玩法膠囊 -->
+          <span class="step-tag">2 玩法</span>
           <button type="button" id="pill-gameType" aria-haspopup="listbox" aria-label="選擇遊戲方式" onclick="openPopover('gameType', this)" class="custom-pill">
             <span id="label-gameType">接球 🧺</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
@@ -553,6 +555,7 @@
           <span>遊戲幫助學生學習</span>
 
           <!-- 課題膠囊 -->
+          <span class="step-tag">1 課題</span>
           <button type="button" id="pill-topic" aria-haspopup="listbox" aria-label="選擇教學課題" onclick="openPopover('topic', this)" class="custom-pill">
             <span id="label-topic">如何比較分數</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
@@ -569,6 +572,7 @@
           <span>」。請讓遊戲元素看起來像</span>
 
           <!-- 角色膠囊 -->
+          <span class="step-tag">2 角色</span>
           <button type="button" id="pill-character" aria-haspopup="listbox" aria-label="選擇遊戲角色" onclick="openPopover('character', this)" class="custom-pill">
             <span id="label-character">魚 🐟</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
