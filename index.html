@@ -480,6 +480,77 @@
     /* 首頁插畫完整顯示：唔裁切，縮細置中 */
     .valley-art{width:min(100%,calc(min(15.5vh,150px)*2.941)) !important;height:auto !important;aspect-ratio:1000/340;margin-left:auto;margin-right:auto;display:block}
     @media(max-width:640px){.valley-art{width:min(100%,calc(13vh*2.941)) !important}}
+
+    /* ===== 緊湊蛇形路徑：一屏睇晒起點／終點／進度（取代大卡直排） ===== */
+    .world{box-sizing:border-box;padding:.7rem .7rem .8rem}
+    .world-name{font-size:clamp(1rem,3vw,1.25rem);padding:.25rem .9rem}
+    .world-count{font-size:.78rem;padding:.22rem .7rem}
+    .world-progress{display:flex;align-items:center;gap:.55rem;text-align:left;padding:.45rem .8rem;margin-top:.55rem;border-radius:999px}
+    .world-progress .wp-end{flex:none;font-weight:900;font-size:.92rem;color:#14532d;white-space:nowrap}
+    .world-progress .wp-end.finish{color:#92400e}
+    .world-progress .bar{flex:1;height:16px;margin-top:0}
+    .world-progress .wp-text{flex:none;font-weight:900;color:#b45309;font-size:.92rem;white-space:nowrap}
+    .path-wrap{padding:.55rem 0 0;margin-top:0}
+    .path-svg{display:none}
+    .path-nodes{display:grid !important;grid-template-columns:repeat(8,1fr);grid-auto-rows:92px;gap:.4rem .5rem;padding:.35rem .15rem .15rem;position:relative;
+      background:repeating-linear-gradient(180deg,transparent 0 43px,rgba(255,255,255,.75) 43px 49px,transparent 49px 98px)}
+    .node-row{display:contents}
+    .node{box-sizing:border-box;width:auto;height:92px;min-height:0;padding:.32rem .3rem .3rem;border-radius:1.05rem;border-width:3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden}
+    .node:hover{transform:translateY(-3px) scale(1.04)}
+    .node>*{flex:none}
+    .node .node-top{display:flex;align-items:center;justify-content:center;gap:.28rem;width:100%;line-height:1}
+    .node-num{position:static;width:24px;height:24px;font-size:.82rem;border-width:2px;flex:none}
+    .node-icon{width:28px;height:28px;font-size:1.15rem;margin:0;border-width:3px;flex:none}
+    .node-star{position:static;font-size:1rem}
+    .node-title{width:100%;text-align:center;font-size:.8rem;line-height:1.15;min-height:0;margin-top:.22rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .node-code{font-size:.62rem;margin-top:.1rem;white-space:nowrap}
+    .node-badge{margin-top:.16rem;padding:.05rem .5rem;font-size:.66rem;border-width:1.5px;white-space:nowrap}
+    .node-btn{display:none}
+    .path-cell{box-sizing:border-box;height:92px;min-height:0;overflow:hidden;border-radius:1.05rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.3rem;position:relative;z-index:1}
+    .path-cell .pc-ic{font-size:1.9rem;line-height:1.05}
+    .path-cell .pc-t{font-weight:900;font-size:.95rem;line-height:1.2}
+    .path-cell .pc-s{font-weight:800;font-size:.68rem;line-height:1.25}
+    .path-cell.start{background:#fff;border:3px solid #22c55e;color:#14532d;box-shadow:0 5px 0 #15803d}
+    .path-cell.finish{background:linear-gradient(160deg,#fffbeb,#fde68a);border:3px solid #f59e0b;color:#92400e;box-shadow:0 5px 0 #d97706}
+    .path-cell.finish.done{background:linear-gradient(160deg,#fef9c3,#fbbf24 55%,#f472b6);border-color:#fff;color:#831843}
+    .path-cell.finish .pc-ic{animation:bouncey 1.6s ease-in-out infinite}
+    /* 圖鑑頁上方收緊，令路徑入一屏 */
+    #atlas-section{padding:1rem !important}
+    #atlas-section .howto{grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.45rem 0}
+    #atlas-section .howto-step{padding:.45rem .35rem;border-radius:1rem}
+    #atlas-section .howto-step .ic{font-size:1.25rem;display:inline}
+    #atlas-section .howto-step b{display:inline;font-size:.92rem;margin:0 .2rem}
+    #atlas-section .howto-step span{font-size:.78rem}
+    #atlas-section .grade-tabs{margin-bottom:.55rem;gap:.45rem}
+    #atlas-section .grade-tab{padding:.5rem .15rem;font-size:1.02rem;border-radius:1.05rem;box-shadow:0 4px 0 #bbf7d0}
+    #atlas-section .grade-tab.on{box-shadow:0 5px 0 #d97706}
+    #atlas-section .grade-tab .gt-sub{font-size:.7rem}
+    #atlas-section .mb-5{margin-bottom:.55rem !important}
+    @media(min-width:761px){.path-nodes>*:nth-child(1){grid-row:1;grid-column:1}.path-nodes>*:nth-child(2){grid-row:1;grid-column:2}.path-nodes>*:nth-child(3){grid-row:1;grid-column:3}.path-nodes>*:nth-child(4){grid-row:1;grid-column:4}.path-nodes>*:nth-child(5){grid-row:1;grid-column:5}.path-nodes>*:nth-child(6){grid-row:1;grid-column:6}.path-nodes>*:nth-child(7){grid-row:1;grid-column:7}.path-nodes>*:nth-child(8){grid-row:1;grid-column:8}.path-nodes>*:nth-child(9){grid-row:2;grid-column:8}.path-nodes>*:nth-child(10){grid-row:2;grid-column:7}.path-nodes>*:nth-child(11){grid-row:2;grid-column:6}.path-nodes>*:nth-child(12){grid-row:2;grid-column:5}.path-nodes>*:nth-child(13){grid-row:2;grid-column:4}.path-nodes>*:nth-child(14){grid-row:2;grid-column:3}.path-nodes>*:nth-child(15){grid-row:2;grid-column:2}.path-nodes>*:nth-child(16){grid-row:2;grid-column:1}.path-nodes>*:nth-child(17){grid-row:3;grid-column:1}.path-nodes>*:nth-child(18){grid-row:3;grid-column:2}.path-nodes>*:nth-child(19){grid-row:3;grid-column:3}.path-nodes>*:nth-child(20){grid-row:3;grid-column:4}.path-nodes>*:nth-child(21){grid-row:3;grid-column:5}.path-nodes>*:nth-child(22){grid-row:3;grid-column:6}.path-nodes>*:nth-child(23){grid-row:3;grid-column:7}.path-nodes>*:nth-child(24){grid-row:3;grid-column:8}.path-nodes>*:nth-child(25){grid-row:4;grid-column:8}.path-nodes>*:nth-child(26){grid-row:4;grid-column:7}.path-nodes>*:nth-child(27){grid-row:4;grid-column:6}.path-nodes>*:nth-child(28){grid-row:4;grid-column:5}.path-nodes>*:nth-child(29){grid-row:4;grid-column:4}.path-nodes>*:nth-child(30){grid-row:4;grid-column:3}.path-nodes>*:nth-child(31){grid-row:4;grid-column:2}.path-nodes>*:nth-child(32){grid-row:4;grid-column:1}.path-nodes>*:nth-child(33){grid-row:5;grid-column:1}.path-nodes>*:nth-child(34){grid-row:5;grid-column:2}.path-nodes>*:nth-child(35){grid-row:5;grid-column:3}.path-nodes>*:nth-child(36){grid-row:5;grid-column:4}.path-nodes>*:nth-child(37){grid-row:5;grid-column:5}.path-nodes>*:nth-child(38){grid-row:5;grid-column:6}.path-nodes>*:nth-child(39){grid-row:5;grid-column:7}.path-nodes>*:nth-child(40){grid-row:5;grid-column:8}.path-nodes>*:nth-child(41){grid-row:6;grid-column:8}.path-nodes>*:nth-child(42){grid-row:6;grid-column:7}.path-nodes>*:nth-child(43){grid-row:6;grid-column:6}.path-nodes>*:nth-child(44){grid-row:6;grid-column:5}.path-nodes>*:nth-child(45){grid-row:6;grid-column:4}.path-nodes>*:nth-child(46){grid-row:6;grid-column:3}.path-nodes>*:nth-child(47){grid-row:6;grid-column:2}.path-nodes>*:nth-child(48){grid-row:6;grid-column:1}}
+    @media(max-width:760px){
+      .path-nodes{grid-template-columns:repeat(5,1fr);grid-auto-rows:62px;gap:.35rem .4rem;
+        background:repeating-linear-gradient(180deg,transparent 0 28px,rgba(255,255,255,.75) 28px 34px,transparent 34px 68px)}
+      .node,.path-cell{height:62px}
+      .node{padding:.2rem .12rem .15rem}
+      .node .node-top{gap:.14rem}
+      .node-icon{width:19px;height:19px;font-size:.82rem;border-width:2px}
+      .node-num{width:19px;height:19px;font-size:.66rem}
+      .node-star{display:none}
+      .node-title{font-size:.66rem;line-height:1.12;margin-top:.14rem}
+      .node-code{display:none}
+      .node-badge{display:none}
+      .path-cell .pc-ic{font-size:1.3rem}.path-cell .pc-t{font-size:.8rem}.path-cell .pc-s{font-size:.58rem;white-space:nowrap}
+      .world{padding:.5rem .55rem .6rem}
+      .world-name{font-size:.88rem;white-space:nowrap;padding:.2rem .65rem}
+      .world-count{display:none}
+      .wp-word{display:none}
+      .world-progress{gap:.35rem;padding:.4rem .55rem}
+      .world-progress .bar{min-width:36px}
+      .world-progress .wp-end{font-size:.78rem}.world-progress .wp-text{font-size:.78rem}
+      #atlas-section .howto{grid-template-columns:repeat(2,1fr)}
+      #atlas-section .grade-tabs{grid-template-columns:repeat(3,1fr)}
+      .path-nodes>*:nth-child(1){grid-row:1;grid-column:1}.path-nodes>*:nth-child(2){grid-row:1;grid-column:2}.path-nodes>*:nth-child(3){grid-row:1;grid-column:3}.path-nodes>*:nth-child(4){grid-row:1;grid-column:4}.path-nodes>*:nth-child(5){grid-row:1;grid-column:5}.path-nodes>*:nth-child(6){grid-row:2;grid-column:5}.path-nodes>*:nth-child(7){grid-row:2;grid-column:4}.path-nodes>*:nth-child(8){grid-row:2;grid-column:3}.path-nodes>*:nth-child(9){grid-row:2;grid-column:2}.path-nodes>*:nth-child(10){grid-row:2;grid-column:1}.path-nodes>*:nth-child(11){grid-row:3;grid-column:1}.path-nodes>*:nth-child(12){grid-row:3;grid-column:2}.path-nodes>*:nth-child(13){grid-row:3;grid-column:3}.path-nodes>*:nth-child(14){grid-row:3;grid-column:4}.path-nodes>*:nth-child(15){grid-row:3;grid-column:5}.path-nodes>*:nth-child(16){grid-row:4;grid-column:5}.path-nodes>*:nth-child(17){grid-row:4;grid-column:4}.path-nodes>*:nth-child(18){grid-row:4;grid-column:3}.path-nodes>*:nth-child(19){grid-row:4;grid-column:2}.path-nodes>*:nth-child(20){grid-row:4;grid-column:1}.path-nodes>*:nth-child(21){grid-row:5;grid-column:1}.path-nodes>*:nth-child(22){grid-row:5;grid-column:2}.path-nodes>*:nth-child(23){grid-row:5;grid-column:3}.path-nodes>*:nth-child(24){grid-row:5;grid-column:4}.path-nodes>*:nth-child(25){grid-row:5;grid-column:5}.path-nodes>*:nth-child(26){grid-row:6;grid-column:5}.path-nodes>*:nth-child(27){grid-row:6;grid-column:4}.path-nodes>*:nth-child(28){grid-row:6;grid-column:3}.path-nodes>*:nth-child(29){grid-row:6;grid-column:2}.path-nodes>*:nth-child(30){grid-row:6;grid-column:1}.path-nodes>*:nth-child(31){grid-row:7;grid-column:1}.path-nodes>*:nth-child(32){grid-row:7;grid-column:2}.path-nodes>*:nth-child(33){grid-row:7;grid-column:3}.path-nodes>*:nth-child(34){grid-row:7;grid-column:4}.path-nodes>*:nth-child(35){grid-row:7;grid-column:5}.path-nodes>*:nth-child(36){grid-row:8;grid-column:5}.path-nodes>*:nth-child(37){grid-row:8;grid-column:4}.path-nodes>*:nth-child(38){grid-row:8;grid-column:3}.path-nodes>*:nth-child(39){grid-row:8;grid-column:2}.path-nodes>*:nth-child(40){grid-row:8;grid-column:1}.path-nodes>*:nth-child(41){grid-row:9;grid-column:1}.path-nodes>*:nth-child(42){grid-row:9;grid-column:2}.path-nodes>*:nth-child(43){grid-row:9;grid-column:3}.path-nodes>*:nth-child(44){grid-row:9;grid-column:4}.path-nodes>*:nth-child(45){grid-row:9;grid-column:5}.path-nodes>*:nth-child(46){grid-row:10;grid-column:5}.path-nodes>*:nth-child(47){grid-row:10;grid-column:4}.path-nodes>*:nth-child(48){grid-row:10;grid-column:3}
+    }
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -1202,30 +1273,26 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         const sec=document.createElement('div'); sec.className='world world-'+g;
         sec.innerHTML='<span class="world-deco" style="top:8px;right:14px">'+meta[2]+'</span><span class="world-deco" style="bottom:10px;left:12px;animation-delay:1s">'+meta[3]+'</span>'
           +'<div class="world-head"><h3 class="world-name">'+meta[0]+' '+data.name+'・'+meta[1]+' 圖鑑版圖</h3><span class="world-count">🗂️ 收集卡圖鑑</span></div>'
-          +'<div class="world-progress"><div class="big">⭐ 已收集 '+gd+' / '+data.topics.length+' 課</div><div class="bar"><div style="width:'+(data.topics.length?Math.round(gd/data.topics.length*100):0)+'%"></div></div><div style="font-weight:800;color:#166534;margin-top:.35rem">彩色卡＝已收集，立即遊玩；灰色卡＝未收集，按入製作該課題</div></div>';
+          +'<div class="world-progress"><span class="wp-end">🚩<span class="wp-word"> 起點</span></span><span class="wp-text">⭐ 已收集 '+gd+' / '+data.topics.length+' 課</span><div class="bar"><div style="width:'+(data.topics.length?Math.round(gd/data.topics.length*100):0)+'%"></div></div><span class="wp-text">'+(gd===data.topics.length?'🎉 全部完成！':'還差 '+(data.topics.length-gd)+' 課')+'</span><span class="wp-end finish">🏆<span class="wp-word"> 終點</span></span></div>';
         const pw=document.createElement('div'); pw.className='path-wrap';
-        pw.innerHTML='<svg class="path-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="road" d="M50 1 C 18 8, 16 15, 42 21 C 74 28, 84 34, 58 41 C 26 49, 14 55, 40 62 C 72 70, 84 77, 56 84 C 34 89, 42 94, 50 99"/><path class="trail" d="M50 1 C 18 8, 16 15, 42 21 C 74 28, 84 34, 58 41 C 26 49, 14 55, 40 62 C 72 70, 84 77, 56 84 C 34 89, 42 94, 50 99"/></svg>'
-          +'<div class="path-start">🚩 起點・'+data.name+'冒險開始！</div>';
         const nodes=document.createElement('div'); nodes.className='path-nodes';
+        const startCell=document.createElement('div'); startCell.className='path-cell start';
+        startCell.innerHTML='<span class="pc-ic">🚩</span><span class="pc-t">起點</span><span class="pc-s">冒險開始</span>';
+        nodes.appendChild(startCell);
         data.topics.forEach((t,i)=>{
           const _k=atlasKey(g,t.title); const _ws=worksFor(_k); const has=_ws.length>0;
-          const row=document.createElement('div'); row.className='node-row';
           const node=document.createElement('div'); node.className='node '+(has?'has':'none');
-          node.innerHTML='<span class="node-num">'+(i+1)+'</span>'+(has?'<span class="node-star">⭐</span>':'')
-            +'<div class="node-icon">'+topicIcon(t.title)+'</div>'
+          node.title=(t.name||t.title)+'（'+(t.code||'')+'）'+(has?'・已有 '+_ws.length+' 個遊戲'+(_ws.some(function(w){return w.author;})?'：'+_ws.map(function(w){return w.author||'';}).filter(Boolean).join('、'):''):'・未有遊戲，按入製作');
+          node.innerHTML='<span class="node-top"><span class="node-num">'+(i+1)+'</span><span class="node-icon">'+topicIcon(t.title)+'</span>'+(has?'<span class="node-star">⭐</span>':'')+'</span>'
             +'<div class="node-title">'+(t.name||t.title)+'</div>'
-            +'<div class="node-code">'+(t.code||'')+'・'+(t.strand||'')+(['數','代數','度量','圖形與空間','數據處理'].includes(t.strand)?'範疇':'')+'</div>'
-            +'<span class="node-badge">'+(has?'🌈 已收集・已有 '+_ws.length+' 個遊戲':'⬜ 未收集・灰色卡')+'</span>'
-            +(has?'<div>'+_ws.slice(0,4).map(function(w,i){return '<span class="node-author">🎮 作品 '+(i+1)+(w.author?'・'+escHtml(w.author):'')+'</span>';}).join(' ')+(_ws.length>4?'<div class="node-none-note">還有 '+(_ws.length-4)+' 個，按入看全部</div>':'')+'</div>':'<div class="node-none-note">等你來製作，製作後分享便變成彩色！同一課題可以有多個遊戲。</div>');
-          const btn=document.createElement('button'); btn.type='button'; btn.className='node-btn';
-          btn.textContent=has?('🎮 玩這一課（'+_ws.length+' 個遊戲）'):'🛠️ 製作這一課';
-          btn.onclick=(e)=>{e.stopPropagation();openTopicModal(g,t.title);}; node.style.cursor='pointer'; node.onclick=()=>openTopicModal(g,t.title);
-          node.appendChild(btn); row.appendChild(node); nodes.appendChild(row);
+            +'<span class="node-badge">'+(t.code||'')+'・'+(has?'🎮 '+_ws.length+' 個遊戲':'⬜ 未有')+'</span>';
+          node.style.cursor='pointer'; node.onclick=()=>openTopicModal(g,t.title);
+          nodes.appendChild(node);
         });
-        pw.appendChild(nodes);
-        const fin=document.createElement('div'); fin.className='path-finish'+(gd===data.topics.length?' done':'');
-        fin.innerHTML='<span class="trophy">🏆</span><div class="finish-title">終點・'+data.name+'完成！</div><div class="finish-sub">'+(gd===data.topics.length?'🎉 全部 '+data.topics.length+' 課收集完成，捧走獎盃！':('已行 '+gd+' / '+data.topics.length+' 站，仲差 '+(data.topics.length-gd)+' 課到終點，加油！'))+'</div>';
-        pw.appendChild(fin); sec.appendChild(pw); wrap.appendChild(sec);
+        const fin=document.createElement('div'); fin.className='path-cell finish'+(gd===data.topics.length?' done':'');
+        fin.innerHTML='<span class="pc-ic">🏆</span><span class="pc-t">終點</span><span class="pc-s">'+(gd===data.topics.length?'🎉 全部完成！':('還差 '+(data.topics.length-gd)+' 課'))+'</span>';
+        nodes.appendChild(fin);
+        pw.appendChild(nodes); sec.appendChild(pw); wrap.appendChild(sec);
       });
       document.getElementById('atlas-total-label').textContent='已收集 '+done+' / '+total+' 課（'+Math.round(done/total*100)+'%）';
       document.getElementById('atlas-total-bar').style.width=(done/total*100)+'%';
