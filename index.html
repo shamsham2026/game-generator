@@ -1525,7 +1525,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     function updatePrompt() {
       const gradeName = curriculumData[state.grade].name;
       
-      let prompt = `在 ${state.device}，編寫程式碼製作 ${state.gameType} ${state.mode}遊戲幫助 ${gradeName} 學生學習 ${state.topic} 的以下學習目標（共 ${goalList().length} 個，全部都要覆蓋、出題平均分配）：${goalList().map((g,i)=>'「'+(i+1)+'. '+g+'」').join('；')}。請讓遊戲元素看起來像 ${state.character}。角色同圖案要用彩色實心可愛圖（鮮明填色、大眼睛、圓潤造型，好似貼紙咁），唔好用線條圖、素描或者黑白 outline。男仔鍾意嘅機械人、恐龍、火箭、賽車元素都可以加入。全程用繁體中文（香港小學用語）。
+      let prompt = `在 ${state.device}，編寫程式碼製作 ${state.gameType} ${state.mode}遊戲幫助 ${gradeName} 學生學習 ${state.topic} 的以下學習目標（共 ${goalList().length} 個，全部都要覆蓋、出題平均分配）：${goalList().map((g,i)=>'「'+(i+1)+'. '+g+'」').join('；')}。請讓遊戲元素看起來像 ${state.character}。角色同圖案要用彩色實心可愛圖（鮮明填色、大眼睛、圓潤造型，好似貼紙咁），唔好用線條圖、素描或者黑白 outline。男仔鍾意嘅機械人、恐龍、火箭、賽車元素都可以加入。全程用繁體中文（香港小學用語）。遊戲內容要用書面語：題目、玩法說明同回饋文字全部用書面語寫，唔好用廣東話口語字。
 
 【重要遊戲與出題規格規範】：
 1. 【防亂碼垂直分數排版】：
