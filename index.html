@@ -647,6 +647,31 @@
       #mode-gate .ffmc-row{margin-top:.45rem}
       .credit-line{margin-top:.3rem}
     }
+
+    /* ===== 規格修訂：對比度／RWD／四步教學 ===== */
+    svg.valley-art{width:100% !important;height:auto !important;aspect-ratio:1000/340 !important;max-height:min(250px,21vh) !important}
+    .teach-frames{grid-template-columns:repeat(4,1fr) !important}
+    .teach-anim.play .teach-frame,.teach-anim.play .teach-frame .finger{animation-duration:8s}
+    .teach-anim.play .teach-frame:nth-child(2),.teach-anim.play .teach-frame:nth-child(2) .finger{animation-delay:2s}
+    .teach-anim.play .teach-frame:nth-child(3),.teach-anim.play .teach-frame:nth-child(3) .finger{animation-delay:4s}
+    .teach-anim.play .teach-frame:nth-child(4),.teach-anim.play .teach-frame:nth-child(4) .finger{animation-delay:6s}
+    .teach-anim.play .teach-track>div{animation-duration:8s}
+    #sandbox-modal .modal-head,#player-modal .modal-head{color:#14532d !important}
+    #sandbox-modal .modal-head h3,#player-modal .modal-head h3{color:#14532d !important}
+    #sandbox-modal .modal-close,#player-modal .modal-close{color:#14532d !important;font-weight:900}
+    #selected-goals-preview{font-size:.85rem;font-weight:700;color:#166534;margin:-.6rem 0 1rem;line-height:1.5}
+    #selected-goals-preview:empty{display:none}
+    footer.site-footer{position:relative;z-index:2;width:min(1024px,100%);text-align:center;margin-top:.3rem;display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap}
+    footer.site-footer .mascot-row{display:block !important;font-size:.9rem !important;line-height:1.2;margin:0}
+    footer.site-footer .credit-line{margin:0;background:rgba(255,255,255,.88);padding:.12rem .8rem;border-radius:999px}
+    .nowrap{white-space:nowrap}
+    @media(max-width:640px){
+      body::before{font-size:40px !important;top:4px;right:8px}
+      .teach-frames{grid-template-columns:repeat(2,1fr) !important;gap:.55rem !important}
+      .teach-frame{padding:.55rem .25rem .45rem !important}
+      .teach-frame .scene{font-size:1.35rem !important}
+      .teach-frame .cap{font-size:.88rem !important}
+    }
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -656,7 +681,7 @@
   <header class="w-full max-w-5xl text-center mb-4 pt-2">
     <div class="hero-mascots" aria-hidden="true"><span>🐰</span><span>🦊</span><span>🐼</span><span>🐝</span><span>🐢</span><span><svg viewBox="0 0 120 120" style="width:1.05em;height:1.05em" aria-hidden="true"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></svg></span></div>
     <h1 class="hero-title">FUN FUN MATHS CORNER</h1>
-    <p class="mt-3"><span class="hero-sub">🌈 滬江小學數學科遊戲・玩遊戲・製作遊戲・由你決定 🎮</span></p>
+    <p class="mt-3"><span class="hero-sub">🌈 滬江小學數學科遊戲・玩遊戲・製作遊戲・<span class="nowrap">由你決定 🎮</span></span></p>
   </header>
 
   <main class="w-full max-w-5xl space-y-6">
@@ -712,7 +737,6 @@
       <g transform="translate(1405,150) scale(1.12)"><g class="bob"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></g></g>
       <g><rect x="520" y="12" rx="30" width="560" height="60" fill="#ffffff" stroke="#f59e0b" stroke-width="6"/><text x="800" y="54" text-anchor="middle" font-size="37" font-weight="900" fill="#b45309">數學遊戲一起做 一起玩</text></g>
     </svg>
-    <div class="mascot-row" style="font-size:2.4rem" aria-hidden="true">🌸⭐🌼🎈🌻🦋🌷⭐🌺🎈🌸</div>
 
 
     <div id="mode-gate">
@@ -721,24 +745,22 @@
         <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">生成遊戲</span></button>
       </div>
 
-      <div class="teach-anim play" aria-label="怎樣用 FUN FUN MATHS CORNER：五步動畫">
+      <div class="teach-anim play" aria-label="怎樣用 FUN FUN MATHS CORNER：四步動畫">
         <div class="teach-head"><span class="robot" aria-hidden="true">🤖</span><span>跟着做，很容易！</span><button type="button" class="teach-replay" onclick="var e=this.closest('.teach-anim');e.classList.remove('play');void e.offsetWidth;e.classList.add('play')">🔁 再看</button></div>
         <div class="teach-frames">
-          <div class="teach-frame"><span class="num">1</span><span class="scene">🎮 🛠️</span><span class="cap">選玩／生成</span><span class="finger" aria-hidden="true">👆</span></div>
-          <div class="teach-frame"><span class="num">2</span><span class="scene">🎒 📚</span><span class="cap">選年級課題</span><span class="finger" aria-hidden="true">👆</span></div>
-          <div class="teach-frame"><span class="num">3</span><span class="scene">📋 ➡️ 🤖</span><span class="cap">複製貼到 Gemini</span><span class="finger" aria-hidden="true">👆</span></div>
-          <div class="teach-frame"><span class="num">4</span><span class="scene">🤖 ➡️ 📋</span><span class="cap">複製程式碼回來</span><span class="finger" aria-hidden="true">👆</span></div>
-          <div class="teach-frame"><span class="num">5</span><span class="scene">▶️ 🌈</span><span class="cap">貼上試玩再分享</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">1</span><span class="scene">🎒 📚</span><span class="cap">選年級課題</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">2</span><span class="scene">📋 ➡️ 🤖</span><span class="cap">複製貼到 Gemini</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">3</span><span class="scene">🤖 ➡️ 📋</span><span class="cap">複製程式碼回來</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">4</span><span class="scene">▶️ 🌈</span><span class="cap">貼上試玩再分享</span><span class="finger" aria-hidden="true">👆</span></div>
         </div>
         <div class="teach-track" aria-hidden="true"><div></div></div>
       </div>
     </div>
-    <p class="credit-line">設計及製作：沈美玉主任</p>
     <div id="mode-bar" class="hidden" style="display:none;align-items:center;justify-content:space-between;gap:.6rem">
       <button type="button" class="back-btn" onclick="backToGate()">⬅️ 返回首頁</button>
       <span id="mode-label" class="font-black text-green-900"></span>
     </div>
-    <!-- 生成遊戲第一步：選自己年級，只整自己年級課題 -->
+    <!-- 生成遊戲第一步：選自己年級，只製作自己年級的課題 -->
 <section id="grade-gate" style="display:none" class="bg-cardbg/90 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700/70">
 <h2 class="text-center font-black text-green-900 text-xl">🛠️ 生成遊戲・第一步：選自己年級</h2>
 <p class="text-center font-bold text-green-800 mt-1 mb-4">只製作自己年級的課題，選對年級才顯示該年級課題。</p>
@@ -752,10 +774,9 @@
 </div>
 <div class="howto">
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">🎒</span><b>選自己年級</b><span>只顯示該年級課題</span></div>
-<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>選課題和玩法</b><span>進入後跟 1→2→3→4 做</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>選課題和玩法</b><span>進入後跟着四步做</span></div>
 <div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製提示詞</b><span>貼到 Gemini</span></div>
-<div class="howto-step"><span class="howto-num">4</span><span class="ic">📥</span><b>複製程式碼回來</b><span>Gemini 做好後<br>複製完整程式碼回來</span></div>
-<div class="howto-step"><span class="howto-num">5</span><span class="ic">🎮</span><b>貼上試玩再分享</b><span>玩過才進入圖鑑</span></div>
+<div class="howto-step"><span class="howto-num">4</span><span class="ic">📥</span><b>複製程式碼回來試玩</b><span>Gemini 做好後複製程式碼回來<br>試玩後確認分享</span></div>
 </div>
 </section>
 
@@ -768,7 +789,7 @@
       <p class="text-sm font-bold text-slate-400 mb-1">怎樣玩？跟着做便可以 👇</p>
 <div class="howto">
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">🎒</span><b>選年級</b><span>按上面 P1–P6</span></div>
-<div class="howto-step"><span class="howto-num">2</span><span class="ic">🌈</span><b>按彩色課題</b><span>彩色＝已有遊戲<br>灰色＝未有，不用按</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🌈</span><b>按課題</b><span>彩色＝已有遊戲，立即遊玩；<br>灰色＝未有遊戲，按入製作</span></div>
 <div class="howto-step"><span class="howto-num">3</span><span class="ic">🎮</span><b>按「玩這一課」</b><span>開啟遊戲後先看玩法說明<br>再按開始</span></div>
 <div class="howto-step"><span class="howto-num">4</span><span class="ic">⭐</span><b>玩完記錄分數</b><span>回來填寫班別學號<br>和分數進度</span></div>
 </div><div class="grade-tabs" id="grade-tabs"></div>
@@ -814,7 +835,7 @@
             <p class="text-sm font-bold text-slate-100 text-center">試玩正確嗎？確認分享給全校？</p>
             <div class="grid grid-cols-2 gap-2 mt-2">
               <button type="button" onclick="confirmShareGame()" class="py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-black active:scale-95">🌈 確認分享<br>平台幫你存 code 上作品廊</button>
-              <button type="button" onclick="keepPrivateGame()" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-black active:scale-95">🔒 不分享<br>自己保留</button>
+              <button type="button" onclick="keepPrivateGame()" class="py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black active:scale-95">🔒 不分享<br>自己保留</button>
             </div>
           </div>
         </div>
@@ -848,7 +869,7 @@
 <button type="button" onclick="backToGradeGate()" class="back-btn">🔄 換年級</button>
 </div>
 <div class="howto">
-<div class="howto-step"><span class="howto-num">1</span><span class="ic">📚</span><b>選一課</b><span>按下面紅色「1 課題」<br>旁邊的黃色按鈕</span></div>
+<div class="howto-step"><span class="howto-num">1</span><span class="ic">📚</span><b>選一課</b><span>按下面「1 課題」<br>旁邊的黃色按鈕</span></div>
 <div class="howto-step"><span class="howto-num">2</span><span class="ic">🎲</span><b>選玩法＋角色</b><span>按黃色按鈕選<br>不知道選甚麼？按「隨機配搭」</span></div>
 <div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製 → 貼到 Gemini</b><span>按下面大黃色按鈕複製<br>再按「去 Gemini」貼上</span></div>
 <div class="howto-step"><span class="howto-num">4</span><span class="ic">📥</span><b>複製程式碼回來</b><span>Gemini 做好後複製程式碼<br>回來貼上試玩</span></div>
@@ -885,7 +906,7 @@
           <!-- 課題膠囊 -->
           <span class="step-tag">1 課題</span>
           <button type="button" id="pill-topic" aria-haspopup="listbox" aria-label="選擇教學課題" onclick="openPopover('topic', this)" class="custom-pill">
-            <span id="label-topic">如何比較分數</span>
+            <span id="label-topic">請選擇課題</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
           </button>
 
@@ -894,7 +915,7 @@
           <!-- 學習目標膠囊 -->
           <span class="step-tag">1 目標・可複選</span>
           <button type="button" id="pill-goal" aria-haspopup="listbox" aria-label="選擇學習目標" onclick="openPopover('goal', this)" class="custom-pill !bg-amber-200">
-            <span id="label-goal">比較分數與基準值（例如 <span class="math-frac"><span class="math-num">1</span><span class="math-den">2</span></span> 或 1）</span>
+            <span id="label-goal">請選擇學習目標</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
           </button>
 
@@ -913,6 +934,7 @@
 
       </div>
 
+      <div id="selected-goals-preview" aria-live="polite"></div>
       <!-- 高小自由輸入遊戲元素 -->
       <div id="free-elements-box" class="mb-5 p-4 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300">
         <label for="free-elements" class="block text-sm font-black text-amber-800">✨ 高小自由創作：還想加入甚麼遊戲元素？</label>
@@ -970,19 +992,19 @@
        <div class="howto">
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">📋</span><b>複製提示詞</b><span>按上面黃色<br>「複製提示詞」按鈕</span></div>
 <div class="howto-step"><span class="howto-num">2</span><span class="ic">🤖</span><b>貼到 Gemini</b><span>不用自己開帳戶<br>用學校／老師帳戶貼上傳送</span></div>
-<div class="howto-step"><span class="howto-num">3</span><span class="ic">⏳</span><b>等 Gemini 做好</b><span>Gemini 會給你遊戲程式碼<br>不要中途關閉頁面</span></div>
-<div class="howto-step"><span class="howto-num">4</span><span class="ic">📥</span><b>複製程式碼回來</b><span>複製 Gemini 給你的<br>完整程式碼，回來這裏</span></div>
-<div class="howto-step"><span class="howto-num">5</span><span class="ic">🌈</span><b>貼上試玩再分享</b><span>按下面按鈕貼上程式碼<br>試玩後確認分享</span></div>
+<div class="howto-step"><span class="howto-num">3</span><span class="ic">📥</span><b>複製程式碼回來</b><span>等 Gemini 做好後，複製完整程式碼<br>回來這裏，不要中途關閉頁面</span></div>
+<div class="howto-step"><span class="howto-num">4</span><span class="ic">🌈</span><b>貼上試玩再分享</b><span>按下面按鈕貼上程式碼<br>試玩後確認分享</span></div>
 </div>
 
       <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-center gap-3">
-        <button onclick="openSandboxModal()" class="w-full sm:w-auto text-lg sm:text-2xl font-black text-emerald-300 hover:text-emerald-200 bg-emerald-950/60 border-2 border-emerald-400/60 px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all active:scale-95 shadow-lg">
+        <button onclick="openSandboxModal()" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff" class="w-full sm:w-auto text-lg sm:text-2xl font-black border-2 border-emerald-600 px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all active:scale-95 shadow-lg">
           <i class="fa-solid fa-play"></i> 貼程式碼回來試玩
         </button>
       </div>
     </section>
 
   </main>
+  <footer class="site-footer"><div class="mascot-row" aria-hidden="true">🌸⭐🌼🎈🌻🦋🌷⭐🌺🎈🌸</div><p class="credit-line">設計及製作：沈美玉主任</p></footer>
 
   <!-- 核心自訂彈出式選單容器 (直接解決 iPad/Safari/Chrome 無法點選問題) -->
   <div id="popover-backdrop" onclick="closePopover()" class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm hidden transition-opacity duration-200"></div>
@@ -1002,17 +1024,18 @@
   <!-- 沙盒測試彈窗 -->
   <div id="sandbox-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-4xl h-[88vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+      <div class="modal-head p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between" style="color:#14532d">
         <div class="flex items-center gap-2">
           <span class="text-amber-400 text-xl"><i class="fa-solid fa-gamepad"></i></span>
-          <h3 class="font-black text-white text-xl sm:text-2xl">貼程式碼回來試玩</h3>
+          <h3 class="font-black text-xl sm:text-2xl" style="color:#14532d">貼程式碼回來試玩</h3>
+          <span id="sandbox-topic-label" class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-300" style="color:#14532d"></span>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="runSandboxCode()" class="bg-emerald-500 hover:bg-emerald-400 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
             <i class="fa-solid fa-play"></i> 執行預覽
           </button>
           <button onclick="shareFromSandbox()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all">🌈 確認分享</button>
-          <button onclick="closeSandboxModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <button onclick="closeSandboxModal()" class="modal-close p-1 rounded-lg" style="color:#14532d" aria-label="關閉">
             <i class="fa-solid fa-xmark text-lg"></i>
           </button>
         </div>
@@ -1022,7 +1045,7 @@
         <div class="flex flex-col h-full bg-slate-900 rounded-2xl p-3 border border-slate-800">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-slate-300">複製 Gemini 給你的完整程式碼，貼在這裏試玩：</span>
-            <button onclick="loadDemoGame()" class="text-xs text-amber-400 underline">載入防亂碼接魚示範</button>
+            <button onclick="loadDemoGame()" class="text-xs text-amber-400 underline">載入本課示範遊戲</button>
           </div>
           <textarea id="sandbox-code" placeholder="請在此處貼上完整 HTML 代碼..." class="flex-1 w-full bg-slate-950 text-slate-200 font-mono text-xs p-3 rounded-xl border border-slate-800 focus:border-amber-400 outline-none resize-none no-scrollbar"></textarea>
         </div>
@@ -1037,14 +1060,30 @@
   <!-- 作品播放彈窗（沙盒隔離學生 code） -->
   <div id="player-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-4xl h-[88vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-        <h3 id="player-title" class="font-black text-white text-base sm:text-lg">🎮 遊戲</h3>
-        <button onclick="closePlayer()" class="text-slate-400 hover:text-white p-1 rounded-lg"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div class="modal-head p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between" style="color:#14532d">
+        <h3 id="player-title" class="font-black text-base sm:text-lg" style="color:#14532d">🎮 遊戲</h3>
+        <button onclick="closePlayer()" class="modal-close p-1 rounded-lg" style="color:#14532d" aria-label="關閉"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <iframe title="同學作品" id="player-frame" class="flex-1 w-full bg-slate-950" sandbox="allow-scripts"></iframe>
     </div>
   </div>
 
+
+  <!-- 全校共享碼同步彈窗 -->
+  <div id="sync-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="bg-white border border-slate-300 rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="sync-modal-title" class="font-black text-lg" style="color:#14532d">🏫 全校共享碼</h3>
+        <button type="button" onclick="closeSyncModal()" class="modal-close p-1 rounded-lg text-xl" style="color:#14532d" aria-label="關閉">✕</button>
+      </div>
+      <p id="sync-modal-desc" class="text-sm font-bold text-slate-600 mt-1"></p>
+      <textarea id="sync-code" rows="5" class="w-full mt-3 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-800" placeholder="共享碼會顯示在這裏，也可以貼上其他班的共享碼。"></textarea>
+      <div class="grid grid-cols-2 gap-2 mt-3">
+        <button type="button" id="sync-copy-btn" onclick="copySyncCode()" class="py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-black active:scale-95">📋 複製共享碼</button>
+        <button type="button" id="sync-import-btn" onclick="confirmImportAtlas()" class="py-3 rounded-xl text-white text-sm font-black active:scale-95" style="background:linear-gradient(135deg,#059669,#10b981)">✅ 確認匯入同步</button>
+      </div>
+    </div>
+  </div>
   <!-- Toast 訊息通知 -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-amber-400 text-slate-950 font-black py-3 px-5 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm">
     <i class="fa-solid fa-circle-check text-base"></i>
@@ -1121,7 +1160,7 @@
         "火箭 🚀",
         "賽車 🏎️",
         "太空人 👨‍🚀",
-        "忍者 🥷",
+        "小貓咪 🐱",
         "超級英雄 🦸"
       ]
     };
@@ -1143,7 +1182,7 @@
     function fracHTML(s){var t=String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');t=t.replace(/(\d+)又(\d+)\/(\d+)/g,'$1<span class="math-frac"><span class="math-num">$2</span><span class="math-den">$3</span></span>');t=t.replace(/(\d+)\/(\d+)/g,'<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>');t=t.replace(/\bx\/a\b/g,'<span class="math-frac"><span class="math-num">x</span><span class="math-den">a</span></span>');return t;}
     window.FFMC_fracHTML=fracHTML;
     function goalList(){ return (state.goals && state.goals.length) ? state.goals : [state.goal]; }
-    function setGoals(arr){ state.goals = arr.slice(); state.goal = arr[0]; const el=document.getElementById('label-goal'); if(el) el.innerHTML = fracHTML(arr.length>1 ? ('已選 '+arr.length+' 個目標：'+arr.join('；')) : arr[0]); }
+    function setGoals(arr){ state.goals = arr.slice(); state.goal = arr[0]; const el=document.getElementById('label-goal'); if(el) el.innerHTML = fracHTML(arr.length>1 ? ('已選 '+arr.length+' 個目標') : arr[0]); const pv=document.getElementById('selected-goals-preview'); if(pv) pv.innerHTML = arr.length>1 ? fracHTML('已選目標：'+arr.join('；')) : ''; }
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
@@ -1320,6 +1359,10 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
 
       closePopover();
       updatePrompt();
+      if (field === 'topic') {
+        const ig = document.getElementById('instant-game');
+        if (ig && !ig.classList.contains('hidden')) startInstantGame(state.grade, value);
+      }
     }
 
     // 相片先縮細再用：載入快啲、唔好塞爆記憶體（相片只留喺本機，唔上傳）
@@ -1346,7 +1389,7 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
     let atlasGames = {}, atlasLinks = {}, atlasRecords = [], atlasPrivate = {}, atlasCodes = {}, atlasAuthors = {}, atlasWorks = {}, currentTopic = null;
     let appMode=null, atlasGrade='p4';
  function chooseMode(m){appMode=m;document.getElementById('mode-gate').style.display='none';var bar=document.getElementById('mode-bar');bar.classList.remove('hidden');bar.style.display='flex';document.getElementById('mode-label').textContent=m==='play'?'🎮 玩遊戲・圖鑑版圖':'🛠️ 生成遊戲・第一步選自己年級';document.getElementById('atlas-section').style.display=m==='play'?'':'none';document.getElementById('grade-gate').style.display=m==='make'?'':'none';document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';if(m==='play')renderAtlas();window.scrollTo({top:0,behavior:'smooth'});}
-function pickMakeGrade(g){setGrade(g);document.getElementById('grade-gate').style.display='none';document.getElementById('maker-section').style.display='';document.getElementById('help-section').style.display='';document.getElementById('mode-label').textContent='🛠️ 生成遊戲・'+curriculumData[g].name+'（只整自己年級）';showToast('🎒 已揀'+curriculumData[g].name+'，下面只出呢級課題。');window.scrollTo({top:0,behavior:'smooth'});}
+function pickMakeGrade(g){setGrade(g);document.getElementById('grade-gate').style.display='none';document.getElementById('maker-section').style.display='';document.getElementById('help-section').style.display='';document.getElementById('mode-label').textContent='🛠️ 生成遊戲・'+curriculumData[g].name+'（只製作自己年級）';showToast('🎒 已選'+curriculumData[g].name+'，下面只顯示這一級課題。');window.scrollTo({top:0,behavior:'smooth'});}
 function backToGradeGate(){document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';document.getElementById('grade-gate').style.display='';document.getElementById('mode-label').textContent='🛠️ 生成遊戲・第一步選自己年級';window.scrollTo({top:0,behavior:'smooth'});}
     function backToGate(){var fp=document.getElementById('ffmc-panel');if(fp)fp.style.display='none';appMode=null;document.getElementById('mode-gate').style.display='';var bar=document.getElementById('mode-bar');bar.classList.add('hidden');bar.style.display='none';['atlas-section','maker-section','help-section','grade-gate'].forEach(function(id){document.getElementById(id).style.display='none'});window.scrollTo({top:0,behavior:'smooth'});}
     function setAtlasGrade(g){atlasGrade=g;renderAtlas();}
@@ -1388,7 +1431,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     function renderAtlas(){
       const wrap = document.getElementById('atlas-maps'); if(!wrap) return;
       let total=0, done=0; wrap.innerHTML='';
-      const worldMeta={p1:['🌸','櫻花村','🌸','🦋'],p2:['🐥','天空島','☁️','🐦'],p3:['🦋','彩虹山','🌈','🎈'],p4:['🍊','橙子谷','🍊','🌻'],p5:['🌿','翡翠林','🌳','🦜'],p6:['🔮','星空城','⭐','🚀']};
+      const worldMeta={p1:['🌸','櫻花村','🌸','🦋'],p2:['🐥','天空島','☁️','🐦'],p3:['🌈','彩虹山','🌈','🎈'],p4:['🍊','橙子谷','🍊','🌻'],p5:['🌿','翡翠林','🌳','🦜'],p6:['🔮','星空城','⭐','🚀']};
       const tabs=document.getElementById('grade-tabs'); if(tabs){tabs.innerHTML=['p1','p2','p3','p4','p5','p6'].map(function(g){const _gd=curriculumData[g].topics.filter(t=>atlasGames[atlasKey(g,t.title)]).length;return '<button type="button" class="grade-tab'+(g===atlasGrade?' on':'')+'" onclick="setAtlasGrade(\''+g+'\')">'+worldMeta[g][0]+' '+curriculumData[g].name+'<br><span class="gt-sub">'+worldMeta[g][1]+'・已收集 '+_gd+' / '+curriculumData[g].topics.length+'</span></button>'}).join('');}
       ['p1','p2','p3','p4','p5','p6'].forEach(g=>{
         const _all=curriculumData[g].topics; total+=_all.length; done+=_all.filter(t=>atlasGames[atlasKey(g,t.title)]).length;
@@ -1430,7 +1473,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     function renderRecords(){
       const wrap=document.getElementById('atlas-records'); if(!wrap) return;
       if(!atlasRecords.length){ wrap.innerHTML='<p class="text-slate-500">未有紀錄，做好遊戲或者玩完記錄一次便會出現。</p>'; return; }
-      wrap.innerHTML=atlasRecords.slice(0,30).map(r=>'<div class="flex flex-wrap gap-x-2 gap-y-0.5 bg-slate-900/80 border border-slate-700/70 rounded-xl px-3 py-2"><span>'+(r.type==='made'?'🛠️ 整咗 game':'🎮 玩過')+'</span><span class="font-bold text-slate-200">'+r.grade+'・'+r.topic+'</span>'+(r.player?'<span class="text-amber-300">'+r.player+'</span>':'')+(r.score!==''&&r.score!=null?'<span>分數 '+r.score+'</span>':'')+(r.progress!==''&&r.progress!=null?'<span>進度 '+r.progress+'%</span>':'')+'<span class="text-slate-500 text-[11px]">'+r.time+'</span></div>').join('');
+      wrap.innerHTML=atlasRecords.slice(0,30).map(r=>'<div class="flex flex-wrap gap-x-2 gap-y-0.5 bg-slate-900/80 border border-slate-700/70 rounded-xl px-3 py-2"><span>'+(r.type==='made'?'🛠️ 製作了遊戲':'🎮 玩過')+'</span><span class="font-bold text-slate-200">'+r.grade+'・'+r.topic+'</span>'+(r.player?'<span class="text-amber-300">'+r.player+'</span>':'')+(r.score!==''&&r.score!=null?'<span>分數 '+r.score+'</span>':'')+(r.progress!==''&&r.progress!=null?'<span>進度 '+r.progress+'%</span>':'')+'<span class="text-slate-500 text-[11px]">'+r.time+'</span></div>').join('');
     }
     function openTopicModal(g,title){
       currentTopic={grade:g,title:title};
@@ -1441,14 +1484,18 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       document.getElementById('topic-game-code').value=atlasPrivate[k]||''; document.getElementById('topic-preview-frame').classList.add('hidden');
       document.getElementById('share-flow').classList.toggle('hidden', !atlasPrivate[k]);
       document.getElementById('share-ask').classList.add('hidden');
-      document.getElementById('modal-make-btn').style.display=appMode==='play'?'none':'';document.getElementById('modal-play-btn').style.gridColumn=appMode==='play'?'span 2':'';document.getElementById('topic-modal').classList.remove('hidden');
+      var _playBtn=document.getElementById('modal-play-btn'),_makeBtn=document.getElementById('modal-make-btn');
+      if(_n===0 && !atlasPrivate[k]){ _playBtn.style.display='none'; _makeBtn.style.display=''; _makeBtn.style.gridColumn='span 2'; _makeBtn.innerHTML='🛠️ 直接製作這一課<br><span class="text-[11px] font-bold">生成提示詞</span>'; }
+      else{ _playBtn.style.display=''; _makeBtn.innerHTML='🛠️ 生成遊戲<br><span class="text-[11px] font-bold">生成提示詞</span>'; if(appMode==='play'){ _makeBtn.style.display='none'; _playBtn.style.gridColumn='span 2'; } else { _makeBtn.style.display=''; _makeBtn.style.gridColumn=''; _playBtn.style.gridColumn=''; } }
+      document.getElementById('topic-modal').classList.remove('hidden');
     }
     function closeTopicModal(){ document.getElementById('topic-modal').classList.add('hidden'); }
     function makeGameFromTopic(){ if(!currentTopic) return; const g=currentTopic.grade,t=currentTopic.title; closeTopicModal(); chooseMode('make'); pickMakeGrade(g); selectAtlasTopic(g,t); if(['p1','p2','p3'].includes(g)) startInstantGame(g,t); else { document.getElementById('free-elements-box').scrollIntoView({behavior:'smooth',block:'center'}); showToast('✨ 高小自由創作：寫下還想加入甚麼遊戲元素，提示詞會立即更新。'); } }
 
+    function cleanPastedHtml(c){ if(!c) return c; let s=String(c).trim(); s=s.replace(/^```(?:html)?\s*/i,'').replace(/\s*```$/,''); s=s.replace(/^html\s*\n(?=<)/i,''); return s.trim(); }
     function validGameCode(c){ if(!c||!c.trim()) return '⚠️ 先貼上 Gemini 生成的 HTML 程式碼。'; if(new Blob([c]).size>512*1024) return '⚠️ 程式碼太大（上限 512KB），請 Gemini 精簡後再貼。'; if(!/<(html|body|div|canvas|script|style)[\s>]/i.test(c)||/<\?php/i.test(c)) return '⚠️ 這段不像 HTML 遊戲程式碼，請貼完整 HTML。'; return ''; }
     function previewGameCode(){
-      if(!currentTopic) return; const code=document.getElementById('topic-game-code').value;
+      if(!currentTopic) return; const code=cleanPastedHtml(document.getElementById('topic-game-code').value); document.getElementById('topic-game-code').value=code;
       const err=validGameCode(code); if(err){ showToast(err); return; }
       const k=atlasKey(currentTopic.grade,currentTopic.title);
       atlasPrivate[k]=code; saveAtlas();
@@ -1458,9 +1505,10 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       showToast('▶️ 正在預覽試玩，正確便按「確認分享」，平台會幫你保存到作品廊。');
     }
     function shareFromSandbox(){
-      const code=document.getElementById('sandbox-code').value;
+      const code=cleanPastedHtml(document.getElementById('sandbox-code').value);
+      document.getElementById('sandbox-code').value=code;
       const err=validGameCode(code); if(err){ showToast(err); return; }
-      if(!currentTopic) currentTopic={grade:state.grade,title:state.topic};
+      currentTopic={grade:state.grade,title:state.topic};
       atlasPrivate[atlasKey(currentTopic.grade,currentTopic.title)]=code; saveAtlas();
       closeSandboxModal(); chooseMode('play'); setAtlasGrade(currentTopic.grade);
       openTopicModal(currentTopic.grade,currentTopic.title);
@@ -1487,7 +1535,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     }
     function confirmShareGame(){
       if(!currentTopic) return; const k=atlasKey(currentTopic.grade,currentTopic.title);
-      const code=document.getElementById('topic-game-code').value||atlasPrivate[k]||'';
+      const code=cleanPastedHtml(document.getElementById('topic-game-code').value||atlasPrivate[k]||'');
       const err=validGameCode(code); if(err){ showToast(err); return; }
       (atlasWorks[k]=worksFor(k)).push({id:newWorkId(),code:code,author:'',time:new Date().toLocaleString('zh-HK',{hour12:false})}); delete atlasPrivate[k];
       addRecord('made',currentTopic.grade,currentTopic.title,'','','');
@@ -1889,14 +1937,32 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       updatePrompt(); showToast('🗺️ 已選 '+curriculumData[g].name+'「'+title+'」，下面生成提示詞。');
       document.getElementById('prompt-output').scrollIntoView({behavior:'smooth',block:'center'});
     }
+    function openSyncModal(mode,code){
+      document.getElementById('sync-modal-desc').textContent = mode==='export' ? '按「複製共享碼」，給其他班匯入，全校版圖進度便一致。' : '貼上其他班的共享碼，再按「確認匯入同步」。';
+      document.getElementById('sync-code').value = code || '';
+      document.getElementById('sync-copy-btn').style.display = mode==='export' ? '' : 'none';
+      document.getElementById('sync-import-btn').style.display = mode==='import' ? '' : 'none';
+      document.getElementById('sync-import-btn').style.gridColumn = mode==='import' ? 'span 2' : '';
+      document.getElementById('sync-copy-btn').style.gridColumn = mode==='export' ? 'span 2' : '';
+      document.getElementById('sync-modal').classList.remove('hidden');
+      if(mode==='import') setTimeout(()=>document.getElementById('sync-code').focus(),50);
+    }
+    function closeSyncModal(){ document.getElementById('sync-modal').classList.add('hidden'); }
+    function copySyncCode(){
+      const ta=document.getElementById('sync-code'); ta.select(); ta.setSelectionRange(0,999999);
+      const done=()=>showToast('📋 全校共享碼已複製，給其他班匯入便同步到。');
+      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(ta.value).then(done).catch(()=>{ if(document.execCommand('copy')) done(); else showToast('⚠️ 複製不到，請長按共享碼手動複製。'); }); }
+      else if(document.execCommand('copy')) done();
+      else showToast('⚠️ 複製不到，請長按共享碼手動複製。');
+    }
     function exportAtlas(){
       const code=btoa(unescape(encodeURIComponent(JSON.stringify({games:atlasGames,links:atlasLinks,records:atlasRecords,works:atlasWorks}))));
-      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(code).then(()=>showToast('📋 全校共享碼已複製，給其他班匯入便同步到。')); }
-      else { prompt('複製這段全校共享碼：', code); }
+      openSyncModal('export',code);
     }
-    function importAtlas(){
-      const code=prompt('貼上全校共享碼：'); if(!code) return;
-      try{ const obj=JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if(typeof obj!=='object'||!obj) throw 0; if(obj.games){ atlasGames=obj.games; atlasLinks=obj.links||{}; atlasRecords=obj.records||[]; if(obj.works){ for(var kk in obj.works){ var cur=worksFor(kk); (obj.works[kk]||[]).forEach(function(w){ if(!cur.some(function(x){return x.id===w.id||(w.code&&x.code===w.code)||(w.link&&x.link===w.link);})){ cur.push(w); } }); atlasWorks[kk]=cur; } } } else atlasGames=obj; normalizeWorks(); saveAtlas(); renderAtlas(); renderRecords(); showToast('🏫 已同步全校版圖進度！'); }
+    function importAtlas(){ openSyncModal('import',''); }
+    function confirmImportAtlas(){
+      const code=document.getElementById('sync-code').value.trim(); if(!code){ showToast('⚠️ 先貼上全校共享碼。'); return; }
+      try{ const obj=JSON.parse(decodeURIComponent(escape(atob(code)))); if(typeof obj!=='object'||!obj) throw 0; if(obj.games){ atlasGames=obj.games; atlasLinks=obj.links||{}; atlasRecords=obj.records||[]; if(obj.works){ for(var kk in obj.works){ var cur=worksFor(kk); (obj.works[kk]||[]).forEach(function(w){ if(!cur.some(function(x){return x.id===w.id||(w.code&&x.code===w.code)||(w.link&&x.link===w.link);})){ cur.push(w); } }); atlasWorks[kk]=cur; } } } else atlasGames=obj; normalizeWorks(); saveAtlas(); renderAtlas(); renderRecords(); closeSyncModal(); showToast('🏫 已同步全校版圖進度！'); }
       catch(e){ showToast('⚠️ 共享碼不正確，請再試一次。'); }
     }
 
@@ -1944,7 +2010,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         const res=await fetch(FFMC_WORKERS_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt})});
         if(!res.ok) throw new Error('HTTP '+res.status);
         const data=await res.json().catch(async()=>({code:await res.text()}));
-        let code=String(data.code||data.html||data.result||data.response||'').replace(/^```(?:html)?\s*/i,'').replace(/\s*```$/,'').trim();
+        let code=cleanPastedHtml(String(data.code||data.html||data.result||data.response||''));
         const err=validGameCode(code); if(err) throw new Error(err);
         document.getElementById('sandbox-code').value=code;
         const tc=document.getElementById('topic-game-code'); if(tc) tc.value=code;
@@ -1961,7 +2027,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     function updatePrompt() {
       const gradeName = curriculumData[state.grade].name;
       
-      let prompt = `在 ${state.device}，編寫程式碼製作 ${state.gameType} ${state.mode}遊戲幫助 ${gradeName} 學生學習 ${state.topic} 的以下學習目標（共 ${goalList().length} 個，全部都要覆蓋、出題平均分配）：${goalList().map((g,i)=>'「'+(i+1)+'. '+g+'」').join('；')}。請讓遊戲元素看起來像 ${state.character}。角色和圖案要用彩色實心可愛圖（鮮明填色、大眼睛、圓潤造型，好像貼紙一樣），不要用線條圖、素描或者黑白 outline。男孩子喜歡的機械人、恐龍、火箭、賽車元素都可以加入。全程用繁體中文（香港小學用語）。遊戲內容要用書面語：題目、玩法說明和回饋文字全部用書面語寫，不要用廣東話口語字。玩法要求：${gameTypeGuide[state.gameType]||'按所選玩法設計，操作簡單、適合小學生觸控'}；玩法必須真正用到課題內容，不要只是換皮答題，答對答錯都要即時回饋並簡單講解。
+      let prompt = `在 ${state.device}，編寫程式碼製作 ${state.gameType} ${state.mode}遊戲幫助 ${gradeName} 學生學習 ${state.topic} 的以下學習目標（共 ${goalList().length} 個，全部都要覆蓋、出題平均分配）：${goalList().map((g,i)=>'「'+(i+1)+'. '+g+'」').join('；')}。請讓遊戲元素看起來像 ${state.character}。角色和圖案要用彩色實心可愛圖（鮮明填色、大眼睛、圓潤造型，好像貼紙一樣），不要用線條圖、素描或者黑白 outline。遊戲場景和元素要配合所選角色「${state.character}」，圍繞這個角色設計。全程用繁體中文（香港小學用語）。遊戲內容要用書面語：題目、玩法說明和回饋文字全部用書面語寫，不要用廣東話口語字。玩法要求：${gameTypeGuide[state.gameType]||'按所選玩法設計，操作簡單、適合小學生觸控'}；玩法必須真正用到課題內容，不要只是換皮答題，答對答錯都要即時回饋並簡單講解。
 
 【重要遊戲與出題規格規範】：
 1. 【防亂碼垂直分數排版】：
@@ -2013,7 +2079,7 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
       const blob = new Blob([document.getElementById('prompt-output').value], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = '數學遊戲提示詞.txt';
+      a.download = `funfun-maths-${state.grade}-prompt.txt`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
@@ -2060,6 +2126,8 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
 
     // 沙盒執行
     function openSandboxModal() {
+      const lab=document.getElementById('sandbox-topic-label');
+      if(lab) lab.textContent=curriculumData[state.grade].name+'・'+state.topic;
       document.getElementById('sandbox-modal').classList.remove('hidden');
     }
     function closeSandboxModal() {
@@ -2067,12 +2135,11 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
     }
 
     function runSandboxCode() {
-      const code = document.getElementById('sandbox-code').value;
+      const code = cleanPastedHtml(document.getElementById('sandbox-code').value);
+      document.getElementById('sandbox-code').value = code;
       const iframe = document.getElementById('sandbox-frame');
-      if (!code.trim()) {
-        showToast("⚠️ 請先貼上 HTML 程式碼！");
-        return;
-      }
+      const err = validGameCode(code);
+      if (err) { showToast(err); return; }
       if (iframe.dataset.blobUrl) URL.revokeObjectURL(iframe.dataset.blobUrl);
       const blob = new Blob([code], { type: 'text/html' });
       iframe.dataset.blobUrl = URL.createObjectURL(blob);
@@ -2080,7 +2147,36 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
       showToast("🚀 遊戲已成功載入並運行！");
     }
 
+
+    function buildInstantDemoGame(questions){
+      const data=JSON.stringify(questions.map(q=>({q:String(q.q),a:String(q.a),o:(q.o&&q.o.length?q.o:[q.a]).map(String),why:String(q.why||'')}))).replace(/</g,'\\u003c');
+      const title=curriculumData[state.grade].name+'・'+state.topic;
+      return '<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>本課示範遊戲</title>'
+      +'<style>body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#bae6fd,#fef9c3);color:#14532d;text-align:center;padding:16px;box-sizing:border-box}'
+      +'.card{max-width:640px;margin:0 auto;background:#fff;border:4px solid #fff;border-radius:24px;box-shadow:0 10px 30px rgba(2,132,199,.3);padding:20px}'
+      +'h1{font-size:1.25rem;margin:.2rem 0}.prog{font-weight:900;color:#0369a1}.q{font-size:2rem;font-weight:900;margin:18px 0;line-height:1.4}'
+      +'.opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.opts button{min-width:110px;padding:16px 20px;font-size:1.4rem;font-weight:900;border-radius:18px;border:3px solid #86efac;background:#f0fdf4;color:#14532d;cursor:pointer}'
+      +'.opts button:active{transform:scale(.95)}.fb{font-weight:900;min-height:1.6em;margin-top:14px}'
+      +'.math-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em}.math-num{border-bottom:3px solid currentColor;padding:0 .18em}.math-den{padding:0 .18em}</style></head><body>'
+      +'<div class="card"><h1>🎮 本課示範遊戲</h1><div>'+title+'</div><p class="prog" id="prog"></p><div class="q" id="q"></div><div class="opts" id="opts"></div><p class="fb" id="fb"></p></div>'
+      +'<script>var QS='+data+';var i=0,score=0;'
+      +'function F(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/(\d+)又(\d+)\/(\d+)/g,\'$1<span class="math-frac"><span class="math-num">$2</span><span class="math-den">$3</span></span>\').replace(/(\d+)\/(\d+)/g,\'<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>\');}'
+      +'function show(){var q=document.getElementById("q"),o=document.getElementById("opts"),fb=document.getElementById("fb"),p=document.getElementById("prog");'
+      +'if(i>=QS.length){p.textContent="🏆 完成！";q.innerHTML="得分 "+score+" / "+QS.length+" ⭐";o.innerHTML="";fb.textContent=score>=6?"🌟 很厲害！":"💪 再練習一次就會明白！";return;}'
+      +'var it=QS[i];p.textContent="第 "+(i+1)+" / "+QS.length+" 題・得分 "+score;q.innerHTML=F(it.q);fb.textContent="";o.innerHTML="";'
+      +'it.o.slice().sort(function(){return Math.random()-.5;}).forEach(function(v){var b=document.createElement("button");b.type="button";b.innerHTML=F(v);'
+      +'b.onclick=function(){if(v===it.a){score++;fb.textContent="🎉 答對！星星 +1 ⭐";}else{fb.innerHTML="💪 答案是 "+F(it.a)+"。"+F(it.why);}i++;setTimeout(show,1100);};o.appendChild(b);});}'
+      +'show();<\/script></body></html>';
+    }
     function loadDemoGame() {
+      const topicTitle = state.topic || '';
+      if (!/分數|百分/.test(topicTitle)) {
+        const questions = [];
+        for (let i = 0; i < 8; i++) questions.push(instantQuestion(state.grade, state.topic));
+        document.getElementById('sandbox-code').value = buildInstantDemoGame(questions);
+        runSandboxCode();
+        return;
+      }
       const demo = `<!DOCTYPE html>
 <html lang="zh-HK">
 <head>
@@ -2203,7 +2299,7 @@ var F=window.FFMC_fracHTML||function(s){return s;};
 // ---- UI ----
 var panel,diag=null;
 function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
-function showPanel(html){panel.innerHTML=html;panel.style.display="";panel.scrollIntoView({behavior:"smooth",block:"center"});}
+function showPanel(html){panel.innerHTML=html;panel.style.display="";requestAnimationFrame(function(){panel.scrollIntoView({behavior:"smooth",block:"start"});});}
 function gradeBtns(cur,fn){return '<div class="ffmc-grade">'+[1,2,3,4,5,6].map(function(g){return '<button type="button" data-g="'+g+'" class="'+(g===cur?"on":"")+'">P'+g+'</button>';}).join("")+"</div>";}
 function startDiag(g){
   diag={g:g,round:0,score:0,total:10,wrong:{},items:[]};
@@ -2286,8 +2382,14 @@ function applyProgress(code){
 }
 function openProgress(){
   var code=encodeProgress(),url=location.origin+location.pathname+"#ffmc="+code;
-  showPanel("<h3>📱 進度碼</h3><div id='ffmc-qr'></div><div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:#38bdf8' id='ffmc-pr-close'>✅ 完成</button></div>");
+  showPanel("<h3>📱 進度碼</h3><p style='text-align:center;font-weight:700'>換另一部裝置時，用新裝置掃這個 QR code，或者按「複製進度連結」貼到新裝置開啟，收集冊和診斷紀錄便會接續（不包含姓名）。</p><div id='ffmc-qr'></div><div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#059669,#10b981)' id='ffmc-pr-copy'>📋 複製進度連結</button><button type='button' class='ffmc-btn' style='background:#38bdf8' id='ffmc-pr-close'>✅ 完成</button></div>");
   try{if(window.QRCode)new QRCode(document.getElementById("ffmc-qr"),{text:url,width:220,height:220});}catch(e){}
+  document.getElementById("ffmc-pr-copy").onclick=function(){
+    var btn=this;
+    function done(){btn.textContent="✅ 已複製進度連結";if(window.showToast)showToast("📋 進度連結已複製，貼到新裝置開啟便可接續。");}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(done).catch(function(){btn.textContent="⚠️ 複製不到，請掃 QR code";});}
+    else{var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){btn.textContent="⚠️ 複製不到，請掃 QR code";}ta.remove();}
+  };
   document.getElementById("ffmc-pr-close").onclick=function(){panel.style.display="none";};
 }
 function init(){
