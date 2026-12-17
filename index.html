@@ -551,6 +551,102 @@
       #atlas-section .grade-tabs{grid-template-columns:repeat(3,1fr)}
       .path-nodes>*:nth-child(1){grid-row:1;grid-column:1}.path-nodes>*:nth-child(2){grid-row:1;grid-column:2}.path-nodes>*:nth-child(3){grid-row:1;grid-column:3}.path-nodes>*:nth-child(4){grid-row:1;grid-column:4}.path-nodes>*:nth-child(5){grid-row:1;grid-column:5}.path-nodes>*:nth-child(6){grid-row:2;grid-column:5}.path-nodes>*:nth-child(7){grid-row:2;grid-column:4}.path-nodes>*:nth-child(8){grid-row:2;grid-column:3}.path-nodes>*:nth-child(9){grid-row:2;grid-column:2}.path-nodes>*:nth-child(10){grid-row:2;grid-column:1}.path-nodes>*:nth-child(11){grid-row:3;grid-column:1}.path-nodes>*:nth-child(12){grid-row:3;grid-column:2}.path-nodes>*:nth-child(13){grid-row:3;grid-column:3}.path-nodes>*:nth-child(14){grid-row:3;grid-column:4}.path-nodes>*:nth-child(15){grid-row:3;grid-column:5}.path-nodes>*:nth-child(16){grid-row:4;grid-column:5}.path-nodes>*:nth-child(17){grid-row:4;grid-column:4}.path-nodes>*:nth-child(18){grid-row:4;grid-column:3}.path-nodes>*:nth-child(19){grid-row:4;grid-column:2}.path-nodes>*:nth-child(20){grid-row:4;grid-column:1}.path-nodes>*:nth-child(21){grid-row:5;grid-column:1}.path-nodes>*:nth-child(22){grid-row:5;grid-column:2}.path-nodes>*:nth-child(23){grid-row:5;grid-column:3}.path-nodes>*:nth-child(24){grid-row:5;grid-column:4}.path-nodes>*:nth-child(25){grid-row:5;grid-column:5}.path-nodes>*:nth-child(26){grid-row:6;grid-column:5}.path-nodes>*:nth-child(27){grid-row:6;grid-column:4}.path-nodes>*:nth-child(28){grid-row:6;grid-column:3}.path-nodes>*:nth-child(29){grid-row:6;grid-column:2}.path-nodes>*:nth-child(30){grid-row:6;grid-column:1}.path-nodes>*:nth-child(31){grid-row:7;grid-column:1}.path-nodes>*:nth-child(32){grid-row:7;grid-column:2}.path-nodes>*:nth-child(33){grid-row:7;grid-column:3}.path-nodes>*:nth-child(34){grid-row:7;grid-column:4}.path-nodes>*:nth-child(35){grid-row:7;grid-column:5}.path-nodes>*:nth-child(36){grid-row:8;grid-column:5}.path-nodes>*:nth-child(37){grid-row:8;grid-column:4}.path-nodes>*:nth-child(38){grid-row:8;grid-column:3}.path-nodes>*:nth-child(39){grid-row:8;grid-column:2}.path-nodes>*:nth-child(40){grid-row:8;grid-column:1}.path-nodes>*:nth-child(41){grid-row:9;grid-column:1}.path-nodes>*:nth-child(42){grid-row:9;grid-column:2}.path-nodes>*:nth-child(43){grid-row:9;grid-column:3}.path-nodes>*:nth-child(44){grid-row:9;grid-column:4}.path-nodes>*:nth-child(45){grid-row:9;grid-column:5}.path-nodes>*:nth-child(46){grid-row:10;grid-column:5}.path-nodes>*:nth-child(47){grid-row:10;grid-column:4}.path-nodes>*:nth-child(48){grid-row:10;grid-column:3}
     }
+  
+    /* ===== 首頁恢復鮮明大插畫：一屏唔迫 ===== */
+    body{padding:8px 14px 10px !important}
+    header{margin-bottom:.25rem !important;padding-top:.1rem !important}
+    .hero-mascots{font-size:clamp(2rem,6vh,2.85rem);gap:clamp(.45rem,2vw,1.15rem);margin:.05rem 0 .12rem}
+    .hero-mascots span{width:1.5em;height:1.5em;border-width:4px}
+    .hero-title{font-size:clamp(2.1rem,6.8vh,3.7rem);line-height:1.06;
+      background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#0ea5e9,#8b5cf6,#ec4899);
+      background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
+    header p{margin-top:.32rem !important}
+    .hero-sub{padding:.38rem 1.25rem;font-size:clamp(.86rem,2.3vh,1.08rem)}
+    main.space-y-6>*+*{margin-top:.55rem !important}
+    .valley-art{width:100% !important;height:auto !important;aspect-ratio:auto !important;margin:0 auto;
+      border:6px solid #fff;border-radius:2rem;box-shadow:0 10px 0 rgba(2,132,199,.45),0 24px 44px rgba(2,132,199,.38)}
+    .valley-mobile{display:none !important}
+    .mode-gate{margin-top:0;gap:1rem}
+    .mode-big{padding:.72rem 1rem .8rem;border-radius:2.1rem}
+    .mode-big .ic{font-size:clamp(2.15rem,5vh,2.75rem);border-width:4px}
+    .mode-big .t{font-size:clamp(1.75rem,4.8vh,2.45rem);margin-top:.32rem}
+    .teach-anim{margin-top:.55rem;padding:.5rem .8rem .55rem;border-radius:1.7rem}
+    .teach-head{font-size:clamp(1.05rem,2.8vh,1.3rem)}
+    .teach-head .robot{font-size:1.45rem}
+    .teach-frames{margin-top:.42rem;gap:.6rem}
+    .teach-frame{padding:.45rem .3rem .4rem;opacity:.74}
+    .teach-frame .scene{font-size:clamp(1.4rem,3.9vh,2rem)}
+    .teach-frame .cap{font-size:clamp(.92rem,2.4vh,1.1rem)}
+    .teach-track{margin-top:.45rem;height:10px}
+    #mode-gate .ffmc-row{margin-top:.55rem}
+    #mode-gate .ffmc-btn{padding:.58rem 1.3rem !important;font-size:1.05rem !important}
+    .credit-line{margin-top:.38rem;font-size:.96rem}
+    @media(max-width:640px){
+      body{padding:8px 10px 10px !important}
+      .hero-mascots{font-size:8.6vw;gap:.35rem}
+      .hero-title{font-size:8.4vw;white-space:nowrap;letter-spacing:0}
+      .hero-sub{font-size:.8rem;white-space:nowrap;padding:.34rem .75rem}
+      .valley-wide{display:none !important}
+      .valley-mobile{display:block !important}
+      .mode-gate{grid-template-columns:1fr 1fr;gap:.6rem}
+      .mode-big{padding:.85rem .4rem .8rem}
+      .mode-big .ic{font-size:2.05rem}
+      .mode-big .t{font-size:1.5rem;white-space:nowrap}
+      .teach-frames{grid-template-columns:repeat(5,1fr);gap:.35rem}
+      .teach-frame{padding:.68rem .12rem .38rem}
+      .teach-frame:nth-child(5){grid-column:span 1}
+      .teach-frame .num{width:26px;height:26px;font-size:.85rem;top:-10px;left:-4px;border-width:3px}
+      .teach-frame .scene{font-size:1.08rem}
+      .teach-frame .cap{font-size:.68rem}
+      #mode-gate .ffmc-btn{padding:.5rem .82rem !important;font-size:.92rem !important;white-space:nowrap}
+    }
+    @media(max-height:700px) and (min-width:641px){
+      .hero-mascots{font-size:1.85rem}
+      .hero-title{font-size:2.35rem}
+      .mode-big .ic{font-size:2rem}
+      .mode-big .t{font-size:1.7rem}
+      .teach-frame .scene{font-size:1.35rem}
+    }
+  
+    /* 首頁一屏校準：唔靠 Tailwind 都排得啱 */
+    *{box-sizing:border-box}
+    body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+    header,main{width:min(1024px,100%)}
+    header h1,header p{margin:0}
+    .hero-mascots{font-size:clamp(1.9rem,5.4vh,2.5rem)}
+    .hero-title{font-size:clamp(2rem,6.2vh,3.35rem);margin-top:.12rem}
+    header p{margin-top:.34rem !important}
+    .valley-art{max-width:980px}
+    .mode-big{padding:.62rem 1rem .68rem}
+    .mode-big .ic{font-size:clamp(2rem,4.6vh,2.45rem)}
+    .mode-big .t{font-size:clamp(1.65rem,4.4vh,2.2rem)}
+    .teach-head{line-height:1.15}
+    .teach-frame .scene{line-height:1.15;min-height:1.15em}
+    .teach-frame .cap{line-height:1.2}
+    @media(max-width:640px){
+      .hero-title{font-size:7.3vw}
+      .hero-mascots{font-size:8vw}
+    }
+  
+    @media(min-width:641px){
+      .hero-mascots{font-size:clamp(1.85rem,5vh,2.3rem)}
+      .hero-sub{padding:.32rem 1.15rem}
+      .valley-art{max-width:905px}
+      .mode-big .t{line-height:1.08}
+      .teach-head{font-size:1.18rem}
+      .teach-head .robot{font-size:1.3rem}
+      .teach-frame{padding:.38rem .3rem .34rem}
+      .teach-frame .scene{font-size:1.68rem}
+      .teach-frame .cap{font-size:1rem}
+    }
+  
+    @media(min-width:641px){
+      main.space-y-6>*+*{margin-top:.45rem !important}
+      .valley-art{max-width:880px}
+      .teach-anim{margin-top:.45rem}
+      #mode-gate .ffmc-row{margin-top:.45rem}
+      .credit-line{margin-top:.3rem}
+    }
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -566,29 +662,55 @@
   <main class="w-full max-w-5xl space-y-6">
 
     <!-- FUN FUN MATHS CORNER 插畫：山水樹花動物吉祥物 -->
-    <svg class="valley-art" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="FUN FUN MATHS CORNER 大插畫：彩虹、城堡、青山河流同大吉祥物">
-      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset=".55" stop-color="#7dd3fc"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
-      <rect width="1000" height="340" fill="url(#sky)"/>
-      <g class="bob"><text x="40" y="80" font-size="64">☁️</text><text x="830" y="70" font-size="72">☁️</text><text x="620" y="52" font-size="46">☁️</text></g>
-      <path d="M120 240a230 230 0 0 1 460 0" fill="none" stroke="#ef4444" stroke-width="22"/>
-      <path d="M146 240a204 204 0 0 1 408 0" fill="none" stroke="#f97316" stroke-width="22"/>
-      <path d="M172 240a178 178 0 0 1 356 0" fill="none" stroke="#facc15" stroke-width="22"/>
-      <path d="M198 240a152 152 0 0 1 304 0" fill="none" stroke="#22c55e" stroke-width="22"/>
-      <path d="M224 240a126 126 0 0 1 252 0" fill="none" stroke="#3b82f6" stroke-width="22"/>
-      <text x="700" y="150" font-size="110">🏰</text>
-      <polygon points="0,340 230,150 460,340" fill="#22c55e"/><polygon points="330,340 590,120 850,340" fill="#16a34a"/><polygon points="700,340 900,180 1000,340" fill="#4ade80"/>
-      <polygon points="590,120 540,168 640,168" fill="#fff"/>
-      <path d="M500 340c40-55-35-75 5-120 32-36 5-70 25-105" fill="none" stroke="#38bdf8" stroke-width="34" stroke-linecap="round" opacity=".9"/>
-      <ellipse cx="500" cy="332" rx="540" ry="42" fill="#86efac"/>
-      <g font-size="56"><text x="30" y="300">🌳</text><text x="880" y="310">🌴</text><text x="790" y="270">🌲</text><text x="150" y="330">🌻</text><text x="640" y="330">🌷</text></g>
-      <g class="bob" font-size="52"><text x="250" y="120">🎈</text><text x="880" y="120">🪁</text><text x="430" y="70">🦋</text></g>
-      <g class="bob2"><text x="90" y="330" font-size="120">🐰</text></g>
-      <g class="bob2"><text x="330" y="335" font-size="105">🦊</text></g>
-      <g class="bob2"><text x="540" y="338" font-size="125">🐼</text></g>
-      <g class="bob"><text x="730" y="325" font-size="95">🐝</text></g>
-      <g class="bob2"><text x="855" y="338" font-size="100">🐢</text></g>
-      <g transform="translate(672,118) scale(1.05)"><g class="bob"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></g></g><g class="bob"><text x="150" y="190" font-size="58">🚀</text><text x="820" y="225" font-size="54">🏎️</text></g>
-      <g><rect x="300" y="12" rx="24" width="400" height="56" fill="#fff" stroke="#fbbf24" stroke-width="5"/><text x="500" y="50" text-anchor="middle" font-size="30" font-weight="900" fill="#b45309">數學遊戲一起做 一起玩</text></g>
+    <svg class="valley-art valley-wide" viewBox="0 0 1600 285" preserveAspectRatio="xMidYMid meet" role="img" aria-label="FUN FUN MATHS CORNER 大插畫：彩虹、城堡、青山河流、機械人同大吉祥物">
+      <defs><linearGradient id="skyWide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset=".45" stop-color="#38bdf8"/><stop offset=".78" stop-color="#bae6fd"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
+      <rect width="1600" height="285" fill="url(#skyWide)"/>
+      <g fill="#ffffff" opacity=".55" font-weight="900"><text x="70" y="62" font-size="42">＋</text><text x="1010" y="52" font-size="38">×</text><text x="1510" y="58" font-size="40">÷</text><text x="1180" y="92" font-size="34">＝</text></g>
+      <g class="bob"><text x="55" y="82" font-size="62">☁️</text><text x="1435" y="76" font-size="66">☁️</text><text x="1065" y="62" font-size="44">☁️</text></g>
+      <path d="M170 285a260 260 0 0 1 520 0" fill="none" stroke="#ef4444" stroke-width="24"/>
+      <path d="M198 285a232 232 0 0 1 464 0" fill="none" stroke="#f97316" stroke-width="24"/>
+      <path d="M226 285a204 204 0 0 1 408 0" fill="none" stroke="#facc15" stroke-width="24"/>
+      <path d="M254 285a176 176 0 0 1 352 0" fill="none" stroke="#22c55e" stroke-width="24"/>
+      <path d="M282 285a148 148 0 0 1 296 0" fill="none" stroke="#3b82f6" stroke-width="24"/>
+      <text x="1215" y="158" font-size="128">🏰</text>
+      <polygon points="0,285 250,150 520,285" fill="#22c55e"/><polygon points="400,285 760,118 1130,285" fill="#16a34a"/><polygon points="960,285 1290,160 1600,285" fill="#4ade80"/>
+      <polygon points="760,118 712,160 808,160" fill="#ffffff"/>
+      <path d="M735 285c34-42-28-58 4-94 26-29 4-52 20-78" fill="none" stroke="#38bdf8" stroke-width="30" stroke-linecap="round" opacity=".92"/>
+      <ellipse cx="800" cy="282" rx="850" ry="40" fill="#86efac"/>
+      <g font-size="50"><text x="18" y="262">🌳</text><text x="1505" y="268">🌴</text><text x="1135" y="252">🌲</text><text x="285" y="280">🌻</text><text x="905" y="280">🌷</text></g>
+      <g class="bob" font-size="50"><text x="625" y="105">🎈</text><text x="1490" y="122">🪁</text><text x="925" y="82">🦋</text><text x="150" y="118">🚀</text></g>
+      <g class="bob2"><text x="75" y="292" font-size="132">🐰</text></g>
+      <g class="bob2"><text x="365" y="292" font-size="118">🦊</text></g>
+      <g class="bob2"><text x="650" y="295" font-size="138">🐼</text></g>
+      <g class="bob"><text x="965" y="282" font-size="108">🐝</text></g>
+      <g class="bob2"><text x="1195" y="292" font-size="112">🐢</text></g>
+      <g transform="translate(1405,150) scale(1.12)"><g class="bob"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></g></g>
+      <g><rect x="520" y="12" rx="30" width="560" height="60" fill="#ffffff" stroke="#f59e0b" stroke-width="6"/><text x="800" y="54" text-anchor="middle" font-size="37" font-weight="900" fill="#b45309">數學遊戲一起做 一起玩</text></g>
+    </svg>
+    <svg class="valley-art valley-mobile" viewBox="360 0 880 285" preserveAspectRatio="xMidYMid meet" role="img" aria-label="FUN FUN MATHS CORNER 大插畫：彩虹、青山河流同大吉祥物">
+      <defs><linearGradient id="skyMobile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset=".45" stop-color="#38bdf8"/><stop offset=".78" stop-color="#bae6fd"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
+      <rect width="1600" height="285" fill="url(#skyMobile)"/>
+      <g fill="#ffffff" opacity=".55" font-weight="900"><text x="70" y="62" font-size="42">＋</text><text x="1010" y="52" font-size="38">×</text><text x="1510" y="58" font-size="40">÷</text><text x="1180" y="92" font-size="34">＝</text></g>
+      <g class="bob"><text x="55" y="82" font-size="62">☁️</text><text x="1435" y="76" font-size="66">☁️</text><text x="1065" y="62" font-size="44">☁️</text></g>
+      <path d="M170 285a260 260 0 0 1 520 0" fill="none" stroke="#ef4444" stroke-width="24"/>
+      <path d="M198 285a232 232 0 0 1 464 0" fill="none" stroke="#f97316" stroke-width="24"/>
+      <path d="M226 285a204 204 0 0 1 408 0" fill="none" stroke="#facc15" stroke-width="24"/>
+      <path d="M254 285a176 176 0 0 1 352 0" fill="none" stroke="#22c55e" stroke-width="24"/>
+      <path d="M282 285a148 148 0 0 1 296 0" fill="none" stroke="#3b82f6" stroke-width="24"/>
+      <text x="1215" y="158" font-size="128">🏰</text>
+      <polygon points="0,285 250,150 520,285" fill="#22c55e"/><polygon points="400,285 760,118 1130,285" fill="#16a34a"/><polygon points="960,285 1290,160 1600,285" fill="#4ade80"/>
+      <polygon points="760,118 712,160 808,160" fill="#ffffff"/>
+      <path d="M735 285c34-42-28-58 4-94 26-29 4-52 20-78" fill="none" stroke="#38bdf8" stroke-width="30" stroke-linecap="round" opacity=".92"/>
+      <ellipse cx="800" cy="282" rx="850" ry="40" fill="#86efac"/>
+      <g font-size="50"><text x="18" y="262">🌳</text><text x="1505" y="268">🌴</text><text x="1135" y="252">🌲</text><text x="285" y="280">🌻</text><text x="905" y="280">🌷</text></g>
+      <g class="bob" font-size="50"><text x="625" y="105">🎈</text><text x="1490" y="122">🪁</text><text x="925" y="82">🦋</text><text x="150" y="118">🚀</text></g>
+      <g class="bob2"><text x="75" y="292" font-size="132">🐰</text></g>
+      <g class="bob2"><text x="365" y="292" font-size="118">🦊</text></g>
+      <g class="bob2"><text x="650" y="295" font-size="138">🐼</text></g>
+      <g class="bob"><text x="965" y="282" font-size="108">🐝</text></g>
+      <g class="bob2"><text x="1195" y="292" font-size="112">🐢</text></g>
+      <g transform="translate(1405,150) scale(1.12)"><g class="bob"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></g></g>
+      <g><rect x="520" y="12" rx="30" width="560" height="60" fill="#ffffff" stroke="#f59e0b" stroke-width="6"/><text x="800" y="54" text-anchor="middle" font-size="37" font-weight="900" fill="#b45309">數學遊戲一起做 一起玩</text></g>
     </svg>
     <div class="mascot-row" style="font-size:2.4rem" aria-hidden="true">🌸⭐🌼🎈🌻🦋🌷⭐🌺🎈🌸</div>
 
@@ -825,6 +947,9 @@
         <button onclick="copyPromptText()" class="w-full py-3.5 px-6 rounded-2xl font-black text-base bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 shadow-lg flex items-center justify-center gap-2 transition-all transform active:scale-98">
           <i class="fa-regular fa-copy" id="copy-icon"></i>
           <span id="copy-btn-label">複製提示詞</span>
+        </button>
+        <button type="button" id="workers-ai-btn" onclick="generateInPage()" style="display:none" class="w-full py-3.5 px-6 rounded-2xl font-black text-base bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-lg items-center justify-center gap-2 transition-all transform active:scale-98">
+          <span>✨ 頁內一鍵生成遊戲</span>
         </button>
       </div>
 
@@ -1395,14 +1520,17 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     function qAddSub(g,mode){
       // mode: add/sub/mix/bracket/word ; ranges follow grade goals
       let a,b,c;
+      if(g===1&&Math.random()<.45){const t1=QR(2,7),o1=QR(0,8),t2=QR(1,8-t1),o2=QR(0,9-o1);a=t1*10+o1;b=t2*10+o2;
+        if(mode==="sub"||(mode!=="add"&&Math.random()<.5)){const x=Math.max(a,b),y=Math.min(a,b);return qItem(x+" − "+y+" = ?",x-y,null,"個位減個位，十位減十位。","兩位數減法（不退位）");}
+        return qItem(a+" + "+b+" = ?",a+b,null,"個位加個位，十位加十位。","兩位數加法（不進位）");}
       if(g===1){a=QR(3,18);b=QR(2,18);
         if(mode==="sub"||(mode!=="add"&&Math.random()<.5)){const x=Math.max(a,b),y=Math.min(a,b);return qItem(x+" − "+y+" = ?",x-y,null,"從大數減去較小的數。","18以內減法");}
         if(a+b>18)b=18-a;return qItem(a+" + "+b+" = ?",a+b,null,"合起來數一數。","18以內加法");}
-      if(g===2){a=QR(125,899);b=QR(36,499);
+      if(g===2){if(!mode&&Math.random()<.25)mode="mix";a=QR(125,899);b=QR(36,499);
         if(mode==="mix"){c=QR(15,299);const ans=a+b-c;return qItem(a+" + "+b+" − "+c+" = ?",ans,qNum(ans,[-100,-10,10,100]),"從左至右計算。","三位數加減混合");}
         if(mode==="sub"||(mode!=="add"&&Math.random()<.5)){const x=QR(400,999),y=QR(150,x-100);return qItem(x+" − "+y+" = ?",x-y,qNum(x-y,[-100,-10,10,100]),"不夠減要退位。","三位數減法");}
         return qItem(a+" + "+b+" = ?",a+b,qNum(a+b,[-100,-10,10,100]),"逐位對齊，記得進位。","三位數加法");}
-      if(g===3){a=QR(1250,8999);b=QR(360,4999);
+      if(g===3){if(!mode){const r=Math.random();if(r<.2)mode="bracket";else if(r<.4)mode="mix";}a=QR(1250,8999);b=QR(360,4999);
         if(mode==="bracket"){const x=QR(25,99),y=QR(15,89),z=QR(5,49);const ans=x+(y-z);return qItem(x+" + ("+y+" − "+z+") = ?",ans,qNum(ans,[-10,-2,2,10]),"先計算圓括號裏面。","圓括號");}
         if(mode==="mix"){c=QR(150,2999);const ans=a+b-c;return qItem(a+" + "+b+" − "+c+" = ?",ans,qNum(ans,[-100,-10,10,100]),"從左至右計算。","四位數加減混合");}
         if(mode==="sub"||(mode!=="add"&&Math.random()<.5)){const x=QR(4000,9999),y=QR(1500,x-1000);return qItem(x+" − "+y+" = ?",x-y,qNum(x-y,[-100,-10,10,100]),"不夠減要退位。","四位數減法");}
@@ -1412,9 +1540,17 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         return qItem("x × "+x+" + "+b2+" = "+c2+"，x = ?",ans,qNum(ans,[-2,-1,1,2]),"先減去 "+b2+"，再除以 "+x+"。","簡易方程");}
       if(g>=5&&Math.random()<.4){const x=(QR(12,89)/10),y=(QR(11,49)/10);const ans=Math.round(x*y*100)/100;
         return qItem(x.toFixed(1)+" × "+y.toFixed(1)+" = ?",ans,qOpts(ans,[Math.round(x*y*10)/10,Math.round((x+y)*10)/10,Math.round(x*y*1000)/1000]),"先當整數乘，再數小數位。","小數乘法");}
+      if(g===5&&Math.random()<.35){const x=QR(6,60),b2=QR(3,40);
+        if(Math.random()<.5)return qItem("x + "+b2+" = "+(x+b2)+"，x = ?",x,qNum(x,[-2,-1,1,2]),"兩邊同減 "+b2+"。","簡易方程");
+        return qItem("x − "+b2+" = "+x+"，x = ?",x+b2,qNum(x+b2,[-2,-1,1,2]),"兩邊同加 "+b2+"。","簡易方程");}
       a=QR(24,96);b=QR(3,9);c=QR(15,89);
-      if(Math.random()<.5){const ans=a*b+c;return qItem(a+" × "+b+" + "+c+" = ?",ans,qNum(ans,[-b,-10,10,b]),"先乘除，後加減。","四則混合運算");}
-      const ans=a*b-c;return qItem(a+" × "+b+" − "+c+" = ?",ans,qNum(ans,[-b,-10,10,b]),"先乘除，後加減。","四則混合運算");
+      const kind=Math.random();
+      if(kind<.35){const ans=a*b+c;return qItem(a+" × "+b+" + "+c+" = ?",ans,qNum(ans,[-b,-10,10,b]),"先乘除，後加減。","四則混合運算");}
+      if(kind<.6){const ans=a*b-c;return qItem(a+" × "+b+" − "+c+" = ?",ans,qNum(ans,[-b,-10,10,b]),"先乘除，後加減。","四則混合運算");}
+      if(kind<.8){const q=QR(6,40),d=QR(3,9),e=QR(5,60);const ans=q+e;
+        return qItem((q*d)+" ÷ "+d+" + "+e+" = ?",ans,qNum(ans,[-10,-1,1,10]),"先除，後加。","四則混合運算");}
+      const q2=QR(6,40),d2=QR(3,9),e2=QR(2,5);const ans2=q2*e2;
+      return qItem((q2*d2)+" ÷ "+d2+" × "+e2+" = ?",ans2,qNum(ans2,[-e2,-1,1,e2]),"乘除由左至右計算。","四則混合運算");
     }
     function qMulDiv(g,topic){
       let a,b;
@@ -1443,7 +1579,9 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         if(Math.random()<.5)return qItem(a+" × "+b+" = ?",a*b,qNum(a*b,[-100,-a,a,100]),"兩位數乘兩位數，分步乘再加。","兩位數乘法");
         return qItem((a*b)+" ÷ "+b+" = ?",a,qNum(a,[-2,-1,1,2]),"用乘法驗算除法。","除法");}
       if(g===5){ // 分數乘除 / 小數乘法
-        if(Math.random()<.5){const d=QPick([2,3,4,5,6,8]);const n=QR(1,d-1);const k=QR(2,6);const ans=n*k;
+        if(Math.random()<.33){const d=QPick([2,3,4,5,6]);const n=QR(1,d-1);const k=QR(2,5);
+          return qItem(n+"/"+d+" ÷ "+k+" = ?",n+"/"+(d*k),qOpts(n+"/"+(d*k),[(n*k)+"/"+d,n+"/"+d,(n+1)+"/"+(d*k)]),"除以整數即乘以它的倒數。","分數除法");}
+        if(Math.random()<.6){const d=QPick([2,3,4,5,6,8]);const n=QR(1,d-1);const k=QR(2,6);const ans=n*k;
           return qItem(n+"/"+d+" × "+(d*k)+" = ?",ans,qNum(ans,[-2,-1,1,2]),"先約分："+(d*k)+" ÷ "+d+" = "+k+"。","分數乘法");}
         const x=QR(12,89)/10,y=QR(3,9);const ans=Math.round(x*y*10)/10;
         return qItem(x.toFixed(1)+" × "+y+" = ?",ans,qOpts(ans,[Math.round(x*y),Math.round((x+y)*10)/10,Math.round(x*y*100)/100]),"先乘整數，再加上小數點。","小數乘法");}
@@ -1471,7 +1609,14 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         let a=QR(1,d-1),b=QR(1,d-1);if(a===b)b=b%d+1;const big=Math.max(a,b)+"/"+d;
         return qItem("哪一個較大："+a+"/"+d+" 還是 "+b+"/"+d+"？",big,qOpts(big,[Math.min(a,b)+"/"+d,d+"/"+Math.max(a,b),"1/"+d]),"分母相同，分子較大的較大。","同分母分數比較");}
       if(g===4){
-        if(Math.random()<.5){const d=QPick([3,4,5,6,8]);let rem=QR(1,d-1);while((function(x,y){while(y){const t=x%y;x=y;y=t;}return x;})(rem,d)>1)rem=rem%(d-1)+1;const whole=QR(1,3);const n=whole*d+rem;
+        const kind4=QR(1,4);
+        if(kind4===1){const d=QPick([5,6,7,8,9,10]);const a=QR(1,d-2),b=QR(1,d-a-1);
+          if(Math.random()<.5)return qItem(a+"/"+d+" + "+b+"/"+d+" = ?",(a+b)+"/"+d,qOpts((a+b)+"/"+d,[(a+b)+"/"+(d+d),Math.abs(a-b)+"/"+d,(a+b+1)+"/"+d]),"分母不變，分子相加。","同分母分數加法");
+          const x=a+b;return qItem(x+"/"+d+" − "+b+"/"+d+" = ?",a+"/"+d,qOpts(a+"/"+d,[(x+b)+"/"+d,a+"/"+(d+d),(a+1)+"/"+d]),"分母不變，分子相減。","同分母分數減法");}
+        if(kind4===2){const d=QPick([2,3,4,5]);const n=QR(1,d-1);const k=QPick([2,3]);
+          if(Math.random()<.5)return qItem(n+"/"+d+" 擴分成分母是 "+(d*k)+" 的分數，分子是多少？",n*k,qNum(n*k,[-2,-1,1,2]),"分子和分母同乘 "+k+"。","擴分");
+          return qItem((n*k)+"/"+(d*k)+" 約分後是甚麼？",n+"/"+d,qOpts(n+"/"+d,[n+"/"+(d*k),(n*k)+"/"+d,(n+1)+"/"+d]),"分子和分母同除以 "+k+"。","約分");}
+        if(kind4===3){const d=QPick([3,4,5,6,8]);let rem=QR(1,d-1);while((function(x,y){while(y){const t=x%y;x=y;y=t;}return x;})(rem,d)>1)rem=rem%(d-1)+1;const whole=QR(1,3);const n=whole*d+rem;
           return qItem(n+"/"+d+" 寫成帶分數是甚麼？",whole+"又"+rem+"/"+d,qOpts(whole+"又"+rem+"/"+d,[(whole+1)+"又"+rem+"/"+d,whole+"又"+d+"/"+rem,rem+"又"+whole+"/"+d]),"分子除分母，商是整數部分。","假分數與帶分數互化");}
         const x=QR(1,9);return qItem("0."+x+" 寫成分數是甚麼？",x+"/10",qOpts(x+"/10",[x+"/100","10/"+x,(x+1)+"/10"]),"一位小數即十分之幾。","小數與分數互化");}
       if(g===5){
@@ -1480,8 +1625,15 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
           return qItem("哪一個較大："+p[0]+"/"+p[1]+" 還是 "+p[2]+"/"+p[3]+"？",big,qOpts(big,[small,"1/2","1"]),"通分母再比較。","異分母分數比較");}
         const pair=QPick([[2,3],[2,5],[3,4],[3,5],[4,5]]);const d1=pair[0],d2=pair[1];const lcm=d1*d2/ (function(a,b){while(b){const t=a%b;a=b;b=t;}return a;})(d1,d2);
         const a=1,b=1;const num=lcm/d1+lcm/d2;
-        return qItem(a+"/"+d1+" + "+b+"/"+d2+" = ?",num+"/"+lcm,qOpts(num+"/"+lcm,["2/"+(d1+d2),num+"/"+(d1+d2),(num+1)+"/"+lcm]),"先通分母。","異分母分數加法");}
+        if(Math.random()<.5)return qItem(a+"/"+d1+" + "+b+"/"+d2+" = ?",num+"/"+lcm,qOpts(num+"/"+lcm,["2/"+(d1+d2),num+"/"+(d1+d2),(num+1)+"/"+lcm]),"先通分母。","異分母分數加法");
+        const bigD=Math.min(d1,d2),smallD=Math.max(d1,d2);const dnum=lcm/bigD-lcm/smallD;
+        return qItem("1/"+bigD+" − 1/"+smallD+" = ?",dnum+"/"+lcm,qOpts(dnum+"/"+lcm,["0/"+(d1+d2),dnum+"/"+(d1+d2),(dnum+1)+"/"+lcm]),"先通分母。","異分母分數減法");}
       // P6 百分數互化 / 比較
+      if(Math.random()<.3){const pair=QPick([["3/5","0.6","0.55"],["1/4","0.3","0.25"],["2/5","0.45","0.4"],["3/4","0.7","0.75"]]);
+        const fv=Number(pair[0].split("/")[0])/Number(pair[0].split("/")[1]);const big=Number(pair[1])>fv?pair[1]:pair[0];
+        return qItem("把分數化成小數比較："+pair[0]+" 和 "+pair[1]+"，哪一個較大？",big,qOpts(big,[big===pair[0]?pair[1]:pair[0],pair[2]]),"先把分數化成小數再比較。","分數化小數比較大小");}
+      if(Math.random()<.3){const pair=QPick([[0.5,"1/2"],[0.25,"1/4"],[0.75,"3/4"],[0.2,"1/5"],[0.4,"2/5"],[0.6,"3/5"]]);
+        return qItem(pair[0]+" 寫成分數是甚麼？",pair[1],qOpts(pair[1],["1/10","5/10","1/5"].filter(x=>x!==pair[1])),"小數化分數再約簡。","小數和分數的互化");}
       const p=QPick([[25,"1/4",0.25],[50,"1/2",0.5],[75,"3/4",0.75],[20,"1/5",0.2],[40,"2/5",0.4],[10,"1/10",0.1]]);
       if(Math.random()<.5)return qItem(p[0]+"% 寫成分數是甚麼？",p[1],qOpts(p[1],["1/"+p[0],p[0]+"/10","1/"+(100-p[0])]),"百分數即百分之幾，再約簡。","百分數與分數互化");
       return qItem(p[0]+"% 寫成小數是甚麼？",p[2],qOpts(p[2],[p[0]/10,p[0]/1000,1-p[2]]),"百分數除 100。","百分數與小數互化");
@@ -1490,10 +1642,12 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       if(g===1){const kind=QR(1,3);
         if(kind===1){const a=QR(21,98);const tens=Math.floor(a/10),ones=a%10;
           return qItem(a+" 裏面，十位數字是多少？",tens,qOpts(tens,[ones,tens-1,tens+1,tens+2]),"十位即是多少個十。","個位和十位");}
-        if(kind===2){const a=QR(11,99);const even=a%2===0;
+        if(kind===2){const a=QR(2,20);const even=a%2===0;
           return qItem(a+" 是奇數還是偶數？",even?"偶數":"奇數",qOpts(even?"偶數":"奇數",[even?"奇數":"偶數"]),"看個位：0、2、4、6、8 是偶數。","奇數和偶數");}
         const a=QR(15,90),b=a+QR(1,9);return qItem("哪一個較大："+a+" 還是 "+b+"？",b,qOpts(b,[a]),"先比十位。","比較數的大小");}
-      if(g===2){const a=QR(2,9)*100+QR(1,9)*10+QR(1,9);const pos=QPick([["百位",Math.floor(a/100)*100],["十位",Math.floor(a/10)%10*10],["個位",a%10]]);
+      if(g===2){if(Math.random()<.4){const a=QR(1,9)*1000+QR(1,9)*100+QR(0,9)*10+QR(0,9);
+          return qItem(a+" 裏面，千位數字代表多少？",Math.floor(a/1000)*1000,qOpts(Math.floor(a/1000)*1000,[Math.floor(a/1000),Math.floor(a/100)%10*100,Math.floor(a/1000)*100]),"千位即是多少個千。","四位數位值");}
+        const a=QR(2,9)*100+QR(1,9)*10+QR(1,9);const pos=QPick([["百位",Math.floor(a/100)*100],["十位",Math.floor(a/10)%10*10],["個位",a%10]]);
         return qItem(a+" 裏面，"+pos[0]+"數字代表多少？",pos[1],qOpts(pos[1],[Math.floor(a/100),Math.floor(a/10)%10,a%10,pos[1]*10]),"數字在哪一個位，就代表多少。","三位數位值");}
       if(g===3){const a=QR(1,9)*10000+QR(1,9)*1000+QR(0,9)*100+QR(0,9)*10+QR(0,9);
         const pos=QPick([["萬位",Math.floor(a/10000)*10000],["千位",Math.floor(a/1000)%10*1000],["百位",Math.floor(a/100)%10*100]]);
@@ -1539,18 +1693,29 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         if(g===1){const coins=QShuffle([1,2,5,10]).slice(0,3);const total=coins.reduce((x,y)=>x+y,0);
           return qItem("硬幣 $"+coins.join("、$")+" 合共多少錢？","$"+total,qOpts("$"+total,["$"+(total-1),"$"+(total+1),"$"+(total+5)]),"逐個相加。","香港的硬幣");}
         const price=QR(120,880);const pay=price>500?1000:500;
-        return qItem("買嘢 $"+price+"，給 $"+pay+"，找多少錢？","$"+(pay-price),qOpts("$"+(pay-price),["$"+(pay-price-10),"$"+(pay-price+10),"$"+(pay-price+100)]),"給的錢減去價錢。","購物活動");}
+        return qItem("買東西 $"+price+"，給 $"+pay+"，找多少錢？","$"+(pay-price),qOpts("$"+(pay-price),["$"+(pay-price-10),"$"+(pay-price+10),"$"+(pay-price+100)]),"給的錢減去價錢。","購物活動");}
       // generic by grade
-      if(g===1){const a=QR(1,5);return qItem(a+" 小時 = 多少個半小時？",a*2,qNum(a*2,[-2,-1,1,2]),"1 小時有 2 個半小時。","小時");}
+      if(g===1){const h=QR(1,12);if(Math.random()<.5)return qItem("時針指着 "+h+" 和 "+(h%12+1)+" 之間，分針指着 6，是甚麼時間？",h+" 時半",qOpts(h+" 時半",[h+" 時",(h%12+1)+" 時半",h+" 時 6 分"]),"分針指 6 即半時。","報時");
+        const a=QR(1,3),b=a+QR(1,3);return qItem("活動甲用 "+a+" 小時，活動乙用 "+b+" 小時，哪一個活動用的時間較長？","活動乙",qOpts("活動乙",["活動甲","一樣長"]),"小時數較大的，用的時間較長。","小時");}
       if(g===2){const a=QR(2,9);return qItem(a+" m = 多少 cm？",a*100,qOpts(a*100,[a*10,a*1000,a+100]),"1 m = 100 cm。","米和厘米");}
-      if(g===3){const a=QR(2,9);return qItem(a+" 小時 = 多少分鐘？",a*60,qNum(a*60,[-60,-10,10,60]),"1 小時 = 60 分鐘。","時間換算");}
+      if(g===3){const kind=QR(1,5);const a=QR(2,9);
+        if(kind===1)return qItem(a+" cm = 多少 mm？",a*10,qOpts(a*10,[a*100,a+10,a]),"1 cm = 10 mm。","毫米");
+        if(kind===2)return qItem(a+" km = 多少 m？",a*1000,qOpts(a*1000,[a*100,a*10,a+1000]),"1 km = 1000 m。","公里");
+        if(kind===3)return qItem(a+" kg = 多少 g？",a*1000,qOpts(a*1000,[a*100,a*10,a+1000]),"1 kg = 1000 g。","公斤和克");
+        if(kind===4)return qItem(a+" L = 多少 mL？",a*1000,qOpts(a*1000,[a*100,a*10,a+1000]),"1 L = 1000 mL，L 要大寫。","升和毫升");
+        return qItem(a+" 分鐘 = 多少秒？",a*60,qNum(a*60,[-60,-10,10,60]),"1 分鐘 = 60 秒。","秒");}
       if(g===4){const a=QR(3,15),b=QR(2,12);
         if(Math.random()<.5)return qItem("長方形長 "+a+" cm、闊 "+b+" cm，周界是多少 cm？",2*(a+b),qOpts(2*(a+b),[a*b,a+b,2*a+b]),"周界 = (長+闊) × 2。","長方形的周界");
         return qItem("長方形長 "+a+" cm、闊 "+b+" cm，面積是多少 cm²？",a*b,qOpts(a*b,[2*(a+b),a+b,a*b+10]),"面積 = 長 × 闊。","長方形和正方形的面積");}
-      if(g===5){const a=QR(4,15),b=QR(3,12),h=QR(2,10);
-        if(Math.random()<.5)return qItem("三角形底 "+a+" cm、高 "+b+" cm，面積是多少 cm²？",a*b/2,qOpts(a*b/2,[a*b,a+b,(a+b)/2]),"三角形面積 = 底 × 高 ÷ 2。","三角形的面積");
+      if(g===5){const a=QR(4,15),b=QR(3,12),h=QR(2,10);const kind5=QR(1,4);
+        if(kind5===1)return qItem("平行四邊形底 "+a+" cm、高 "+b+" cm，面積是多少 cm²？",a*b,qOpts(a*b,[a*b/2,a+b,2*(a+b)]),"平行四邊形面積 = 底 × 高。","平行四邊形的面積");
+        if(kind5===2){const top=QR(3,9),bot=top+QR(2,8);return qItem("梯形上底 "+top+" cm、下底 "+bot+" cm、高 "+h+" cm，面積是多少 cm²？",(top+bot)*h/2,qOpts((top+bot)*h/2,[(top+bot)*h,top*bot*h/2,(top+bot+h)/2]),"梯形面積 = (上底+下底) × 高 ÷ 2。","梯形的面積");}
+        if(kind5===3)return qItem("三角形底 "+a+" cm、高 "+b+" cm，面積是多少 cm²？",a*b/2,qOpts(a*b/2,[a*b,a+b,(a+b)/2]),"三角形面積 = 底 × 高 ÷ 2。","三角形的面積");
         return qItem("長方體長 "+a+" cm、闊 "+b+" cm、高 "+h+" cm，體積是多少 cm³？",a*b*h,qOpts(a*b*h,[a*b+b*h,a+b+h,a*b*h/2]),"體積 = 長 × 闊 × 高。","長方體的體積");}
-      const r=QPick([7,14,21]);const circ=Math.round(2*22/7*r);
+      const r=QPick([7,14,21]);
+      if(Math.random()<.5){const area=Math.round(22/7*r*r);
+        return qItem("圓半徑 "+r+" cm，面積約是多少 cm²？（π 取 22/7）",area,qOpts(area,[Math.round(2*22/7*r),Math.round(22/7*r),area+10]),"圓面積 = π × 半徑 × 半徑。","圓面積");}
+      const circ=Math.round(2*22/7*r);
       return qItem("圓半徑 "+r+" cm，圓周約是多少 cm？（π 取 22/7）",circ,qOpts(circ,[Math.round(22/7*r),Math.round(22/7*r*r),circ+10]),"圓周 = 2 × π × 半徑。","圓周");
     }
     function qShape(g,topic){
@@ -1566,8 +1731,8 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         const it=QPick(items);return qItem(it[0],it[1],qOpts(it[1],["對邊平行而且相等","一組","平行四邊形","兩組"].filter(x=>x!==it[1])),"看對邊關係。","平行四邊形和梯形");}
       if(/正方形|長方形/.test(topic)&&g===2){const items=[["正方形四條邊有甚麼關係？","一樣長"],["長方形對邊有甚麼關係？","一樣長"],["正方形和長方形有多少個直角？","4 個"]];
         const it=QPick(items);return qItem(it[0],it[1],qOpts(it[1],["一樣長","4 個","不一樣長","2 個"].filter(x=>x!==it[1])),"看邊和角。","正方形和長方形");}
-      if(/角/.test(topic)&&g===2){const kinds=[["直角","90°"],["銳角","細過直角"],["鈍角","大過直角"]];const k=QPick(kinds);
-        return qItem(k[0]+"是怎樣的角？",k[1],qOpts(k[1],["90°","細過直角","大過直角"].filter(x=>x!==k[1])),"與直角比較。","角和直角");}
+      if(/角/.test(topic)&&g===2){const kinds=[["直角","90°"],["銳角","小於直角"],["鈍角","大於直角"]];const k=QPick(kinds);
+        return qItem(k[0]+"是怎樣的角？",k[1],qOpts(k[1],["90°","小於直角","大於直角"].filter(x=>x!==k[1])),"與直角比較。","角和直角");}
       if(/平行/.test(topic)){return qItem("哪一組線永遠不會相交？","平行線",qOpts("平行線",["垂直線","曲線","相交線"]),"平行線距離處處相等。","平行線");}
       if(/垂直/.test(topic)){return qItem("兩條線相交成直角，叫做甚麼線？","垂直線",qOpts("垂直線",["平行線","曲線","斜線"]),"相交成 90°。","垂直線");}
       if(/三角形/.test(topic)&&g===3){const kinds=[["三邊一樣長","等邊三角形"],["兩邊一樣長","等腰三角形"],["有一個直角","直角三角形"]];const k=QPick(kinds);
@@ -1575,7 +1740,10 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       if(g===4){const rel=[["所有正方形都是甚麼圖形？","長方形"],["正方形、長方形、菱形都是甚麼圖形？","平行四邊形"]];const k=QPick(rel);
         return qItem(k[0],k[1],qOpts(k[1],["長方形","平行四邊形","梯形","三角形"].filter(x=>x!==k[1])),"看四邊形之間的關係。","四邊形之間的關係");}
       if(g===5){const r=QR(3,15);return qItem("圓半徑 "+r+" cm，直徑是多少 cm？",r*2,qNum(r*2,[-2,-1,1,2]),"直徑 = 半徑 × 2。","圓的認識");}
-      if(g===6){const kinds=[["正方形有多少條對稱軸？",4],["長方形（非正方形）有多少條對稱軸？",2],["等邊三角形有多少條對稱軸？",3]];const k=QPick(kinds);
+      if(g===6){if(Math.random()<.4){const a=QPick([30,45,60,75,120,135]);const b=a+QPick([15,30,45]);
+          if(Math.random()<.5)return qItem("一個角是 "+a+"°，另一個角是 "+b+"°，哪一個角較大？",b+"°",qOpts(b+"°",[a+"°","一樣大"]),"度數較大的角較大。","角");
+          return qItem("直角是多少度？","90°",qOpts("90°",["45°","180°","60°"]),"直角是 90°。","角");}
+        const kinds=[["正方形有多少條對稱軸？",4],["長方形（非正方形）有多少條對稱軸？",2],["等邊三角形有多少條對稱軸？",3]];const k=QPick(kinds);
         return qItem(k[0],k[1],qNum(k[1],[-2,-1,1,2]),"沿對稱軸摺疊，兩邊重疊。","軸對稱平面圖形");}
       if(g===2)return qShape(g,"角和直角");
       if(g===3)return qShape(g,QPick(["三角形","平行四邊形和梯形","平行線"]));
@@ -1763,6 +1931,32 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       '建造小鎮 🏘️':'答對賺材料建造房屋道路，適合周界、面積、體積、貨幣',
       '太空救援 🚀':'駕駛火箭到正確星球或收集能量，答案決定航線'
     };
+
+    // 頁內生成（可選）：老師填 Cloudflare Workers AI endpoint 先啟用；留空即隱藏，照舊複製去 Gemini。
+    // 只傳提示詞，唔傳學生姓名／班別／學號。唔用 Gemini proxy 繞地區限制。
+    const FFMC_WORKERS_AI_ENDPOINT = "";
+    async function generateInPage(){
+      const btn=document.getElementById('workers-ai-btn');
+      if(!FFMC_WORKERS_AI_ENDPOINT){ showToast('頁內生成未開通，請複製提示詞去 Gemini。'); return; }
+      const prompt=document.getElementById('prompt-output').value;
+      btn.disabled=true; btn.querySelector('span').textContent='⏳ 生成中，請等一等…';
+      try{
+        const res=await fetch(FFMC_WORKERS_AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt})});
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        const data=await res.json().catch(async()=>({code:await res.text()}));
+        let code=String(data.code||data.html||data.result||data.response||'').replace(/^```(?:html)?\s*/i,'').replace(/\s*```$/,'').trim();
+        const err=validGameCode(code); if(err) throw new Error(err);
+        document.getElementById('sandbox-code').value=code;
+        const tc=document.getElementById('topic-game-code'); if(tc) tc.value=code;
+        openSandboxModal(); runSandboxCode();
+        showToast('✨ 已生成！請老師檢查試玩，正確才按「確認分享」。');
+      }catch(e){ showToast('⚠️ 頁內生成未成功，請改用複製提示詞去 Gemini。'); }
+      btn.disabled=false; btn.querySelector('span').textContent='✨ 頁內一鍵生成遊戲';
+    }
+    document.addEventListener('DOMContentLoaded',function(){
+      if(FFMC_WORKERS_AI_ENDPOINT){ const b=document.getElementById('workers-ai-btn'); if(b){ b.style.display='flex'; } }
+    });
+
     // 即時動態生成高規格 AI 提示詞
     function updatePrompt() {
       const gradeName = curriculumData[state.grade].name;
