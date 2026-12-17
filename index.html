@@ -373,34 +373,37 @@
     .teach-replay{border:3px solid #fff;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-weight:900;border-radius:999px;
       padding:.3rem .9rem;box-shadow:0 4px 0 #0369a1;font-size:.95rem}
     .teach-replay:active{transform:translateY(3px);box-shadow:0 1px 0 #0369a1}
-    .teach-frames{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:.85rem}
+    .teach-frames{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin-top:.85rem}
     .teach-frame{position:relative;border-radius:1.5rem;border:4px solid #fff;padding:.95rem .45rem .85rem;text-align:center;color:#14532d;
       box-shadow:0 7px 0 rgba(0,0,0,.16);opacity:.48;transform:scale(.96)}
     .teach-frame:nth-child(1){background:linear-gradient(160deg,#dcfce7,#86efac)}
     .teach-frame:nth-child(2){background:linear-gradient(160deg,#fef9c3,#fde68a)}
     .teach-frame:nth-child(3){background:linear-gradient(160deg,#e0f2fe,#7dd3fc)}
     .teach-frame:nth-child(4){background:linear-gradient(160deg,#fae8ff,#f0abfc)}
+    .teach-frame:nth-child(5){background:linear-gradient(160deg,#ffe4e6,#fda4af)}
     .teach-frame .num{position:absolute;top:-14px;left:-8px;width:40px;height:40px;border-radius:50%;background:#ef4444;color:#fff;border:4px solid #fff;
       display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;box-shadow:0 4px 0 rgba(0,0,0,.2);z-index:2}
     .teach-frame .scene{display:block;font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.25;min-height:1.3em}
     .teach-frame .cap{display:block;font-weight:900;font-size:clamp(1rem,3vw,1.3rem);line-height:1.3;margin-top:.25rem}
     .teach-frame .finger{position:absolute;right:.25rem;bottom:.1rem;font-size:2rem;opacity:0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));z-index:2}
-    .teach-anim.play .teach-frame{animation:teachFrame 8s ease-in-out infinite}
+    .teach-anim.play .teach-frame{animation:teachFrame 10s ease-in-out infinite}
     .teach-anim.play .teach-frame:nth-child(2){animation-delay:2s}
     .teach-anim.play .teach-frame:nth-child(3){animation-delay:4s}
     .teach-anim.play .teach-frame:nth-child(4){animation-delay:6s}
-    .teach-anim.play .teach-frame .finger{animation:teachFinger 8s ease-in-out infinite}
+    .teach-anim.play .teach-frame:nth-child(5){animation-delay:8s}
+    .teach-anim.play .teach-frame .finger{animation:teachFinger 10s ease-in-out infinite}
     .teach-anim.play .teach-frame:nth-child(2) .finger{animation-delay:2s}
     .teach-anim.play .teach-frame:nth-child(3) .finger{animation-delay:4s}
     .teach-anim.play .teach-frame:nth-child(4) .finger{animation-delay:6s}
-    @keyframes teachFrame{0%{opacity:.48;transform:scale(.96)}4%{opacity:1;transform:scale(1.05) rotate(-1deg)}12%{transform:scale(1.02)}21%{opacity:1;transform:scale(1.03)}26%,100%{opacity:.48;transform:scale(.96)}}
-    @keyframes teachFinger{0%{opacity:0;transform:translate(14px,14px) rotate(-18deg) scale(1)}5%{opacity:1;transform:translate(0,0) rotate(-18deg) scale(1.12)}10%{transform:translate(0,4px) rotate(-18deg) scale(.92)}15%{transform:translate(0,0) rotate(-18deg) scale(1.08)}22%{opacity:1}27%,100%{opacity:0;transform:translate(14px,14px) rotate(-18deg)}}
+    .teach-anim.play .teach-frame:nth-child(5) .finger{animation-delay:8s}
+    @keyframes teachFrame{0%{opacity:.48;transform:scale(.96)}3%{opacity:1;transform:scale(1.05) rotate(-1deg)}10%{transform:scale(1.02)}17%{opacity:1;transform:scale(1.03)}21%,100%{opacity:.48;transform:scale(.96)}}
+    @keyframes teachFinger{0%{opacity:0;transform:translate(14px,14px) rotate(-18deg) scale(1)}4%{opacity:1;transform:translate(0,0) rotate(-18deg) scale(1.12)}8%{transform:translate(0,4px) rotate(-18deg) scale(.92)}12%{transform:translate(0,0) rotate(-18deg) scale(1.08)}18%{opacity:1}22%,100%{opacity:0;transform:translate(14px,14px) rotate(-18deg)}}
     .teach-track{height:14px;background:#e5e7eb;border:3px solid #fff;border-radius:999px;overflow:hidden;margin-top:.95rem}
     .teach-track>div{height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(45deg,#f472b6 0 14px,#fbbf24 14px 28px,#34d399 28px 42px,#38bdf8 42px 56px)}
-    .teach-anim.play .teach-track>div{animation:teachTrack 8s linear infinite}
+    .teach-anim.play .teach-track>div{animation:teachTrack 10s linear infinite}
     @keyframes teachTrack{from{width:0}to{width:100%}}
     .teach-anim:hover .teach-frame,.teach-anim:hover .teach-frame .finger,.teach-anim:hover .teach-track>div{animation-play-state:paused}
-    @media(max-width:640px){.teach-frames{grid-template-columns:repeat(2,1fr);gap:1rem .7rem}.teach-frame{padding-top:1.15rem}}
+    @media(max-width:640px){.teach-frames{grid-template-columns:repeat(2,1fr);gap:1rem .7rem}.teach-frame{padding-top:1.15rem}.teach-frame:nth-child(5){grid-column:span 2}}
     @media(prefers-reduced-motion:reduce){.teach-anim *{animation:none !important}.teach-frame{opacity:1;transform:none}.teach-track>div{width:100%}}
   </style>
 </head>
@@ -450,13 +453,14 @@
         <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">生成遊戲</span></button>
       </div>
 
-      <div class="teach-anim play" aria-label="點用 FUN FUN MATHS CORNER：四步動畫">
+      <div class="teach-anim play" aria-label="點用 FUN FUN MATHS CORNER：五步動畫">
         <div class="teach-head"><span class="robot" aria-hidden="true">🤖</span><span>睇住做，好易㗎！</span><button type="button" class="teach-replay" onclick="var e=this.closest('.teach-anim');e.classList.remove('play');void e.offsetWidth;e.classList.add('play')">🔁 再睇</button></div>
         <div class="teach-frames">
           <div class="teach-frame"><span class="num">1</span><span class="scene">🎮 🛠️</span><span class="cap">揀玩／生成</span><span class="finger" aria-hidden="true">👆</span></div>
           <div class="teach-frame"><span class="num">2</span><span class="scene">🎒 📚</span><span class="cap">揀年級課題</span><span class="finger" aria-hidden="true">👆</span></div>
           <div class="teach-frame"><span class="num">3</span><span class="scene">📋 ➡️ 🤖</span><span class="cap">複製貼 Gemini</span><span class="finger" aria-hidden="true">👆</span></div>
-          <div class="teach-frame"><span class="num">4</span><span class="scene">▶️ 🌈</span><span class="cap">試玩再分享</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">4</span><span class="scene">🤖 ➡️ 📋</span><span class="cap">複製程式碼返嚟</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">5</span><span class="scene">▶️ 🌈</span><span class="cap">貼上試玩再分享</span><span class="finger" aria-hidden="true">👆</span></div>
         </div>
         <div class="teach-track" aria-hidden="true"><div></div></div>
       </div>
@@ -479,9 +483,10 @@
 </div>
 <div class="howto">
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">🎒</span><b>揀自己年級</b><span>只出嗰級課題</span></div>
-<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>揀課題同玩法</b><span>入到去跟 1→2→3 做</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>揀課題同玩法</b><span>入到去跟 1→2→3→4 做</span></div>
 <div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製提示詞</b><span>貼去 Gemini</span></div>
-<div class="howto-step"><span class="howto-num">4</span><span class="ic">🎮</span><b>試玩再分享</b><span>玩過先入圖鑑</span></div>
+<div class="howto-step"><span class="howto-num">4</span><span class="ic">📥</span><b>複製程式碼返嚟</b><span>Gemini 整好後<br>複製完整程式碼返嚟</span></div>
+<div class="howto-step"><span class="howto-num">5</span><span class="ic">🎮</span><b>貼上試玩再分享</b><span>玩過先入圖鑑</span></div>
 </div>
 </section>
 
@@ -561,7 +566,7 @@
       <!-- 步驟 1 標籤 -->
       <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-5">
         <h2 class="text-base sm:text-lg font-bold text-slate-300 tracking-wide flex items-center gap-2">
-          <span>跟住 1 → 2 → 3 做，就整到遊戲！</span>
+          <span>跟住 1 → 2 → 3 → 4 做，就整到遊戲！</span>
         </h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30 font-medium">
           👉 黃色掣撳得㗎！
@@ -576,6 +581,7 @@
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">📚</span><b>揀一課</b><span>撳下面紅色「1 課題」<br>旁邊嘅黃色掣</span></div>
 <div class="howto-step"><span class="howto-num">2</span><span class="ic">🎲</span><b>揀玩法＋角色</b><span>撳黃色掣揀<br>唔知揀咩？撳「隨機配搭」</span></div>
 <div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製 → 貼去 Gemini</b><span>撳下面大黃掣複製<br>再撳「去 Gemini」貼上</span></div>
+<div class="howto-step"><span class="howto-num">4</span><span class="ic">📥</span><b>複製程式碼返嚟</b><span>Gemini 整好後複製程式碼<br>返嚟貼上試玩</span></div>
 </div>
 
  <!-- 互動造句區域 (高度還原使用者平板照片之藍底與黃色膠囊排列) -->
@@ -679,7 +685,7 @@
     <!-- 第二步：開啟聊天機器人 (Gemini) -->
     <section id="help-section" style="display:none" class="bg-cardbg/90 rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-700/70">
       <div class="pb-3 mb-3 border-b border-slate-700/60">
-        <h2 class="text-base font-bold text-slate-300">第三步 - 貼去 Gemini 生成遊戲，整完咁玩</h2>
+        <h2 class="text-base font-bold text-slate-300">第三步 - 貼去 Gemini，再複製程式碼返嚟試玩</h2>
       </div>
 
       <!-- 淺灰/白漸變開啟按鈕 (還原使用者照片樣式) -->
@@ -691,14 +697,14 @@
        <div class="howto">
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">📋</span><b>複製提示詞</b><span>撳上面黃色<br>「複製提示詞」掣</span></div>
 <div class="howto-step"><span class="howto-num">2</span><span class="ic">🤖</span><b>貼去 Gemini</b><span>唔使自己開戶口<br>用學校／老師帳戶貼上傳送</span></div>
-<div class="howto-step"><span class="howto-num">3</span><span class="ic">⏳</span><b>等 AI 整好</b><span>AI 會畀遊戲／代碼<br>唔好中途閂頁</span></div>
-<div class="howto-step"><span class="howto-num">4</span><span class="ic">🎮</span><b>開遊戲試玩</b><span>先睇玩法說明<br>撳開始，睇題目撳答案</span></div>
-<div class="howto-step"><span class="howto-num">5</span><span class="ic">🌈</span><b>玩完分享</b><span>返嚟貼 code<br>預覽完確認分享</span></div>
+<div class="howto-step"><span class="howto-num">3</span><span class="ic">⏳</span><b>等 Gemini 整好</b><span>Gemini 會畀遊戲程式碼<br>唔好中途閂頁</span></div>
+<div class="howto-step"><span class="howto-num">4</span><span class="ic">📥</span><b>複製程式碼返嚟</b><span>複製 Gemini 畀你嘅<br>完整程式碼，返嚟呢度</span></div>
+<div class="howto-step"><span class="howto-num">5</span><span class="ic">🌈</span><b>貼上試玩再分享</b><span>撳下面掣貼上程式碼<br>試玩完確認分享</span></div>
 </div>
 
       <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-center gap-3">
         <button onclick="openSandboxModal()" class="w-full sm:w-auto text-lg sm:text-2xl font-black text-emerald-300 hover:text-emerald-200 bg-emerald-950/60 border-2 border-emerald-400/60 px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all active:scale-95 shadow-lg">
-          <i class="fa-solid fa-play"></i> 測試 AI 輸出的遊戲代碼
+          <i class="fa-solid fa-play"></i> 貼程式碼返嚟試玩
         </button>
       </div>
     </section>
@@ -726,7 +732,7 @@
       <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="text-amber-400 text-xl"><i class="fa-solid fa-gamepad"></i></span>
-          <h3 class="font-black text-white text-xl sm:text-2xl">測試 AI 輸出的遊戲代碼</h3>
+          <h3 class="font-black text-white text-xl sm:text-2xl">貼程式碼返嚟試玩</h3>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="runSandboxCode()" class="bg-emerald-500 hover:bg-emerald-400 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
@@ -742,7 +748,7 @@
       <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 p-3 overflow-hidden bg-slate-950">
         <div class="flex flex-col h-full bg-slate-900 rounded-2xl p-3 border border-slate-800">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-slate-300">把 Gemini 回傳的完整 HTML 貼在此處：</span>
+            <span class="text-xs font-bold text-slate-300">複製 Gemini 畀你嘅完整程式碼，貼喺呢度試玩：</span>
             <button onclick="loadDemoGame()" class="text-xs text-amber-400 underline">載入防亂碼接魚示範</button>
           </div>
           <textarea id="sandbox-code" placeholder="請在此處貼上完整 HTML 代碼..." class="flex-1 w-full bg-slate-950 text-slate-200 font-mono text-xs p-3 rounded-xl border border-slate-800 focus:border-amber-400 outline-none resize-none no-scrollbar"></textarea>
@@ -1601,7 +1607,7 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
       const icon = document.getElementById('copy-icon');
       label.textContent = "已成功複製！";
       icon.className = "fa-solid fa-check";
-      showToast("✨ 提示詞已複製！可貼到 Gemini 生成遊戲。");
+      showToast("✨ 提示詞已複製！貼去 Gemini，整好後記得複製程式碼返嚟試玩。");
       setTimeout(() => {
         label.textContent = "複製提示詞";
         icon.className = "fa-regular fa-copy";
