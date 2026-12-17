@@ -672,7 +672,36 @@
       .teach-frame .scene{font-size:1.35rem !important}
       .teach-frame .cap{font-size:.88rem !important}
     }
-  </style>
+  
+    /* ===== 首頁重排：先診斷 → 決定玩定做；插畫幼橫幅 ===== */
+    main{display:flex;flex-direction:column;gap:.5rem}
+    main>*{margin-top:0 !important}
+    #mode-gate{order:1}
+    #ffmc-panel{order:2}
+    svg.valley-art{order:3;width:min(760px,100%) !important;max-height:12vh !important;margin:.1rem auto 0 !important}
+    #mode-bar,#grade-gate,#atlas-section,#maker-section,#help-section{order:4}
+    #mode-gate .ffmc-row{display:flex;gap:.6rem;margin:0 0 .55rem !important;align-items:stretch}
+    #ffmc-diag-btn{flex:2.2;font-size:clamp(1.5rem,4.2vh,2.1rem) !important;padding:.75rem 1rem !important;border:4px solid #fff;box-shadow:0 7px 0 #9a3412,0 14px 26px rgba(249,115,22,.45)}
+    #ffmc-coll-btn,#ffmc-prog-btn{flex:1;font-size:clamp(1rem,2.6vh,1.25rem) !important;padding:.6rem .5rem !important;border:3px solid #fff}
+    .mode-gate{gap:.7rem}
+    .mode-big{padding:.7rem 1rem .8rem}
+    .teach-anim{margin-top:.5rem;padding:.45rem .6rem .5rem}
+    @media(max-width:640px){
+      #mode-gate .ffmc-row{flex-wrap:wrap}
+      #ffmc-diag-btn{flex:1 1 100%}
+      svg.valley-art{max-height:10vh !important}
+    }
+
+    #mode-gate #ffmc-diag-btn{font-size:clamp(1.6rem,4.4vh,2.2rem) !important}
+    #mode-gate #ffmc-coll-btn,#mode-gate #ffmc-prog-btn{font-size:clamp(1.05rem,2.8vh,1.3rem) !important}
+    svg.valley-art{aspect-ratio:1600/285 !important;max-height:none !important;width:min(700px,100%) !important}
+    .hero-mascots{font-size:clamp(1.5rem,4vh,2rem) !important}
+    .hero-title{font-size:clamp(1.9rem,5.2vh,2.8rem) !important}
+    .mode-big{padding:.45rem 1rem .55rem !important}
+    .mode-big .ic{font-size:2rem !important}
+    .teach-frame .scene{font-size:1.3rem !important}
+    @media(max-width:640px){svg.valley-art{width:100% !important}}
+</style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
 <div class="float-deco" aria-hidden="true"><span style="left:4%;top:16%;font-size:2.4rem;color:#f472b6">✦</span><span style="left:92%;top:20%;font-size:2rem;color:#facc15;animation-delay:.6s">★</span><span style="left:7%;top:44%;font-size:2.6rem;color:#fff;animation-delay:1.1s">＋</span><span style="left:90%;top:48%;font-size:2.4rem;color:#fff;animation-delay:.3s">×</span><span style="left:3%;top:70%;font-size:2.2rem;color:#fda4af;animation-delay:1.6s">♥</span><span style="left:94%;top:74%;font-size:2.2rem;color:#fde047;animation-delay:.9s">✿</span><span style="left:12%;top:6%;font-size:1.8rem;color:#fff;animation-delay:1.3s">÷</span><span style="left:84%;top:5%;font-size:1.9rem;color:#fff;animation-delay:.2s">＝</span></div>
@@ -741,8 +770,8 @@
 
     <div id="mode-gate">
       <div class="mode-gate">
-        <button type="button" class="mode-big mode-play" onclick="chooseMode('play')"><span class="ic">🎮</span><span class="t">玩遊戲</span></button>
-        <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">生成遊戲</span></button>
+        <button type="button" class="mode-big mode-play" onclick="chooseMode('play')"><span class="ic">🎮</span><span class="t">② 玩遊戲</span></button>
+        <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">② 生成遊戲</span></button>
       </div>
 
       <div class="teach-anim play" aria-label="怎樣用 FUN FUN MATHS CORNER：四步動畫">
@@ -2394,8 +2423,8 @@ function openProgress(){
 }
 function init(){
   var gate=document.getElementById("mode-gate");if(!gate)return;
-  var row=el("<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#f97316,#ec4899)' id='ffmc-diag-btn'>🩺 數概診斷</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#a855f7,#38bdf8)' id='ffmc-coll-btn'>🐾 收集冊</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#22c55e,#84cc16)' id='ffmc-prog-btn'>📱 進度碼</button></div>");
-  gate.appendChild(row);
+  var row=el("<div class='ffmc-row'><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#f97316,#ec4899)' id='ffmc-diag-btn'>① 🩺 數概診斷</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#a855f7,#38bdf8)' id='ffmc-coll-btn'>🐾 收集冊</button><button type='button' class='ffmc-btn' style='background:linear-gradient(135deg,#22c55e,#84cc16)' id='ffmc-prog-btn'>📱 進度碼</button></div>");
+  gate.insertBefore(row,gate.firstChild);
   panel=el("<section class='ffmc-panel' id='ffmc-panel' style='display:none'></section>");
   gate.parentNode.insertBefore(panel,gate.nextSibling);
   document.getElementById("ffmc-diag-btn").onclick=function(){openDiag(3);};
