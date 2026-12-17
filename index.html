@@ -823,6 +823,7 @@
     // 年級切換
     function setGrade(gradeKey) {
       state.grade = gradeKey;
+      const _feb=document.getElementById('free-elements-box'); if(_feb) _feb.style.display=['p4','p5','p6'].includes(gradeKey)?'':'none';
       
       // 更新按鈕樣式
        const _cgl=document.getElementById('chosen-grade-label'); if(_cgl) _cgl.textContent=curriculumData[gradeKey].name;
