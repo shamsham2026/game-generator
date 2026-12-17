@@ -584,27 +584,6 @@
           <span>。</span>
         </div>
 
-        <!-- 難點題目拍照上傳 (模仿出題機制) -->
-        <div class="mt-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center justify-center text-sm flex-shrink-0">
-              <i class="fa-solid fa-file-circle-question"></i>
-            </div>
-            <div>
-              <div class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-1.5">
-                <span>📸 上載自學難點題目照片（AI 模仿隨機出題）</span>
-                <span id="badge-exercise-status" class="hidden text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/40 font-semibold">已載入</span>
-              </div>
-              <p class="text-[11px] text-slate-400">拍攝工作紙上的錯題，提示詞將要求 AI 解析該結構並無限隨機生成同款變化題！</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-            <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold py-2 px-3.5 rounded-xl border border-slate-600 transition-all flex items-center gap-1.5 active:scale-95">
-              <i class="fa-solid fa-upload"></i> 上載錯題照片
-              <input type="file" id="exercise-input" accept="image/*" class="hidden" onchange="handleExerciseFile(event)">
-            </label>
-          </div>
-        </div>
 
       </div>
 
@@ -803,7 +782,6 @@
       goals: ['認識真分數、假分數和帶分數的概念。'],
       character: '機械人 🤖',
       freeElements: '',
-      exerciseBase64: null
     };
 
     let activeField = null;
@@ -1004,19 +982,6 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
     }
 
 
-    // 難點題目錯題照片上傳
-    function handleExerciseFile(event) {
-      const file = event.target.files[0];
-      if (file) {
-        readImageScaled(file, 1280, (dataUrl) => {
-          state.exerciseBase64 = dataUrl;
-          const badge = document.getElementById('badge-exercise-status');
-          badge.classList.remove('hidden');
-          showToast('📑 錯題照片已載入！已加入「AI 結構模仿出題」指令。');
-          updatePrompt();
-        });
-      }
-    }
 
 
     // 圖鑑版圖：年級地圖 + 全校共享進度（localStorage + 共享碼匯出/匯入）
@@ -1528,15 +1493,14 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
    - 加音效同動畫：答啱、答錯、過關、撳掣都要有輕快音效（用 Web Audio 即時生成，唔好用外部音檔，並要有靜音掣）；角色同介面要有彈跳、搖擺、粒子、彩帶等動畫，答啱有慶祝效果，答錯溫和搖頭再試，唔好懲罰式扣晒分。
    - 加挑戰元素保持投入：限時挑戰、連續答啱加分、隨機驚喜題／寶箱題、每日挑戰或最高紀錄（只存本機），但難度要配合年級，唔好快到亂撳；每關完結有總結同「再玩一次／下一關」。
    - 唔好收集或上傳學生姓名、相片等個人資料；所有資料只留喺本機。
-${state.exerciseBase64 ? `5. 【學生自學難點模仿出題】：
-   - 參考學生上載的難點題目照片（會連同呢段提示詞一齊貼上）：分析該題的數學結構、運算瓶頸與常見易錯點，在遊戲中「模仿題型結構、隨機改變數字」做變式出題與誘答設計，唔好照抄原題數字。\n` : ''}${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由創作遊戲元素】：請加入學生自己諗嘅元素「${state.freeElements}」，同數學課題自然結合，唔好蓋過學習目標。\n`:''}${state.exerciseBase64 ? '6' : '5'}. 【輸出規範】：
+${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由創作遊戲元素】：請加入學生自己諗嘅元素「${state.freeElements}」，同數學課題自然結合，唔好蓋過學習目標。\n`:''}5. 【輸出規範】：
    - 直接輸出一個完整、可獨立執行的單一 HTML5 檔案（HTML、CSS、JS 全部內含，無外部依賴），可直接貼返 FUN FUN MATHS CORNER 平台分享；唔好加解釋文字，淨係畀代碼。
    - 輸出前自己檢查一次：出題隨機唔重複、答案正確、分數排版無斜線、按鈕撳得到、無亂碼，先至輸出。`;
 
       document.getElementById('prompt-output').value = prompt;
       document.getElementById('prompt-count').textContent = prompt.length + ' 字';
       try {
-        const { exerciseBase64, ...save } = state;
+        const save = state;
         localStorage.setItem('gameGenState', JSON.stringify(save));
       } catch (e) {}
     }
