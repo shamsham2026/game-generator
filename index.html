@@ -363,6 +363,45 @@
     .howto-step{background:linear-gradient(160deg,#fff,#ecfeff);border:4px solid #7dd3fc;box-shadow:0 6px 0 #38bdf8}
     .custom-pill{border-width:3px;box-shadow:0 6px 0 #d97706,0 12px 20px rgba(217,119,6,.3)}
     @media(max-width:640px){.mode-big{padding:1.7rem 1rem 1.5rem}.mode-big .ic{font-size:3.4rem}body::before{font-size:54px}.hero-sub{font-size:.82rem;padding:.5rem .8rem;white-space:nowrap}}
+
+    /* ===== 首頁教學小動畫：一格格轉圖 ===== */
+    .teach-anim{margin-top:1.2rem;background:linear-gradient(160deg,#ffffff,#fff7ed 55%,#fdf2f8);border:5px solid #fbbf24;border-radius:2rem;
+      box-shadow:0 10px 0 rgba(245,158,11,.5),0 22px 40px rgba(180,83,9,.2);padding:1rem 1rem 1.1rem;position:relative;overflow:hidden}
+    .teach-anim::before{content:'✦ ★ ✿';position:absolute;top:.45rem;right:1rem;color:#f472b6;font-weight:900;letter-spacing:.4rem;opacity:.75}
+    .teach-head{display:flex;align-items:center;justify-content:center;gap:.6rem;font-weight:900;color:#9a3412;font-size:clamp(1.25rem,4vw,1.7rem)}
+    .teach-head .robot{display:inline-block;font-size:2.1rem;animation:bouncey 1.8s ease-in-out infinite}
+    .teach-replay{border:3px solid #fff;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-weight:900;border-radius:999px;
+      padding:.3rem .9rem;box-shadow:0 4px 0 #0369a1;font-size:.95rem}
+    .teach-replay:active{transform:translateY(3px);box-shadow:0 1px 0 #0369a1}
+    .teach-frames{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:.85rem}
+    .teach-frame{position:relative;border-radius:1.5rem;border:4px solid #fff;padding:.95rem .45rem .85rem;text-align:center;color:#14532d;
+      box-shadow:0 7px 0 rgba(0,0,0,.16);opacity:.48;transform:scale(.96)}
+    .teach-frame:nth-child(1){background:linear-gradient(160deg,#dcfce7,#86efac)}
+    .teach-frame:nth-child(2){background:linear-gradient(160deg,#fef9c3,#fde68a)}
+    .teach-frame:nth-child(3){background:linear-gradient(160deg,#e0f2fe,#7dd3fc)}
+    .teach-frame:nth-child(4){background:linear-gradient(160deg,#fae8ff,#f0abfc)}
+    .teach-frame .num{position:absolute;top:-14px;left:-8px;width:40px;height:40px;border-radius:50%;background:#ef4444;color:#fff;border:4px solid #fff;
+      display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;box-shadow:0 4px 0 rgba(0,0,0,.2);z-index:2}
+    .teach-frame .scene{display:block;font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.25;min-height:1.3em}
+    .teach-frame .cap{display:block;font-weight:900;font-size:clamp(1rem,3vw,1.3rem);line-height:1.3;margin-top:.25rem}
+    .teach-frame .finger{position:absolute;right:.25rem;bottom:.1rem;font-size:2rem;opacity:0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));z-index:2}
+    .teach-anim.play .teach-frame{animation:teachFrame 8s ease-in-out infinite}
+    .teach-anim.play .teach-frame:nth-child(2){animation-delay:2s}
+    .teach-anim.play .teach-frame:nth-child(3){animation-delay:4s}
+    .teach-anim.play .teach-frame:nth-child(4){animation-delay:6s}
+    .teach-anim.play .teach-frame .finger{animation:teachFinger 8s ease-in-out infinite}
+    .teach-anim.play .teach-frame:nth-child(2) .finger{animation-delay:2s}
+    .teach-anim.play .teach-frame:nth-child(3) .finger{animation-delay:4s}
+    .teach-anim.play .teach-frame:nth-child(4) .finger{animation-delay:6s}
+    @keyframes teachFrame{0%{opacity:.48;transform:scale(.96)}4%{opacity:1;transform:scale(1.05) rotate(-1deg)}12%{transform:scale(1.02)}21%{opacity:1;transform:scale(1.03)}26%,100%{opacity:.48;transform:scale(.96)}}
+    @keyframes teachFinger{0%{opacity:0;transform:translate(14px,14px) rotate(-18deg) scale(1)}5%{opacity:1;transform:translate(0,0) rotate(-18deg) scale(1.12)}10%{transform:translate(0,4px) rotate(-18deg) scale(.92)}15%{transform:translate(0,0) rotate(-18deg) scale(1.08)}22%{opacity:1}27%,100%{opacity:0;transform:translate(14px,14px) rotate(-18deg)}}
+    .teach-track{height:14px;background:#e5e7eb;border:3px solid #fff;border-radius:999px;overflow:hidden;margin-top:.95rem}
+    .teach-track>div{height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(45deg,#f472b6 0 14px,#fbbf24 14px 28px,#34d399 28px 42px,#38bdf8 42px 56px)}
+    .teach-anim.play .teach-track>div{animation:teachTrack 8s linear infinite}
+    @keyframes teachTrack{from{width:0}to{width:100%}}
+    .teach-anim:hover .teach-frame,.teach-anim:hover .teach-frame .finger,.teach-anim:hover .teach-track>div{animation-play-state:paused}
+    @media(max-width:640px){.teach-frames{grid-template-columns:repeat(2,1fr);gap:1rem .7rem}.teach-frame{padding-top:1.15rem}}
+    @media(prefers-reduced-motion:reduce){.teach-anim *{animation:none !important}.teach-frame{opacity:1;transform:none}.teach-track>div{width:100%}}
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -409,6 +448,17 @@
       <div class="mode-gate">
         <button type="button" class="mode-big mode-play" onclick="chooseMode('play')"><span class="ic">🎮</span><span class="t">玩遊戲</span></button>
         <button type="button" class="mode-big mode-make" onclick="chooseMode('make')"><span class="ic">🛠️</span><span class="t">生成遊戲</span></button>
+      </div>
+
+      <div class="teach-anim play" aria-label="點用 FUN FUN MATHS CORNER：四步動畫">
+        <div class="teach-head"><span class="robot" aria-hidden="true">🤖</span><span>睇住做，好易㗎！</span><button type="button" class="teach-replay" onclick="var e=this.closest('.teach-anim');e.classList.remove('play');void e.offsetWidth;e.classList.add('play')">🔁 再睇</button></div>
+        <div class="teach-frames">
+          <div class="teach-frame"><span class="num">1</span><span class="scene">🎮 🛠️</span><span class="cap">揀玩／生成</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">2</span><span class="scene">🎒 📚</span><span class="cap">揀年級課題</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">3</span><span class="scene">📋 ➡️ 🤖</span><span class="cap">複製貼 Gemini</span><span class="finger" aria-hidden="true">👆</span></div>
+          <div class="teach-frame"><span class="num">4</span><span class="scene">▶️ 🌈</span><span class="cap">試玩再分享</span><span class="finger" aria-hidden="true">👆</span></div>
+        </div>
+        <div class="teach-track" aria-hidden="true"><div></div></div>
       </div>
     </div>
     <div id="mode-bar" class="hidden" style="display:none;align-items:center;justify-content:space-between;gap:.6rem">
