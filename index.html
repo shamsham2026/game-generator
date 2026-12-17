@@ -283,6 +283,26 @@
 .howto-step span{font-size:.82rem;font-weight:700;color:#3f6212}
 .howto-num{display:inline-block;background:#f97316;color:#fff;border-radius:999px;width:1.5rem;height:1.5rem;line-height:1.5rem;font-weight:900}
 @media(max-width:640px){.grade-gate-grid{grid-template-columns:repeat(2,1fr)}.mode-gate{grid-template-columns:1fr}.mode-big{padding:1.4rem 1rem}.mode-big .ic{font-size:3.6rem}.grade-tabs{grid-template-columns:repeat(3,1fr)}.path-nodes{grid-template-columns:repeat(2,1fr)}}
+
+    /* 每級版圖圖鑑：收集卡 */
+    .grade-tabs{gap:.7rem}
+    .grade-tab{padding:1rem .2rem;border-radius:1.4rem;font-size:1.25rem;line-height:1.25;border-width:4px;box-shadow:0 6px 0 #bbf7d0}
+    .grade-tab .gt-sub{font-size:.8rem;font-weight:800;opacity:.9}
+    .grade-tab.on{transform:scale(1.04);box-shadow:0 8px 0 #d97706}
+    .world-progress{position:relative;z-index:2;background:rgba(255,255,255,.95);border-radius:1.4rem;padding:.9rem 1.1rem;margin-top:.8rem;box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center}
+    .world-progress .big{font-size:clamp(1.7rem,6vw,2.6rem);font-weight:900;color:#b45309;line-height:1.1}
+    .world-progress .bar{height:20px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:.5rem;border:3px solid #fff}
+    .world-progress .bar>div{height:100%;background:repeating-linear-gradient(45deg,#f472b6 0 14px,#fbbf24 14px 28px,#34d399 28px 42px,#38bdf8 42px 56px);transition:width .5s}
+    .node{border-radius:1.5rem}
+    .node.none{background:linear-gradient(160deg,#f3f4f6,#d1d5db);border:4px dashed #9ca3af;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+    .node.none .node-title{color:#6b7280}
+    .node.none .node-icon{filter:grayscale(1);opacity:.55;background:linear-gradient(145deg,#e5e7eb,#cbd5e1)}
+    .node.none .node-num{background:#9ca3af}
+    .node.none .node-btn{background:linear-gradient(90deg,#9ca3af,#6b7280);box-shadow:0 5px 0 #4b5563}
+    .node.has{background:linear-gradient(160deg,#fff7ed,#fef9c3 55%,#dcfce7);border:4px solid #fbbf24;box-shadow:0 8px 0 #d97706,0 18px 30px rgba(0,0,0,.18)}
+    .node-author{margin-top:.45rem;font-weight:900;color:#be185d;font-size:.92rem;background:#fff;border:2px solid #fbcfe8;border-radius:999px;padding:.28rem .7rem;display:inline-block}
+    .node-none-note{margin-top:.45rem;font-weight:800;color:#6b7280;font-size:.85rem}
+    #atlas-total-label{font-size:1.15rem;color:#fbbf24}
   </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -318,7 +338,7 @@
       <g class="bob2"><text x="540" y="338" font-size="125">🐼</text></g>
       <g class="bob"><text x="730" y="325" font-size="95">🐝</text></g>
       <g class="bob2"><text x="855" y="338" font-size="100">🐢</text></g>
-      <g><rect x="300" y="12" rx="24" width="400" height="56" fill="#fff" stroke="#fbbf24" stroke-width="5"/><text x="500" y="50" text-anchor="middle" font-size="30" font-weight="900" fill="#b45309">⭐ 吉祥物陪你玩數學！⭐</text></g>
+      <g><rect x="300" y="12" rx="24" width="400" height="56" fill="#fff" stroke="#fbbf24" stroke-width="5"/><text x="500" y="50" text-anchor="middle" font-size="30" font-weight="900" fill="#b45309">數學遊戲齊齊做 齊齊玩</text></g>
     </svg>
     <div class="mascot-row" style="font-size:2.4rem" aria-hidden="true">🌸⭐🌼🎈🌻🦋🌷⭐🌺🎈🌸</div>
 
@@ -916,7 +936,7 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
 
 
     // 圖鑑版圖：年級地圖 + 全校共享進度（localStorage + 共享碼匯出/匯入）
-    let atlasGames = {}, atlasLinks = {}, atlasRecords = [], atlasPrivate = {}, atlasCodes = {}, currentTopic = null;
+    let atlasGames = {}, atlasLinks = {}, atlasRecords = [], atlasPrivate = {}, atlasCodes = {}, atlasAuthors = {}, currentTopic = null;
     let appMode=null, atlasGrade='p4';
  function chooseMode(m){appMode=m;document.getElementById('mode-gate').style.display='none';var bar=document.getElementById('mode-bar');bar.classList.remove('hidden');bar.style.display='flex';document.getElementById('mode-label').textContent=m==='play'?'🎮 玩遊戲・圖鑑版圖':'🛠️ 整遊戲・第一步揀自己年級';document.getElementById('atlas-section').style.display=m==='play'?'':'none';document.getElementById('grade-gate').style.display=m==='make'?'':'none';document.getElementById('maker-section').style.display='none';document.getElementById('help-section').style.display='none';if(m==='play')renderAtlas();window.scrollTo({top:0,behavior:'smooth'});}
 function pickMakeGrade(g){setGrade(g);document.getElementById('grade-gate').style.display='none';document.getElementById('maker-section').style.display='';document.getElementById('help-section').style.display='';document.getElementById('mode-label').textContent='🛠️ 整遊戲・'+curriculumData[g].name+'（只整自己年級）';showToast('🎒 已揀'+curriculumData[g].name+'，下面只出呢級課題。');window.scrollTo({top:0,behavior:'smooth'});}
@@ -939,7 +959,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       const wrap = document.getElementById('atlas-maps'); if(!wrap) return;
       let total=0, done=0; wrap.innerHTML='';
       const worldMeta={p1:['🌸','櫻花村','🌸','🦋'],p2:['🐥','天空島','☁️','🐦'],p3:['🦋','彩虹山','🌈','🎈'],p4:['🍊','橙子谷','🍊','🌻'],p5:['🌿','翡翠林','🌳','🦜'],p6:['🔮','星空城','⭐','🚀']};
-      const tabs=document.getElementById('grade-tabs'); if(tabs){tabs.innerHTML=['p1','p2','p3','p4','p5','p6'].map(function(g){return '<button type="button" class="grade-tab'+(g===atlasGrade?' on':'')+'" onclick="setAtlasGrade(\''+g+'\')">'+g.toUpperCase()+'<br><span style="font-size:.72rem">'+curriculumData[g].topics.length+' 課</span></button>'}).join('');}
+      const tabs=document.getElementById('grade-tabs'); if(tabs){tabs.innerHTML=['p1','p2','p3','p4','p5','p6'].map(function(g){const _gd=curriculumData[g].topics.filter(t=>atlasGames[atlasKey(g,t.title)]).length;return '<button type="button" class="grade-tab'+(g===atlasGrade?' on':'')+'" onclick="setAtlasGrade(\''+g+'\')">'+worldMeta[g][0]+' '+curriculumData[g].name+'<br><span class="gt-sub">'+worldMeta[g][1]+'・已收集 '+_gd+' / '+curriculumData[g].topics.length+'</span></button>'}).join('');}
       ['p1','p2','p3','p4','p5','p6'].forEach(g=>{
         const _all=curriculumData[g].topics; total+=_all.length; done+=_all.filter(t=>atlasGames[atlasKey(g,t.title)]).length;
         if(g!==atlasGrade) return;
@@ -947,7 +967,8 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
         const meta=worldMeta[g];
         const sec=document.createElement('div'); sec.className='world world-'+g;
         sec.innerHTML='<span class="world-deco" style="top:8px;right:14px">'+meta[2]+'</span><span class="world-deco" style="bottom:10px;left:12px;animation-delay:1s">'+meta[3]+'</span>'
-          +'<div class="world-head"><h3 class="world-name">'+meta[0]+' '+data.name+'・'+meta[1]+'</h3><span class="world-count">⭐ '+gd+' / '+data.topics.length+' 課已有遊戲</span></div>';
+          +'<div class="world-head"><h3 class="world-name">'+meta[0]+' '+data.name+'・'+meta[1]+' 圖鑑版圖</h3><span class="world-count">🗂️ 收集卡圖鑑</span></div>'
+          +'<div class="world-progress"><div class="big">⭐ 已收集 '+gd+' / '+data.topics.length+' 課</div><div class="bar"><div style="width:'+(data.topics.length?Math.round(gd/data.topics.length*100):0)+'%"></div></div><div style="font-weight:800;color:#166534;margin-top:.35rem">彩色卡＝已收集，即刻玩；灰色卡＝未收集，撳入去整嗰課題</div></div>';
         const pw=document.createElement('div'); pw.className='path-wrap';
         pw.innerHTML='<svg class="path-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 4 C 70 16, 78 26, 24 38 C -20 48, 80 58, 76 70 C 72 82, 30 88, 26 97"/></svg>';
         const nodes=document.createElement('div'); nodes.className='path-nodes';
@@ -959,15 +980,16 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
             +'<div class="node-icon">'+topicIcon(t.title)+'</div>'
             +'<div class="node-title">'+(t.name||t.title)+'</div>'
             +'<div class="node-code">'+(t.code||'')+'・'+(t.strand||'')+(['數','代數','度量','圖形與空間','數據處理'].includes(t.strand)?'範疇':'')+'</div>'
-            +'<span class="node-badge">'+(has?'🎮 已有遊戲・彩色關卡':'🔒 未有遊戲・等你嚟整')+'</span>';
+            +'<span class="node-badge">'+(has?'🌈 已收集・彩色卡':'⬜ 未收集・灰色卡')+'</span>'
+            +(has&&atlasAuthors[atlasKey(g,t.title)]?'<div><span class="node-author">✍️ 作者：'+atlasAuthors[atlasKey(g,t.title)]+'</span></div>':(has?'':'<div class="node-none-note">等你嚟整，整咗分享就變彩色！</div>'));
           const btn=document.createElement('button'); btn.type='button'; btn.className='node-btn';
-          btn.textContent=has?'🎮 玩呢課':'🔒 未有遊戲';
-          btn.onclick=()=>openTopicModal(g,t.title);
+          btn.textContent=has?'🎮 玩呢課':'🛠️ 整呢課';
+          btn.onclick=(e)=>{e.stopPropagation();openTopicModal(g,t.title);}; node.style.cursor='pointer'; node.onclick=()=>openTopicModal(g,t.title);
           node.appendChild(btn); row.appendChild(node); nodes.appendChild(row);
         });
         pw.appendChild(nodes); sec.appendChild(pw); wrap.appendChild(sec);
       });
-      document.getElementById('atlas-total-label').textContent=done+' / '+total+' 課已有遊戲（'+Math.round(done/total*100)+'%）';
+      document.getElementById('atlas-total-label').textContent='已收集 '+done+' / '+total+' 課（'+Math.round(done/total*100)+'%）';
       document.getElementById('atlas-total-bar').style.width=(done/total*100)+'%';
     }
 
