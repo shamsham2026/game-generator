@@ -330,6 +330,7 @@
     .hero-mascots span:nth-child(3){box-shadow:0 8px 0 #facc15,0 16px 26px rgba(234,179,8,.4)}
     .hero-mascots span:nth-child(4){box-shadow:0 8px 0 #4ade80,0 16px 26px rgba(34,197,94,.35)}
     .hero-mascots span:nth-child(5){box-shadow:0 8px 0 #38bdf8,0 16px 26px rgba(14,165,233,.35)}
+    .hero-mascots span:nth-child(6){box-shadow:0 8px 0 #818cf8,0 16px 26px rgba(99,102,241,.4)}
     .hero-title{font-size:clamp(2.3rem,7.5vw,4.2rem);letter-spacing:.01em;
       background:linear-gradient(90deg,#dc2626,#ea580c,#ca8a04,#16a34a,#0284c7,#7c3aed,#db2777,#dc2626);background-size:200% auto;
       -webkit-background-clip:text;background-clip:text;
@@ -369,7 +370,7 @@
 
   <!-- 頂部標題（參考照片中金黃色🎮標題風格） -->
   <header class="w-full max-w-5xl text-center mb-4 pt-2">
-    <div class="hero-mascots" aria-hidden="true"><span>🐰</span><span>🦊</span><span>🐼</span><span>🐝</span><span>🐢</span></div>
+    <div class="hero-mascots" aria-hidden="true"><span>🐰</span><span>🦊</span><span>🐼</span><span>🐝</span><span>🐢</span><span><svg viewBox="0 0 120 120" style="width:1.05em;height:1.05em" aria-hidden="true"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></svg></span></div>
     <h1 class="hero-title">FUN FUN MATHS CORNER</h1>
     <p class="mt-3"><span class="hero-sub">🌈 滬江小學數學科遊戲・玩遊戲・製作遊戲・由你決定 🎮</span></p>
   </header>
@@ -398,6 +399,7 @@
       <g class="bob2"><text x="540" y="338" font-size="125">🐼</text></g>
       <g class="bob"><text x="730" y="325" font-size="95">🐝</text></g>
       <g class="bob2"><text x="855" y="338" font-size="100">🐢</text></g>
+      <g transform="translate(672,118) scale(1.05)"><g class="bob"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></g></g><g class="bob"><text x="150" y="190" font-size="58">🚀</text><text x="820" y="225" font-size="54">🏎️</text></g>
       <g><rect x="300" y="12" rx="24" width="400" height="56" fill="#fff" stroke="#fbbf24" stroke-width="5"/><text x="500" y="50" text-anchor="middle" font-size="30" font-weight="900" fill="#b45309">數學遊戲齊齊做 齊齊玩</text></g>
     </svg>
     <div class="mascot-row" style="font-size:2.4rem" aria-hidden="true">🌸⭐🌼🎈🌻🦋🌷⭐🌺🎈🌸</div>
@@ -575,7 +577,7 @@
           <!-- 角色膠囊 -->
           <span class="step-tag">2 角色</span>
           <button type="button" id="pill-character" aria-haspopup="listbox" aria-label="選擇遊戲角色" onclick="openPopover('character', this)" class="custom-pill">
-            <span id="label-character">魚 🐟</span>
+            <span id="label-character">機械人 🤖</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
           </button>
 
@@ -775,14 +777,18 @@
         "限時衝刺 ⏱️"
       ],
       character: [
-        "魚 🐟",
-        "小貓 🐱",
-        "蛋糕 🎂",
-        "珍珠奶茶 🧋",
-        "太空人 👨‍🚀",
+        "小兔子 🐰",
+        "小狐狸 🦊",
+        "熊貓 🐼",
+        "小蜜蜂 🐝",
+        "小烏龜 🐢",
+        "機械人 🤖",
         "恐龍 🦖",
-        "魔法師 🧙",
-        "獨角獸 🦄"
+        "火箭 🚀",
+        "賽車 🏎️",
+        "太空人 👨‍🚀",
+        "忍者 🥷",
+        "超級英雄 🦸"
       ]
     };
 
@@ -795,7 +801,7 @@
       topic: '4下A第9課 分數的種類',
       goal: '認識真分數、假分數和帶分數的概念。',
       goals: ['認識真分數、假分數和帶分數的概念。'],
-      character: '魚 🐟',
+      character: '機械人 🤖',
       freeElements: '',
       exerciseBase64: null
     };
@@ -813,7 +819,7 @@
             const el = document.getElementById('label-' + f);
             if (el && state[f]) el.textContent = state[f];
           });
-          if (!optionsData.character.includes(state.character)) { state.character = '魚 🐟'; document.getElementById('label-character').textContent = state.character; }
+          if (!optionsData.character.includes(state.character)) { state.character = '機械人 🤖'; document.getElementById('label-character').textContent = state.character; }
           const g = state.grade;
           setGrade(g);
           const t = curriculumData[g].topics.find(x => x.title === saved.topic);
@@ -1503,7 +1509,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     function updatePrompt() {
       const gradeName = curriculumData[state.grade].name;
       
-      let prompt = `在 ${state.device}，編寫程式碼製作 ${state.gameType} ${state.mode}遊戲幫助 ${gradeName} 學生學習 ${state.topic} 的以下學習目標（共 ${goalList().length} 個，全部都要覆蓋、出題平均分配）：${goalList().map((g,i)=>'「'+(i+1)+'. '+g+'」').join('；')}。請讓遊戲元素看起來像 ${state.character}。全程用繁體中文（香港小學用語）。
+      let prompt = `在 ${state.device}，編寫程式碼製作 ${state.gameType} ${state.mode}遊戲幫助 ${gradeName} 學生學習 ${state.topic} 的以下學習目標（共 ${goalList().length} 個，全部都要覆蓋、出題平均分配）：${goalList().map((g,i)=>'「'+(i+1)+'. '+g+'」').join('；')}。請讓遊戲元素看起來像 ${state.character}。角色同圖案要用彩色實心可愛圖（鮮明填色、大眼睛、圓潤造型，好似貼紙咁），唔好用線條圖、素描或者黑白 outline。男仔鍾意嘅機械人、恐龍、火箭、賽車元素都可以加入。全程用繁體中文（香港小學用語）。
 
 【重要遊戲與出題規格規範】：
 1. 【防亂碼垂直分數排版】：
