@@ -705,6 +705,21 @@
     .mode-big .ic{font-size:2rem !important}
     .teach-frame .scene{font-size:1.3rem !important}
     @media(max-width:640px){svg.valley-art{width:100% !important}}
+
+    /* ===== 工坊新樣（同步空間「互動遊戲生成器」）：奶油點點底＋三色大標題＋步驟膠囊，保留診斷／玩／生成 ===== */
+    body{background:#fff8ec radial-gradient(circle,#f3dfba 1.6px,transparent 1.7px) !important;background-size:auto,26px 26px !important}
+    .workshop-title{font-size:clamp(2.4rem,7vh,4rem);font-weight:900;letter-spacing:.04em;line-height:1.12;color:#1f2937;margin-top:.35rem}
+    .workshop-title .wt2{color:#f0512f}.workshop-title .wt3{color:#0f766e}
+    .workshop-slogan{font-size:clamp(1.15rem,3.2vh,1.7rem);font-weight:900;margin-top:.15rem}
+    .workshop-slogan .ws1{color:#f0512f}.workshop-slogan .ws2{color:#0f766e}
+    .workshop-steps{display:flex;justify-content:center;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:.55rem}
+    .wstep{background:#fff;border:2px solid #f3e2c2;border-radius:999px;padding:.42rem 1rem;font-weight:900;color:#374151;box-shadow:0 4px 14px rgba(180,120,40,.14);display:inline-flex;align-items:center;gap:.5rem}
+    .wstep b{color:#fff;width:1.55em;height:1.55em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.95em}
+    .wn1{background:#ef4444}.wn2{background:#0d9488}.wn3{background:#2563eb}
+    .warrow{color:#9ca3af;font-weight:900}
+    .hero-mascots{font-size:clamp(1.2rem,3.2vh,1.7rem) !important}
+    .hero-title{font-size:clamp(1.55rem,4.4vh,2.5rem) !important}
+    @media(max-width:640px){.workshop-title{font-size:11vw}.workshop-slogan{font-size:1.05rem}.wstep{padding:.35rem .7rem;font-size:.88rem}.warrow{display:none}}
 </style>
 </head>
 <body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-screen">
@@ -715,6 +730,9 @@
     <div class="hero-mascots" aria-hidden="true"><span>🐰</span><span>🦊</span><span>🐼</span><span>🐝</span><span>🐢</span><span><svg viewBox="0 0 120 120" style="width:1.05em;height:1.05em" aria-hidden="true"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></svg></span></div>
     <h1 class="hero-title">FUN FUN MATHS CORNER</h1>
     <p class="mt-3"><span class="hero-sub">🌈 滬江小學數學科遊戲・玩遊戲・製作遊戲・<span class="nowrap">由你決定 🎮</span></span></p>
+    <div class="workshop-title" aria-label="數學遊戲工坊"><span>數學</span><span class="wt2">遊戲</span><span class="wt3">工坊</span></div>
+    <p class="workshop-slogan"><span class="ws1">數學遊戲齊齊做</span>　<span class="ws2">齊齊玩</span></p>
+    <div class="workshop-steps" aria-label="製作步驟"><span class="wstep"><b class="wn1">1</b>在版圖選圖鑑卡</span><span class="warrow">→</span><span class="wstep"><b class="wn2">2</b>去 Gemini 生成</span><span class="warrow">→</span><span class="wstep"><b class="wn3">3</b>預覽・分享・齊齊玩</span></div>
   </header>
 
   <main class="w-full max-w-5xl space-y-6">
@@ -743,7 +761,7 @@
       <g class="bob"><text x="965" y="282" font-size="108">🐝</text></g>
       <g class="bob2"><text x="1195" y="292" font-size="112">🐢</text></g>
       <g transform="translate(1405,150) scale(1.12)"><g class="bob"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></g></g>
-      <g><rect x="520" y="12" rx="30" width="560" height="60" fill="#ffffff" stroke="#f59e0b" stroke-width="6"/><text x="800" y="54" text-anchor="middle" font-size="37" font-weight="900" fill="#b45309">數學遊戲一起做 一起玩</text></g>
+      <g><rect x="520" y="12" rx="30" width="560" height="60" fill="#ffffff" stroke="#f59e0b" stroke-width="6"/><text x="800" y="54" text-anchor="middle" font-size="37" font-weight="900" fill="#b45309">數學遊戲齊齊做 齊齊玩</text></g>
     </svg>
     <svg class="valley-art valley-mobile" viewBox="360 0 880 285" preserveAspectRatio="xMidYMid meet" role="img" aria-label="FUN FUN MATHS CORNER 大插畫：彩虹、青山河流和大吉祥物">
       <defs><linearGradient id="skyMobile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset=".45" stop-color="#38bdf8"/><stop offset=".78" stop-color="#bae6fd"/><stop offset="1" stop-color="#fef9c3"/></linearGradient></defs>
@@ -768,7 +786,7 @@
       <g class="bob"><text x="965" y="282" font-size="108">🐝</text></g>
       <g class="bob2"><text x="1195" y="292" font-size="112">🐢</text></g>
       <g transform="translate(1405,150) scale(1.12)"><g class="bob"><circle cx="60" cy="12" r="9" fill="#f97316"/><rect x="56" y="18" width="8" height="14" rx="4" fill="#7c3aed"/><rect x="8" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="96" y="48" width="16" height="34" rx="8" fill="#ec4899"/><rect x="20" y="28" width="80" height="66" rx="24" fill="#38bdf8"/><rect x="30" y="42" width="60" height="40" rx="18" fill="#e0f2fe"/><circle cx="47" cy="58" r="8" fill="#1e3a8a"/><circle cx="73" cy="58" r="8" fill="#1e3a8a"/><circle cx="50" cy="55" r="3" fill="#fff"/><circle cx="76" cy="55" r="3" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#f9a8d4"/><circle cx="84" cy="72" r="6" fill="#f9a8d4"/><path d="M48 72q12 10 24 0q-3 10-12 10t-12-10" fill="#f97316"/><rect x="38" y="96" width="44" height="18" rx="9" fill="#facc15"/><circle cx="52" cy="105" r="5" fill="#ef4444"/><circle cx="68" cy="105" r="5" fill="#22c55e"/></g></g>
-      <g><rect x="520" y="12" rx="30" width="560" height="60" fill="#ffffff" stroke="#f59e0b" stroke-width="6"/><text x="800" y="54" text-anchor="middle" font-size="37" font-weight="900" fill="#b45309">數學遊戲一起做 一起玩</text></g>
+      <g><rect x="520" y="12" rx="30" width="560" height="60" fill="#ffffff" stroke="#f59e0b" stroke-width="6"/><text x="800" y="54" text-anchor="middle" font-size="37" font-weight="900" fill="#b45309">數學遊戲齊齊做 齊齊玩</text></g>
     </svg>
 
 
@@ -779,7 +797,7 @@
       </div>
 
       <div class="teach-anim play" aria-label="怎樣用 FUN FUN MATHS CORNER：四步動畫">
-        <div class="teach-head"><span class="robot" aria-hidden="true">🤖</span><span>跟着做，很容易！</span><button type="button" class="teach-replay" onclick="var e=this.closest('.teach-anim');e.classList.remove('play');void e.offsetWidth;e.classList.add('play')">🔁 再看</button></div>
+        <div class="teach-head"><span class="robot" aria-hidden="true">🤖</span><span>跟著做，很容易！</span><button type="button" class="teach-replay" onclick="var e=this.closest('.teach-anim');e.classList.remove('play');void e.offsetWidth;e.classList.add('play')">🔁 再看</button></div>
         <div class="teach-frames">
           <div class="teach-frame"><span class="num">1</span><span class="scene">🎒 📚</span><span class="cap">選年級課題</span><span class="finger" aria-hidden="true">👆</span></div>
           <div class="teach-frame"><span class="num">2</span><span class="scene">📋 ➡️ 🤖</span><span class="cap">複製貼到 Gemini</span><span class="finger" aria-hidden="true">👆</span></div>
@@ -807,7 +825,7 @@
 </div>
 <div class="howto">
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">🎒</span><b>選自己年級</b><span>只顯示該年級課題</span></div>
-<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>選課題和玩法</b><span>進入後跟着四步做</span></div>
+<div class="howto-step"><span class="howto-num">2</span><span class="ic">🖱️</span><b>選課題和玩法</b><span>進入後跟著四步做</span></div>
 <div class="howto-step"><span class="howto-num">3</span><span class="ic">📋</span><b>複製提示詞</b><span>貼到 Gemini</span></div>
 <div class="howto-step"><span class="howto-num">4</span><span class="ic">📥</span><b>複製程式碼回來試玩</b><span>Gemini 完成後複製程式碼回來<br>試玩後確認分享</span></div>
 </div>
@@ -819,7 +837,7 @@
         <h2 class="text-base sm:text-lg font-bold text-slate-200">🗺️ FUN FUN MATHS CORNER 遊戲圖鑑版圖</h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30">彩色＝已有遊戲・灰色＝未有遊戲</span>
       </div>
-      <p class="text-sm font-bold text-slate-400 mb-1">怎樣玩？跟着做便可以 👇</p>
+      <p class="text-sm font-bold text-slate-400 mb-1">怎樣玩？跟著做便可以 👇</p>
 <div class="howto">
 <div class="howto-step"><span class="howto-num">1</span><span class="ic">🎒</span><b>選年級</b><span>按上面 P1–P6</span></div>
 <div class="howto-step"><span class="howto-num">2</span><span class="ic">🌈</span><b>按課題</b><span>彩色＝已有遊戲，立即遊玩；<br>灰色＝未有遊戲，點按進入製作</span></div>
@@ -890,7 +908,7 @@
       <!-- 步驟 1 標籤 -->
       <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-5">
         <h2 class="text-base sm:text-lg font-bold text-slate-300 tracking-wide flex items-center gap-2">
-          <span>跟着 1 → 2 → 3 → 4 做，就能製作遊戲！</span>
+          <span>跟著 1 → 2 → 3 → 4 做，就能製作遊戲！</span>
         </h2>
         <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30 font-medium">
           👉 黃色按鈕可以點按！
@@ -2026,7 +2044,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       '天平平衡 ⚖️':'把數字或物件放上天平令兩邊相等，適合方程、等量、重量',
       '估算大挑戰 👀':'先估算再揭曉正確答案，接近答案便得分，學習估算策略',
       '記憶翻牌 🧠':'先看一會兒，再憑記憶配對，適合乘法表、單位換算、圖形名稱',
-      '節奏拍拍 👏':'跟着節奏數數或拍出倍數，適合數數、倍數、規律',
+      '節奏拍拍 👏':'跟著節奏數數或拍出倍數，適合數數、倍數、規律',
       '建造小鎮 🏘️':'答對獲得材料建造房屋和道路，適合周界、面積、體積、貨幣',
       '太空救援 🚀':'駕駛火箭前往正確的星球或收集能量，答案決定航線'
     };
