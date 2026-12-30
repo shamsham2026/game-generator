@@ -286,7 +286,7 @@
 .howto-step{background:#fff;border:3px solid #bbf7d0;border-radius:1.2rem;padding:.8rem .7rem;text-align:center;color:#14532d}
 .howto-step .ic{font-size:2rem;display:block}
 .howto-step b{display:block;margin:.25rem 0;font-size:1.25rem}
-.step-tag{display:inline-block;background:#dc2626;color:#fff;font-weight:900;border-radius:999px;padding:.15rem .6rem;margin-right:.2rem;font-size:.95rem;vertical-align:middle}
+.step-tag{display:inline-block;background:#dc2626;color:#fff;font-weight:900;border-radius:999px;padding:.15rem .6rem;margin-right:.2rem;font-size:.95rem;vertical-align:middle;cursor:pointer}
 .howto-step span{font-size:1rem;font-weight:700;color:#3f6212}
 .howto-num{display:inline-block;background:#f97316;color:#fff;border-radius:999px;width:1.5rem;height:1.5rem;line-height:1.5rem;font-weight:900}
 @media(max-width:640px){.grade-gate-grid{grid-template-columns:repeat(2,1fr)}.mode-gate{grid-template-columns:1fr}.mode-big{padding:1.4rem 1rem}.mode-big .ic{font-size:3.6rem}.grade-tabs{grid-template-columns:repeat(3,1fr)}.path-nodes{grid-template-columns:repeat(2,1fr)}}
@@ -940,7 +940,7 @@
           <span>，編寫程式碼製作</span>
 
           <!-- 遊戲玩法膠囊 -->
-          <span class="step-tag">2 玩法</span>
+          <span class="step-tag" role="button" tabindex="0" onclick="openPopover('gameType', document.getElementById('pill-gameType'))">2 玩法</span>
           <button type="button" id="pill-gameType" aria-haspopup="listbox" aria-label="選擇遊戲方式" onclick="openPopover('gameType', this)" class="custom-pill">
             <span id="label-gameType">接球 🧺</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
@@ -955,7 +955,7 @@
           <span>遊戲幫助學生學習</span>
 
           <!-- 課題膠囊 -->
-          <span class="step-tag">1 課題</span>
+          <span class="step-tag" role="button" tabindex="0" onclick="openPopover('topic', document.getElementById('pill-topic'))">1 課題</span>
           <button type="button" id="pill-topic" aria-haspopup="listbox" aria-label="選擇教學課題" onclick="openPopover('topic', this)" class="custom-pill">
             <span id="label-topic">請選擇課題</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
@@ -964,7 +964,7 @@
           <span>的「</span>
 
           <!-- 學習目標膠囊 -->
-          <span class="step-tag">1 目標・可複選</span>
+          <span class="step-tag" role="button" tabindex="0" onclick="openPopover('goal', document.getElementById('pill-goal'))">1 目標・可複選</span>
           <button type="button" id="pill-goal" aria-haspopup="listbox" aria-label="選擇學習目標" onclick="openPopover('goal', this)" class="custom-pill !bg-amber-200">
             <span id="label-goal">請選擇學習目標</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
@@ -973,7 +973,7 @@
           <span>」。請讓遊戲元素看起來像</span>
 
           <!-- 角色膠囊 -->
-          <span class="step-tag">2 角色</span>
+          <span class="step-tag" role="button" tabindex="0" onclick="openPopover('character', document.getElementById('pill-character'))">2 角色</span>
           <button type="button" id="pill-character" aria-haspopup="listbox" aria-label="選擇遊戲角色" onclick="openPopover('character', this)" class="custom-pill">
             <span id="label-character">機械人 🤖</span>
             <i class="fa-solid fa-chevron-down text-xs ml-0.5 text-slate-800"></i>
@@ -1293,13 +1293,16 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
     }
 
     // 開啟模擬 iPad 的打勾選單彈窗
+    let _popoverCloseTimer = null;
     function openPopover(field, triggerEl) {
+      if (_popoverCloseTimer) { clearTimeout(_popoverCloseTimer); _popoverCloseTimer = null; }
       activeField = field;
       const popoverBox = document.getElementById('ios-popover-box');
       const backdrop = document.getElementById('popover-backdrop');
       const optionsList = document.getElementById('popover-options-list');
       const popoverTitle = document.getElementById('popover-title');
 
+      const gradeData = curriculumData[state.grade] || curriculumData.p1;
       let list = [];
       let currentValue = state[field];
       let titleText = "請選擇項目";
@@ -1318,10 +1321,10 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
         list = optionsData.character;
       } else if (field === 'topic') {
         titleText = "選擇教學課題";
-        list = curriculumData[state.grade].topics.map(t => t.title);
+        list = gradeData.topics.map(t => t.title);
       } else if (field === 'goal') {
         titleText = "選學習目標（可選多個✓，選好後按下面「完成」）";
-        const curTopicData = curriculumData[state.grade].topics.find(t => t.title === state.topic) || curriculumData[state.grade].topics[0];
+        const curTopicData = gradeData.topics.find(t => t.title === state.topic) || gradeData.topics[0];
         list = curTopicData.goals;
       }
 
@@ -1359,32 +1362,27 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
       }
       // 計算位置：在平板/手機上置中浮現或靠齊
       backdrop.classList.remove('hidden');
-      popoverBox.classList.remove('hidden');
+      backdrop.style.display = 'block';
+      popoverBox.classList.remove('hidden', 'opacity-0', 'scale-95');
+      popoverBox.classList.add('opacity-100', 'scale-100');
+      popoverBox.style.display = 'flex';
 
       // 定位彈窗至視窗中央稍微偏上，對觸控最友善
       popoverBox.style.top = '50%';
       popoverBox.style.left = '50%';
-      popoverBox.style.transform = 'translate(-50%, -50%) scale(1)';
-
-      setTimeout(() => {
-        popoverBox.classList.remove('opacity-0', 'scale-95');
-        popoverBox.classList.add('opacity-100', 'scale-100');
-      }, 10);
+      popoverBox.style.transform = 'translate(-50%, -50%)';
     }
 
     // 關閉彈窗
     function closePopover() {
       const popoverBox = document.getElementById('ios-popover-box');
       const backdrop = document.getElementById('popover-backdrop');
-      
-      popoverBox.classList.add('opacity-0', 'scale-95');
-      popoverBox.classList.remove('opacity-100', 'scale-100');
-
-      setTimeout(() => {
-        popoverBox.classList.add('hidden');
-        backdrop.classList.add('hidden');
-        activeField = null;
-      }, 150);
+      if (_popoverCloseTimer) { clearTimeout(_popoverCloseTimer); _popoverCloseTimer = null; }
+      popoverBox.classList.add('hidden');
+      popoverBox.style.display = 'none';
+      backdrop.classList.add('hidden');
+      backdrop.style.display = 'none';
+      activeField = null;
     }
 
     // 選取某個選項
