@@ -3,3 +3,8 @@ package-lock.json
 server/node_modules/
 server/data/
 server/package-lock.json
+.dev.vars
+worker/.dev.vars
+.cloudflare/
+worker/.cloudflare/
+

@@ -2072,7 +2072,95 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     }
     document.addEventListener('DOMContentLoaded',function(){
       if(FFMC_WORKERS_AI_ENDPOINT){ const b=document.getElementById('workers-ai-btn'); if(b){ b.style.display='flex'; } }
+      try{
+        const params=new URLSearchParams(window.location.search);
+        const qProxy=(params.get('proxy')||'').trim();
+        const savedProxy=localStorage.getItem('ffmc_proxy_url')||'';
+        const urlEl=document.getElementById('proxy-url');
+        const panelEl=document.getElementById('proxy-panel');
+        if(urlEl){ urlEl.value=qProxy||savedProxy; }
+        if(qProxy && panelEl){ panelEl.open=true; }
+      }catch(e){}
     });
+
+    async function generateViaProxy(){
+      const urlEl=document.getElementById('proxy-url');
+      const passEl=document.getElementById('proxy-passcode');
+      const statusEl=document.getElementById('proxy-status');
+      const btn=document.getElementById('proxy-gen-btn');
+      const proxyUrl=(urlEl?urlEl.value:'').trim();
+      const passcode=(passEl?passEl.value:'').trim();
+      const prompt=(document.getElementById('prompt-output')?document.getElementById('prompt-output').value:'').trim();
+      if(!proxyUrl || !/^https?:\/\//i.test(proxyUrl)){
+        showToast('⚠️ 請先填寫有效的 Cloudflare Worker 網址（https://...）。');
+        return;
+      }
+      if(!passcode){
+        showToast('⚠️ 請先輸入課堂通行碼。');
+        return;
+      }
+      if(!prompt){
+        showToast('⚠️ 請先選擇年級、課題與學習目標以生成提示詞。');
+        return;
+      }
+      try{ localStorage.setItem('ffmc_proxy_url', proxyUrl); }catch(e){}
+      btn.disabled=true;
+      btn.textContent='⏳ 串流生成中…';
+      if(statusEl) statusEl.textContent='正在連線到學校 Worker…';
+      let fullText='';
+      try{
+        const res=await fetch(proxyUrl,{
+          method:'POST',
+          headers:{'Content-Type':'application/json','X-Class-Passcode':passcode},
+          body:JSON.stringify({prompt:prompt,passcode:passcode})
+        });
+        if(!res.ok){
+          const errData=await res.json().catch(()=>({}));
+          throw new Error(errData.error||('HTTP '+res.status));
+        }
+        if(!res.body) throw new Error('串流回應為空');
+        const reader=res.body.getReader();
+        const decoder=new TextDecoder('utf-8');
+        let buffer='';
+        while(true){
+          const {done,value}=await reader.read();
+          if(done) break;
+          buffer+=decoder.decode(value,{stream:true});
+          const lines=buffer.split(/\r?\n/);
+          buffer=lines.pop()||'';
+          for(const line of lines){
+            const trimmed=line.trim();
+            if(!trimmed.startsWith('data:')) continue;
+            const payload=trimmed.slice(5).trim();
+            if(!payload || payload==='[DONE]') continue;
+            try{
+              const json=JSON.parse(payload);
+              const parts=json&&json.candidates&&json.candidates[0]&&json.candidates[0].content&&json.candidates[0].content.parts;
+              if(Array.isArray(parts)){
+                for(const p of parts){ if(p&&typeof p.text==='string') fullText+=p.text; }
+                if(statusEl) statusEl.textContent='⏳ 串流接收中… 已收到 '+fullText.length+' 字元';
+              }
+            }catch(parseErr){}
+          }
+        }
+        const code=cleanPastedHtml(fullText);
+        const err=validGameCode(code);
+        if(err) throw new Error(err);
+        document.getElementById('sandbox-code').value=code;
+        const tc=document.getElementById('topic-game-code'); if(tc) tc.value=code;
+        if(statusEl) statusEl.textContent='✅ 生成完成（'+code.length+' 字元），已打開預覽視窗！';
+        openSandboxModal();
+        runSandboxCode();
+        showToast('⚡ 已透過學校 Worker 生成遊戲，請試玩後再確認分享！');
+      }catch(e){
+        const msg=e&&e.message?e.message:'連線失敗';
+        if(statusEl) statusEl.textContent='⚠️ '+msg;
+        showToast('⚠️ '+msg);
+      }finally{
+        btn.disabled=false;
+        btn.textContent='⚡ 一鍵串流生成並預覽';
+      }
+    }
 
     // 即時動態生成高規格 AI 提示詞
     function updatePrompt() {
