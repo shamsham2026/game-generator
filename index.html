@@ -1074,6 +1074,7 @@
     <div id="popover-options-list" class="overflow-y-auto divide-y divide-slate-300/40 flex-1">
       <!-- JS 動態生成選項，還原帶有打勾 ✓ 的清單 -->
     </div>
+    <div id="popover-footer" class="hidden p-2.5 bg-white/80 border-t border-slate-300/60"></div>
   </div>
 
   <!-- 沙盒測試彈窗 -->
@@ -1313,6 +1314,7 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
       const popoverTitle = document.getElementById('popover-title');
 
       const gradeData = curriculumData[state.grade] || curriculumData.p1;
+      const popoverFooter = document.getElementById('popover-footer');
       let list = [];
       let currentValue = state[field];
       let titleText = "請選擇項目";
@@ -1333,42 +1335,103 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
         titleText = "選擇教學課題";
         list = gradeData.topics.map(t => t.title);
       } else if (field === 'goal') {
-        titleText = "選學習目標（可選多個✓，選好後按下面「完成」）";
-        const curTopicData = gradeData.topics.find(t => t.title === state.topic) || gradeData.topics[0];
-        list = curTopicData.goals;
+        titleText = "選學習目標（可複選多個 ☑，可跨課題加選）";
       }
 
       popoverTitle.textContent = titleText;
       optionsList.innerHTML = '';
+      if (popoverFooter) { popoverFooter.innerHTML = ''; popoverFooter.classList.add('hidden'); }
 
-      // 產生帶打勾 ✓ 的清單項 (完全重現照片效果)
-      list.forEach(item => {
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.setAttribute('role','option');
-        const isSelected = field==='goal' ? goalList().includes(item) : (item === currentValue);
-        row.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-        row.className = `ios-option w-full text-left ${isSelected ? 'selected bg-white/70' : ''}`;
-        
-        row.innerHTML = `
-          <div class="w-5 text-center text-slate-800 font-black">${isSelected ? '✓' : ''}</div>
-          <div class="flex-1">${fracHTML(item)}</div>
-        `;
-
-        row.onclick = (e) => {
-          e.stopPropagation();
-          selectOption(field, item);
+      if (field === 'goal') {
+        const curTopicData = gradeData.topics.find(t => t.title === state.topic) || gradeData.topics[0];
+        const renderGoalRow = (val, labelHtml) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.setAttribute('role', 'option');
+          row.dataset.goalVal = val;
+          const isSelected = goalList().includes(val);
+          row.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          row.className = `ios-option w-full text-left ${isSelected ? 'selected bg-white/80' : ''}`;
+          row.innerHTML = `<div class="w-5 text-center font-black text-emerald-700">${isSelected ? '☑' : '☐'}</div><div class="flex-1">${labelHtml}</div>`;
+          row.onclick = (e) => {
+            e.stopPropagation();
+            selectOption('goal', val, row);
+          };
+          optionsList.appendChild(row);
         };
 
-        optionsList.appendChild(row);
-      });
+        const hdr1 = document.createElement('div');
+        hdr1.className = 'px-3 py-2 text-xs font-black bg-amber-100/90 text-amber-900 flex items-center justify-between gap-2';
+        hdr1.innerHTML = `<span>📌 本課目標（${curTopicData.goals.length} 個）</span>`;
+        if (curTopicData.goals.length > 1) {
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = 'px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-black';
+          allBtn.textContent = '✨ 全選本課';
+          allBtn.onclick = (e) => {
+            e.stopPropagation();
+            const merged = Array.from(new Set([...goalList(), ...curTopicData.goals]));
+            setGoals(merged); updatePrompt();
+            optionsList.querySelectorAll('[data-goal-val]').forEach(r => {
+              const sel = merged.includes(r.dataset.goalVal);
+              r.setAttribute('aria-selected', sel ? 'true' : 'false');
+              r.className = `ios-option w-full text-left ${sel ? 'selected bg-white/80' : ''}`;
+              r.firstElementChild.textContent = sel ? '☑' : '☐';
+            });
+            const db = document.getElementById('popover-done-btn');
+            if (db) db.textContent = '✅ 完成（已選 ' + merged.length + ' 個目標）';
+          };
+          hdr1.appendChild(allBtn);
+        }
+        optionsList.appendChild(hdr1);
+        curTopicData.goals.forEach(gItem => renderGoalRow(gItem, fracHTML(gItem)));
 
-      if(field==='goal'){
-        const done=document.createElement('button'); done.type='button';
-        done.className='w-full py-3.5 mt-1 rounded-xl bg-emerald-500 text-white font-black text-lg';
-        done.textContent='✅ 完成（已選 '+goalList().length+' 個目標）';
-        done.onclick=(e)=>{e.stopPropagation(); closePopover(); updatePrompt();};
-        optionsList.appendChild(done);
+        const otherTopics = gradeData.topics.filter(t => t.title !== curTopicData.title);
+        if (otherTopics.length > 0) {
+          const hdr2 = document.createElement('div');
+          hdr2.className = 'px-3 py-2 text-xs font-black bg-sky-100/90 text-sky-900';
+          hdr2.textContent = '➕ 也可加選同年級其他課題目標（混合出題更豐富）';
+          optionsList.appendChild(hdr2);
+          otherTopics.forEach(t => {
+            t.goals.forEach(gItem => {
+              const fullVal = `【${t.title}】${gItem}`;
+              renderGoalRow(fullVal, `<span class="text-[11px] font-black text-sky-800 block">${escHtml(t.title)}</span>${fracHTML(gItem)}`);
+            });
+          });
+        }
+
+        if (popoverFooter) {
+          popoverFooter.classList.remove('hidden');
+          const done = document.createElement('button');
+          done.type = 'button';
+          done.id = 'popover-done-btn';
+          done.className = 'w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base shadow';
+          done.textContent = '✅ 完成（已選 ' + goalList().length + ' 個目標）';
+          done.onclick = (e) => { e.stopPropagation(); closePopover(); updatePrompt(); };
+          popoverFooter.appendChild(done);
+        }
+      } else {
+        // 產生帶打勾 ✓ 的清單項 (完全重現照片效果)
+        list.forEach(item => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.setAttribute('role','option');
+          const isSelected = (item === currentValue);
+          row.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          row.className = `ios-option w-full text-left ${isSelected ? 'selected bg-white/70' : ''}`;
+          
+          row.innerHTML = `
+            <div class="w-5 text-center text-slate-800 font-black">${isSelected ? '✓' : ''}</div>
+            <div class="flex-1">${fracHTML(item)}</div>
+          `;
+
+          row.onclick = (e) => {
+            e.stopPropagation();
+            selectOption(field, item);
+          };
+
+          optionsList.appendChild(row);
+        });
       }
       // 計算位置：在平板/手機上置中浮現或靠齊
       backdrop.classList.remove('hidden');
@@ -1396,13 +1459,22 @@ const btn = document.getElementById(`btn-grade-${g}`); if(!btn) return;
     }
 
     // 選取某個選項
-    function selectOption(field, value) {
+    function selectOption(field, value, rowEl) {
       if(field==='goal'){
         let arr=goalList().slice();
         if(arr.includes(value)){ if(arr.length===1){ showToast('⚠️ 請最少選擇一個目標。'); return; } arr=arr.filter(x=>x!==value); }
         else arr.push(value);
         setGoals(arr); updatePrompt();
-        openPopover('goal', document.getElementById('pill-goal'));
+        if(rowEl){
+          const sel = arr.includes(value);
+          rowEl.setAttribute('aria-selected', sel ? 'true' : 'false');
+          rowEl.className = `ios-option w-full text-left ${sel ? 'selected bg-white/80' : ''}`;
+          if(rowEl.firstElementChild) rowEl.firstElementChild.textContent = sel ? '☑' : '☐';
+          const db = document.getElementById('popover-done-btn');
+          if(db) db.textContent = '✅ 完成（已選 ' + arr.length + ' 個目標）';
+        } else {
+          openPopover('goal', document.getElementById('pill-goal'));
+        }
         return;
       }
       state[field] = value;
