@@ -1991,12 +1991,12 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       document.getElementById('prompt-output').scrollIntoView({behavior:'smooth',block:'center'});
     }
     function openSyncModal(mode,code){
-      document.getElementById('sync-modal-desc').textContent = mode==='export' ? '按「複製共享碼」，交給其他班匯入，全校版圖進度便會一致。' : '貼上其他班的共享碼，再按「確認匯入同步」。';
+      document.getElementById('sync-modal-desc').textContent = mode==='export' ? '可按「複製共享碼」，或「下載共享檔 (.json)」傳給其他班匯入，全校版圖便會一致。' : '貼上其他班的共享碼，或直接匯入對方傳來的 .json 共享檔。';
       document.getElementById('sync-code').value = code || '';
       document.getElementById('sync-copy-btn').style.display = mode==='export' ? '' : 'none';
+      document.getElementById('sync-download-btn').style.display = mode==='export' ? '' : 'none';
+      document.getElementById('sync-file-btn').style.display = mode==='import' ? '' : 'none';
       document.getElementById('sync-import-btn').style.display = mode==='import' ? '' : 'none';
-      document.getElementById('sync-import-btn').style.gridColumn = mode==='import' ? 'span 2' : '';
-      document.getElementById('sync-copy-btn').style.gridColumn = mode==='export' ? 'span 2' : '';
       document.getElementById('sync-modal').classList.remove('hidden');
       if(mode==='import') setTimeout(()=>document.getElementById('sync-code').focus(),50);
     }
@@ -2008,15 +2008,47 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       else if(document.execCommand('copy')) done();
       else showToast('⚠️ 無法複製，請長按共享碼手動複製。');
     }
+    function atlasPayloadObject(){ return {games:atlasGames,links:atlasLinks,records:atlasRecords,works:atlasWorks}; }
+    function downloadAtlasJson(){
+      const json=JSON.stringify(atlasPayloadObject(),null,2);
+      const blob=new Blob([json],{type:'application/json;charset=utf-8'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='funfun-maths-atlas-sync.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      showToast('📥 已下載共享檔 funfun-maths-atlas-sync.json，傳給其他班匯入即可。');
+    }
+    function importAtlasJsonFile(input){
+      const file=input&&input.files&&input.files[0]; if(!file) return;
+      const reader=new FileReader();
+      reader.onload=()=>{ document.getElementById('sync-code').value=String(reader.result||''); confirmImportAtlas(); input.value=''; };
+      reader.onerror=()=>{ showToast('⚠️ 無法讀取共享檔，請再試一次。'); input.value=''; };
+      reader.readAsText(file,'utf-8');
+    }
+    function downloadSandboxHtml(){
+      const code=cleanPastedHtml(document.getElementById('sandbox-code').value);
+      document.getElementById('sandbox-code').value=code;
+      const err=validGameCode(code); if(err){ showToast(err); return; }
+      const blob=new Blob([code],{type:'text/html;charset=utf-8'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`funfun-maths-${state.grade||'game'}.html`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      showToast('⬇️ 已下載單一遊戲檔案，可直接上載到 Google Classroom 給學生玩！');
+    }
     function exportAtlas(){
-      const code=btoa(unescape(encodeURIComponent(JSON.stringify({games:atlasGames,links:atlasLinks,records:atlasRecords,works:atlasWorks}))));
+      const code=btoa(unescape(encodeURIComponent(JSON.stringify(atlasPayloadObject()))));
       openSyncModal('export',code);
     }
     function importAtlas(){ openSyncModal('import',''); }
     function confirmImportAtlas(){
-      const code=document.getElementById('sync-code').value.trim(); if(!code){ showToast('⚠️ 請先貼上全校共享碼。'); return; }
-      try{ const obj=JSON.parse(decodeURIComponent(escape(atob(code)))); if(typeof obj!=='object'||!obj) throw 0; if(obj.games){ atlasGames=obj.games; atlasLinks=obj.links||{}; atlasRecords=obj.records||[]; if(obj.works){ for(var kk in obj.works){ var cur=worksFor(kk); (obj.works[kk]||[]).forEach(function(w){ if(!cur.some(function(x){return x.id===w.id||(w.code&&x.code===w.code)||(w.link&&x.link===w.link);})){ cur.push(w); } }); atlasWorks[kk]=cur; } } } else atlasGames=obj; normalizeWorks(); saveAtlas(); renderAtlas(); renderRecords(); closeSyncModal(); showToast('🏫 已同步全校版圖進度！'); }
-      catch(e){ showToast('⚠️ 共享碼不正確，請再試一次。'); }
+      const raw=document.getElementById('sync-code').value.trim(); if(!raw){ showToast('⚠️ 請先貼上全校共享碼，或選擇 .json 共享檔。'); return; }
+      try{
+        const jsonStr=raw.startsWith('{') ? raw : decodeURIComponent(escape(atob(raw)));
+        const obj=JSON.parse(jsonStr);
+        if(typeof obj!=='object'||!obj) throw 0;
+        if(obj.games){ atlasGames=obj.games; atlasLinks=obj.links||{}; atlasRecords=obj.records||[]; if(obj.works){ for(var kk in obj.works){ var cur=worksFor(kk); (obj.works[kk]||[]).forEach(function(w){ if(!cur.some(function(x){return x.id===w.id||(w.code&&x.code===w.code)||(w.link&&x.link===w.link);})){ cur.push(w); } }); atlasWorks[kk]=cur; } } } else atlasGames=obj;
+        normalizeWorks(); saveAtlas(); renderAtlas(); renderRecords(); closeSyncModal(); showToast('🏫 已同步全校版圖進度！');
+      }
+      catch(e){ showToast('⚠️ 共享碼或共享檔格式不正確，請再試一次。'); }
     }
 
 
