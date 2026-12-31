@@ -1089,6 +1089,9 @@
           <button onclick="runSandboxCode()" class="bg-emerald-500 hover:bg-emerald-400 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
             <i class="fa-solid fa-play"></i> 執行預覽
           </button>
+          <button onclick="downloadSandboxHtml()" class="bg-sky-600 hover:bg-sky-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+            ⬇️ 下載 .html
+          </button>
           <button onclick="shareFromSandbox()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3.5 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all">🌈 確認分享</button>
           <button onclick="closeSandboxModal()" class="modal-close p-1 rounded-lg" style="color:#14532d" aria-label="關閉">
             <i class="fa-solid fa-xmark text-lg"></i>
@@ -1128,13 +1131,16 @@
   <div id="sync-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
     <div class="bg-white border border-slate-300 rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between gap-3">
-        <h3 id="sync-modal-title" class="font-black text-lg" style="color:#14532d">🏫 全校共享碼</h3>
+        <h3 id="sync-modal-title" class="font-black text-lg" style="color:#14532d">🏫 全校共享</h3>
         <button type="button" onclick="closeSyncModal()" class="modal-close p-1 rounded-lg text-xl" style="color:#14532d" aria-label="關閉">✕</button>
       </div>
       <p id="sync-modal-desc" class="text-sm font-bold text-slate-600 mt-1"></p>
       <textarea id="sync-code" rows="5" class="w-full mt-3 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-800" placeholder="共享碼會顯示在這裏，也可以貼上其他班的共享碼。"></textarea>
+      <input type="file" id="sync-file-input" accept=".json,application/json" class="hidden" onchange="importAtlasJsonFile(this)">
       <div class="grid grid-cols-2 gap-2 mt-3">
         <button type="button" id="sync-copy-btn" onclick="copySyncCode()" class="py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-black active:scale-95">📋 複製共享碼</button>
+        <button type="button" id="sync-download-btn" onclick="downloadAtlasJson()" class="py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-black active:scale-95">📥 下載共享檔 (.json)</button>
+        <button type="button" id="sync-file-btn" onclick="document.getElementById('sync-file-input').click()" class="py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-black active:scale-95">📂 匯入共享檔 (.json)</button>
         <button type="button" id="sync-import-btn" onclick="confirmImportAtlas()" class="py-3 rounded-xl text-white text-sm font-black active:scale-95" style="background:linear-gradient(135deg,#059669,#10b981)">✅ 確認匯入同步</button>
       </div>
     </div>
@@ -2333,7 +2339,7 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
       +'.math-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em}.math-num{border-bottom:3px solid currentColor;padding:0 .18em}.math-den{padding:0 .18em}</style></head><body>'
       +'<div class="card"><h1>🎮 本課示範遊戲</h1><div>'+title+'</div><p class="prog" id="prog"></p><div class="q" id="q"></div><div class="opts" id="opts"></div><p class="fb" id="fb"></p></div>'
       +'<script>var QS='+data+';var i=0,score=0;'
-      +'function F(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/(\d+)又(\d+)\/(\d+)/g,\'$1<span class="math-frac"><span class="math-num">$2</span><span class="math-den">$3</span></span>\').replace(/(\d+)\/(\d+)/g,\'<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>\');}'
+      +'function F(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/(\\d+)又(\\d+)\\/(\\d+)/g,\'$1<span class="math-frac"><span class="math-num">$2</span><span class="math-den">$3</span></span>\').replace(/(\\d+)\\/(\\d+)/g,\'<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>\');}'
       +'function show(){var q=document.getElementById("q"),o=document.getElementById("opts"),fb=document.getElementById("fb"),p=document.getElementById("prog");'
       +'if(i>=QS.length){p.textContent="🏆 完成！";q.innerHTML="得分 "+score+" / "+QS.length+" ⭐";o.innerHTML="";fb.textContent=score>=6?"🌟 很厲害！":"💪 再練習一次就會明白！";return;}'
       +'var it=QS[i];p.textContent="第 "+(i+1)+" / "+QS.length+" 題・得分 "+score;q.innerHTML=F(it.q);fb.textContent="";o.innerHTML="";'
