@@ -2382,6 +2382,7 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
       document.getElementById('sandbox-modal').classList.remove('hidden');
     }
     function closeSandboxModal() {
+      document.getElementById('sandbox-frame').srcdoc = '';
       document.getElementById('sandbox-modal').classList.add('hidden');
     }
 
@@ -2391,12 +2392,25 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
       const iframe = document.getElementById('sandbox-frame');
       const err = validGameCode(code);
       if (err) { showToast(err); return; }
-      if (iframe.dataset.blobUrl) URL.revokeObjectURL(iframe.dataset.blobUrl);
-      const blob = new Blob([code], { type: 'text/html' });
-      iframe.dataset.blobUrl = URL.createObjectURL(blob);
-      iframe.src = iframe.dataset.blobUrl;
+      if (iframe.dataset.blobUrl) { URL.revokeObjectURL(iframe.dataset.blobUrl); delete iframe.dataset.blobUrl; }
+      iframe.removeAttribute('src');
+      iframe.srcdoc = code;
       showToast("🚀 遊戲已成功載入並運行！");
     }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const sc = document.getElementById('sandbox-code');
+      if (sc) {
+        let timer = null;
+        sc.addEventListener('paste', function() {
+          clearTimeout(timer);
+          timer = setTimeout(function() {
+            const val = cleanPastedHtml(sc.value);
+            if (val && !validGameCode(val)) runSandboxCode();
+          }, 150);
+        });
+      }
+    });
 
 
     function buildInstantDemoGame(questions){
