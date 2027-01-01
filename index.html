@@ -1646,9 +1646,14 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       openTopicModal(currentTopic.grade,currentTopic.title);
       document.getElementById('topic-game-code').value=code; previewGameCode();
     }
+    function withSafeStorageShim(code){
+      var shim='<script>(function(){try{window.localStorage.getItem("_t");}catch(e){var m={};var s={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null;},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;},get length(){return Object.keys(m).length;}};try{Object.defineProperty(window,"localStorage",{value:s,configurable:true});}catch(e2){}try{Object.defineProperty(window,"sessionStorage",{value:s,configurable:true});}catch(e3){}}})();<\/script>';
+      if(/<head[^>]*>/i.test(code)) return code.replace(/<head[^>]*>/i,function(m){return m+shim;});
+      return shim+code;
+    }
     function openPlayer(title,code){
       document.getElementById('player-title').textContent='🎮 '+title;
-      document.getElementById('player-frame').srcdoc=code;
+      document.getElementById('player-frame').srcdoc=withSafeStorageShim(code);
       document.getElementById('player-modal').classList.remove('hidden');
     }
     function closePlayer(){ document.getElementById('player-frame').srcdoc=''; document.getElementById('player-modal').classList.add('hidden'); }
@@ -2395,7 +2400,7 @@ ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由�
       if (err) { showToast(err); return; }
       if (iframe.dataset.blobUrl) { URL.revokeObjectURL(iframe.dataset.blobUrl); delete iframe.dataset.blobUrl; }
       iframe.removeAttribute('src');
-      iframe.srcdoc = code;
+      iframe.srcdoc = withSafeStorageShim(code);
       showToast("🚀 遊戲已成功載入並運行！");
     }
 
