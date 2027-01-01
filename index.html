@@ -1540,6 +1540,10 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     function normalizeWorks(){
       // 舊版每課一個（atlasCodes/atlasLinks）自動變成作品清單第一個，唔會唔見
       if(!atlasWorks || typeof atlasWorks!=='object' || Array.isArray(atlasWorks)) atlasWorks={};
+      var _builtinK='p6|6上A第5課 小數和分數的互化';
+      if(!worksFor(_builtinK).some(function(w){return w.id==='builtin-p6-fox-treasure';})){
+        (atlasWorks[_builtinK]=worksFor(_builtinK)).push({id:'builtin-p6-fox-treasure',link:'games/p6-fox-treasure-hunt.html',author:'小狐狸尋寶地圖（精選示範）',time:'內置精選'});
+      }
       for(var k in atlasCodes){ if(atlasCodes[k] && !worksFor(k).some(function(w){return w.code===atlasCodes[k];})){ (atlasWorks[k]=worksFor(k)).push({id:newWorkId(),code:atlasCodes[k],author:atlasAuthors[k]||'',time:''}); } }
       for(var k2 in atlasLinks){ if(atlasLinks[k2] && !worksFor(k2).some(function(w){return w.link===atlasLinks[k2];})){ (atlasWorks[k2]=worksFor(k2)).push({id:newWorkId(),link:atlasLinks[k2],author:atlasAuthors[k2]||'',time:''}); } }
       for(var k3 in atlasWorks){ atlasWorks[k3]=worksFor(k3).filter(function(w){return w&&(w.code||w.link||w.hasCode);}).map(function(w){ if(!w.id) w.id=newWorkId(); return w; }); if(!atlasWorks[k3].length) delete atlasWorks[k3]; }
@@ -1652,16 +1656,28 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       return shim+code;
     }
     function openPlayer(title,code){
+      var pf=document.getElementById('player-frame');
+      pf.removeAttribute('src');
       document.getElementById('player-title').textContent='🎮 '+title;
-      document.getElementById('player-frame').srcdoc=withSafeStorageShim(code);
+      pf.srcdoc=withSafeStorageShim(code);
       document.getElementById('player-modal').classList.remove('hidden');
     }
-    function closePlayer(){ document.getElementById('player-frame').srcdoc=''; document.getElementById('player-modal').classList.add('hidden'); }
+    function openPlayerLink(title,url){
+      var pf=document.getElementById('player-frame');
+      pf.removeAttribute('srcdoc');
+      document.getElementById('player-title').textContent='🎮 '+title;
+      pf.src=url;
+      document.getElementById('player-modal').classList.remove('hidden');
+    }
+    function closePlayer(){ var pf=document.getElementById('player-frame'); pf.srcdoc=''; pf.removeAttribute('src'); document.getElementById('player-modal').classList.add('hidden'); }
     function playWork(id){
       if(!currentTopic) return; const k=atlasKey(currentTopic.grade,currentTopic.title);
       const w=worksFor(k).find(function(x){return x.id===id;}); if(!w) return;
       if(w.code){ openPlayer(currentTopic.title,w.code); showToast('🎮 正在開啟作品（本機示範），完成遊戲後返回記錄分數。'); }
-      else if(w.link) window.open(w.link,'_blank','noopener');
+      else if(w.link){
+        if(!/^https?:/i.test(w.link)) openPlayerLink(currentTopic.title,w.link);
+        else window.open(w.link,'_blank','noopener');
+      }
     }
     function playGameFromTopic(){
       if(!currentTopic) return; const k=atlasKey(currentTopic.grade,currentTopic.title); const ws=worksFor(k);
@@ -2153,7 +2169,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       '釣魚答題 🎣':'魚帶着選項游過，釣起帶有正確答案的那一條魚',
       '賽車衝線 🏎️':'答對加速、答錯減速，以最快速度衝向終點；速度不要令學生看不清題目',
       '守護城堡 🏰':'答對便擊退敵人一步或築高城牆；答錯時給予溫和提示，不要立即失敗',
-      '尋寶地圖 🗺️':'按指示在地圖上移動或選位置找寶藏，適合方向、位置、坐標',
+      '尋寶地圖 🗺️':'必須設計真正的尋寶路線與探索機關（例如角色沿藏寶島路線前進、用正確鑰匙／線索解鎖上鎖寶箱、挖出寶物放入背包，最後開啟黃金大寶箱），不可只把選擇題按鈕排成格子',
       '扭蛋收集 🎁':'答對扭出蛋收集角色或道具，收集冊顯示已收集的數量',
       '分食物派對 🍕':'把薄餅、蛋糕平均分給朋友，適合分數、除法、平均分',
       '時鐘任務 ⏰':'撥動時鐘或選正確時間完成日程任務，適合時間課題',
@@ -2288,7 +2304,7 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
 
 【重要遊戲與出題規格規範】：
 1. 【防亂碼垂直分數排版】：
-   - 所有分數（包括真分數、假分數、帶分數、百分數與分數互化，題目、選項、答案及講解中的分數）一律用上下表示形式：分子在上、水平分數線、分母在下；絕對不能用斜線寫法或出現亂碼；必須用 HTML/CSS 垂直分數（例如 <span class="math-frac"><span class="math-num">分子</span><span class="math-den">分母</span></span>，帶分數的整數部分寫在分數左邊），或在 Canvas 精確繪製水平分數線，保證平板上清晰美觀。
+   - 所有分數（包括真分數、假分數、帶分數、百分數與分數互化，題目、選項、答案及講解中的分數）一律用上下表示形式：分子在上、水平分數線、分母在下；絕對不能用斜線寫法或出現亂碼；必須用 HTML/CSS 垂直分數（例如 <span class="math-frac"><span class="math-num">分子</span><span class="math-den">分母</span></span>，帶分數的整數部分寫在分數左邊），或在 Canvas 精確繪製水平分數線，保證平板上清晰美觀（如該課題不涉及分數，則不用強行加入分數）。
    - 單位符號大小寫要正確（例如 km、mL），不要寫成 KM、ML。
 2. 【純演算法隨機動態出題（無限題庫）】：
    - 絕對禁止固定題目清單；必須寫 JavaScript 出題函數（如 generateQuestion()），每輪隨機產生合理數字，數字範圍配合 ${gradeName} 程度，保證每局全新題目。
@@ -2302,10 +2318,10 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
  - 遊戲開始時先有簡單玩法說明畫面：用大圖示加短句一步步教怎樣玩（例如 1 看題目、2 按答案／拖物件、3 答對有星星），有「開始遊玩」按鈕才進入遊戲；第一題做示範或者有手指提示，指示要點按哪裏；遊玩時要有「怎樣玩？」按鈕，隨時再看說明；每關新玩法都要先用一句加圖示說清楚才開始。
    - 要有趣、不要沉悶：分關卡循序漸進（例如第1關熱身、之後逐步加入新挑戰和速度），過關有明確目標和進度顯示；答對即時有獎勵回饋（星星、金幣、徽章、連擊 combo、角色開心動畫），累積足夠獎勵可以解鎖新造型或新關卡。
    - 加音效和動畫：答對、答錯、過關、按按鈕都要有輕快音效（用 Web Audio 即時生成，不要用外部音檔，並要有靜音按鈕）；角色和介面要有彈跳、搖擺、粒子、彩帶等動畫，答對有慶祝效果，答錯溫和搖頭再試，不要懲罰式扣光分數。
-   - 加挑戰元素保持投入：限時挑戰、連續答對加分、隨機驚喜題／寶箱題、每日挑戰或最高紀錄（只存本機），但難度要配合年級，速度不要快得令學生胡亂點按；每關完結有總結和「再玩一次／下一關」。
+   - 加挑戰元素保持投入：限時挑戰、連續答對加分、隨機驚喜題／寶箱題、每日挑戰或最高紀錄（只存本機；如需用 localStorage，必須包在 try { ... } catch (e) {} 內，不可在沙盒中拋錯），但難度要配合年級，速度不要快得令學生胡亂點按；每關完結有總結和「再玩一次／下一關」。
    - 不要收集或上傳學生姓名、相片等個人資料；所有資料只留在本機。
 ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由創作遊戲元素】：請加入學生自己想的元素「${state.freeElements}」，與數學課題自然結合，不要蓋過學習目標。\n`:''}5. 【輸出規範】：
-   - 直接輸出一個完整、可獨立執行的單一 HTML5 檔案（HTML、CSS、JS 全部內含，無外部依賴），可直接貼回 FUN FUN MATHS CORNER 平台分享；不要加解釋文字，只給程式碼。
+   - 直接輸出一個完整、可獨立執行的單一 HTML5 檔案（HTML、CSS、JS 全部內含，禁止引用任何外部 CDN、字體或網址，例如不可用 cdn.tailwindcss.com），可直接貼回 FUN FUN MATHS CORNER 平台分享；不要加解釋文字，只給程式碼。
    - 輸出前自行檢查一次：出題隨機不重複、答案正確、所有分數均為上下表示形式、無斜線分數、按鈕可以點按、在十吋 iPad 上一屏顯示正常、無亂碼，才輸出。`;
 
       document.getElementById('prompt-output').value = prompt;
