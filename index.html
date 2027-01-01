@@ -1663,11 +1663,15 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
       document.getElementById('player-modal').classList.remove('hidden');
     }
     function openPlayerLink(title,url){
-      var pf=document.getElementById('player-frame');
-      pf.removeAttribute('srcdoc');
-      document.getElementById('player-title').textContent='🎮 '+title;
-      pf.src=url;
-      document.getElementById('player-modal').classList.remove('hidden');
+      fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
+        openPlayer(title,html);
+      }).catch(function(){
+        var pf=document.getElementById('player-frame');
+        pf.removeAttribute('srcdoc');
+        document.getElementById('player-title').textContent='🎮 '+title;
+        pf.src=url;
+        document.getElementById('player-modal').classList.remove('hidden');
+      });
     }
     function closePlayer(){ var pf=document.getElementById('player-frame'); pf.srcdoc=''; pf.removeAttribute('src'); document.getElementById('player-modal').classList.add('hidden'); }
     function playWork(id){
