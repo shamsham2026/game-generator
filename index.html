@@ -879,7 +879,7 @@
           <button type="button" id="modal-play-btn" onclick="playGameFromTopic()" class="py-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black active:scale-95">🎮 玩遊戲<br><span class="text-[11px] font-bold">開啟已有遊戲</span></button>
         </div>
         <label class="block text-xs font-bold text-slate-300 mt-5 mb-1.5">貼上 Gemini 生成的遊戲程式碼（HTML）</label>
-        <textarea id="topic-game-code" rows="4" placeholder="將 Gemini 給你的完整 HTML 程式碼貼在這裏…" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-100"></textarea>
+        <textarea id="topic-game-code" rows="4" placeholder="將 Gemini 整段回覆貼在這裏便可（多段程式碼都可以），會自動整理即時試玩，不用下載檔案…" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-100"></textarea>
         <button type="button" onclick="previewGameCode()" class="w-full mt-2 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-base font-black active:scale-95">▶️ 預覽試玩</button>
         <iframe title="遊戲預覽" id="topic-preview-frame" class="hidden w-full mt-2 rounded-xl bg-slate-950 border border-slate-700" style="height:340px" sandbox="allow-scripts"></iframe>
         <div id="share-flow" class="hidden mt-4 p-3.5 rounded-2xl bg-slate-900/90 border border-amber-400/40">
@@ -1107,7 +1107,7 @@
             <span class="text-xs font-bold text-slate-300">複製 Gemini 給你的完整程式碼，貼在這裏試玩：</span>
             <button onclick="loadDemoGame()" class="text-xs text-amber-400 underline">載入本課示範遊戲</button>
           </div>
-          <textarea id="sandbox-code" placeholder="請在此處貼上完整 HTML 代碼..." class="flex-1 w-full bg-slate-950 text-slate-200 font-mono text-xs p-3 rounded-xl border border-slate-800 focus:border-amber-400 outline-none resize-none no-scrollbar"></textarea>
+          <textarea id="sandbox-code" placeholder="貼上 Gemini 整段回覆便可，會自動整理即時試玩，不用下載檔案..." class="flex-1 w-full bg-slate-950 text-slate-200 font-mono text-xs p-3 rounded-xl border border-slate-800 focus:border-amber-400 outline-none resize-none no-scrollbar"></textarea>
         </div>
         <div class="flex flex-col h-full bg-slate-900 rounded-2xl p-3 border border-slate-800">
           <span class="text-xs font-bold text-slate-300 mb-2">平板預覽：</span>
@@ -1628,14 +1628,32 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
     function closeTopicModal(){ document.getElementById('topic-modal').classList.add('hidden'); }
     function makeGameFromTopic(){ if(!currentTopic) return; const g=currentTopic.grade,t=currentTopic.title; closeTopicModal(); chooseMode('make'); pickMakeGrade(g); selectAtlasTopic(g,t); if(['p1','p2','p3'].includes(g)) startInstantGame(g,t); else { document.getElementById('free-elements-box').scrollIntoView({behavior:'smooth',block:'center'}); showToast('✨ 高小自由創作：寫下還想加入甚麼遊戲元素，提示詞會立即更新。'); } }
 
-    function cleanPastedHtml(c){ if(!c) return c; let s=String(c).trim(); s=s.replace(/^```(?:html)?\s*/i,'').replace(/\s*```$/,''); s=s.replace(/^html\s*\n(?=<)/i,''); return s.trim(); }
+    function cleanPastedHtml(c){
+      if(!c) return c; let s=String(c).trim();
+      // 容錯：Gemini 可能分多段 code block、加解釋文字，全部抽出拼接
+      const fences=[...s.matchAll(/```(?:html|javascript|js|css)?\s*\n([\s\S]*?)```/gi)].map(m=>m[1].trim()).filter(Boolean);
+      if(fences.length) s=fences.join('\n');
+      else {
+        const start=s.search(/<!DOCTYPE html|<html[\s>]/i);
+        if(start>0) s=s.slice(start);
+        const end=s.toLowerCase().lastIndexOf('</html>');
+        if(end>=0) s=s.slice(0,end+7);
+      }
+      s=s.replace(/^html\s*\n(?=<)/i,'').trim();
+      // 多段拼接後若有多個完整文件，取最長一段；若只是片段，包成完整文件即時可玩
+      const docs=s.match(/<!DOCTYPE html[\s\S]*?<\/html>|<html[\s>][\s\S]*?<\/html>/gi);
+      if(docs&&docs.length>1) s=docs.sort((a,b)=>b.length-a.length)[0];
+      else if(!/<html[\s>]/i.test(s)&&/<(div|canvas|script|style|button|body)[\s>]/i.test(s))
+        s='<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遊戲</title></head><body>'+s+'</body></html>';
+      return s.trim();
+    }
     function validGameCode(c){ if(!c||!c.trim()) return '⚠️ 請先貼上 Gemini 生成的 HTML 程式碼。'; if(new Blob([c]).size>512*1024) return '⚠️ 程式碼過大（上限 512KB），請 Gemini 精簡後再貼上。'; if(!/<(html|body|div|canvas|script|style)[\s>]/i.test(c)||/<\?php/i.test(c)) return '⚠️ 這段內容不像 HTML 遊戲程式碼，請貼上完整 HTML。'; return ''; }
     function previewGameCode(){
       if(!currentTopic) return; const code=cleanPastedHtml(document.getElementById('topic-game-code').value); document.getElementById('topic-game-code').value=code;
       const err=validGameCode(code); if(err){ showToast(err); return; }
       const k=atlasKey(currentTopic.grade,currentTopic.title);
       atlasPrivate[k]=code; saveAtlas();
-      const f=document.getElementById('topic-preview-frame'); f.classList.remove('hidden'); f.srcdoc=code;
+      const f=document.getElementById('topic-preview-frame'); f.classList.remove('hidden'); f.srcdoc=withSafeStorageShim(code);
       document.getElementById('share-flow').classList.remove('hidden');
       document.getElementById('share-ask').classList.remove('hidden');
       showToast('▶️ 正在預覽試玩，確認無誤後便按「確認分享」，平台會為你保存到作品廊。');
@@ -2326,6 +2344,8 @@ function backToGradeGate(){document.getElementById('maker-section').style.displa
    - 不要收集或上傳學生姓名、相片等個人資料；所有資料只留在本機。
 ${(['p4','p5','p6'].includes(state.grade)&&state.freeElements)?`【學生自由創作遊戲元素】：請加入學生自己想的元素「${state.freeElements}」，與數學課題自然結合，不要蓋過學習目標。\n`:''}5. 【輸出規範】：
    - 直接輸出一個完整、可獨立執行的單一 HTML5 檔案（HTML、CSS、JS 全部內含，禁止引用任何外部 CDN、字體或網址，例如不可用 cdn.tailwindcss.com），可直接貼回 FUN FUN MATHS CORNER 平台分享；不要加解釋文字，只給程式碼。
+   - 【一段過輸出】全部程式碼必須放在同一個程式碼區塊內一次過輸出，第一行是 <!DOCTYPE html>，最後一行是 </html>；不可分開多段、不可先給 HTML 再給 CSS／JS、不可在區塊外加說明，方便學生一次複製全部貼回平台即時試玩，不用下載檔案。
+   - 百分數應用題只用學校生活情境（例如出席率、完成率、成分比例、圖書借閱比例）；小學課程不教商店減價優惠類題目，絕對不要出購物減價、售價優惠情境。
    - 輸出前自行檢查一次：出題隨機不重複、答案正確、所有分數均為上下表示形式、無斜線分數、按鈕可以點按、在十吋 iPad 上一屏顯示正常、無亂碼，才輸出。`;
 
       document.getElementById('prompt-output').value = prompt;
